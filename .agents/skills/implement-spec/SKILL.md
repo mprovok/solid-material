@@ -47,8 +47,7 @@ As the orchestrator, you own the spec file and the schedule.
   packages, then one `reviewer` subagent on the wave's combined diff.
 - Browser test runs are serialized, never parallel; decide which browser to
   use (default is Chromium) and pass it down to the `tester`.
-- Fix all findings before starting the next wave, inline or via a `worker`
-  with a fix brief.
+- Fix all findings before starting the next wave, via a `worker` with a fix brief.
 
 ## Standing rules
 
