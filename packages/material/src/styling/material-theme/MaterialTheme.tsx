@@ -1,7 +1,6 @@
 import type { FlowComponent } from 'solid-js';
 
 import { Variant } from '@material/material-color-utilities';
-import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
 import { usePrefersDark } from '@solid-primitives/media';
 import { createEffect } from 'solid-js';
 
@@ -15,11 +14,6 @@ import '../material.css';
 import '../reset.css';
 
 import { getStyleSheetDynamicColors } from './material-theme-dynamic';
-
-// Add CSS for typography
-if (typescaleStyles.styleSheet !== undefined) {
-  document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
-}
 
 export const DEFAULT_MATERIAL_THEME_COLOR = '#6750a4';
 
@@ -82,6 +76,9 @@ const dynamicTheme: (variant: ThemeVariant, version: ThemeVersion) => ThemeGener
  * All colors in Material Design are generated from a single theme color, which is
  * either the optional `color` prop or else the default Material theme color
  * ({@link DEFAULT_MATERIAL_THEME_COLOR}).
+ *
+ * Render it exactly once, at the root of the app: it does not support nesting because
+ * it manages the document's adopted style sheets.
  */
 export const MaterialTheme: FlowComponent<MaterialThemeProps> = props => {
   // Update CSS for palette colors
@@ -92,11 +89,13 @@ export const MaterialTheme: FlowComponent<MaterialThemeProps> = props => {
 
       const getStylesheet = theme !== undefined ? dynamicTheme(theme, '2025') : baselineTheme();
       const styleSheet = getStylesheet(themeColor);
-      document.adoptedStyleSheets.push(styleSheet);
+
+      const sheets = [styleSheet];
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, ...sheets];
 
       return () => {
-        const index = document.adoptedStyleSheets.indexOf(styleSheet);
-        document.adoptedStyleSheets.splice(index);
+        const remaining = document.adoptedStyleSheets.filter(sheet => !sheets.includes(sheet));
+        document.adoptedStyleSheets = remaining;
       };
     }
   );

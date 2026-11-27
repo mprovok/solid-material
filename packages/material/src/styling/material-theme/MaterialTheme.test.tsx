@@ -137,5 +137,36 @@ describe('MaterialTheme', () => {
       // Then its stylesheet is no longer adopted
       expect([...document.adoptedStyleSheets]).not.toContain(sheet);
     });
+
+    it('leaves foreign adopted stylesheets untouched on unmount', () => {
+      // Given a stylesheet adopted by the page before the theme mounts
+      const foreignSheet = new CSSStyleSheet();
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, foreignSheet];
+
+      const theme = render(() => <ThemeWithoutChildren />);
+      expect([...document.adoptedStyleSheets]).toContain(foreignSheet);
+
+      // When the theme is unmounted
+      theme.unmount();
+
+      // Then the foreign stylesheet is still adopted
+      expect([...document.adoptedStyleSheets]).toContain(foreignSheet);
+    });
+
+    it('leaves a foreign stylesheet adopted after mount untouched on unmount', () => {
+      const theme = render(() => <ThemeWithoutChildren />);
+
+      // Given a stylesheet adopted by the page after the theme mounted, so it
+      // sits after the theme's own sheets in the adopted list
+      const foreignSheet = new CSSStyleSheet();
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, foreignSheet];
+      expect([...document.adoptedStyleSheets]).toContain(foreignSheet);
+
+      // When the theme is unmounted
+      theme.unmount();
+
+      // Then the foreign stylesheet is still adopted
+      expect([...document.adoptedStyleSheets]).toContain(foreignSheet);
+    });
   });
 });
