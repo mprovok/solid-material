@@ -138,7 +138,10 @@ const PageGetStarted: Component = () => {
                     <code>&lt;MaterialSkeletonManager&gt;</code> (if your components use{' '}
                     <code>&lt;MaterialSkeleton&gt;</code>) in <code>src/App.tsx</code>.
                     <code>&lt;MaterialTheme&gt;</code> is needed because it adds CSS stylesheets for the design tokens
-                    of the colors. Without it the components will look unstyled.
+                    of the colors. Without it the components will look unstyled. The example embeds{' '}
+                    <code>TYPOGRAPHY_CSS</code> with <code>&lt;Style&gt;</code> from <code>@solidjs/meta</code>, because{' '}
+                    <code>&lt;MaterialTheme&gt;</code> does not apply typography styles. Alternatively, embed the same
+                    CSS in <code>src/Document.tsx</code> instead.
                   </p>
                   <FilesBlock
                     files={[
