@@ -1,6 +1,7 @@
 import type { ParentComponent } from 'solid-js';
 
 import { HydrationScript } from '@solidjs/web';
+import { TYPOGRAPHY_CSS } from '@solidmaterial/material/styling';
 
 import manifestUrl from '../manifest.json?url';
 
@@ -21,6 +22,7 @@ const Document: ParentComponent = props => {
         <meta name="referrer" content="same-origin" />
         <link rel="manifest" href={manifestUrl} />
         <link rel="icon" href={faviconUrl} sizes="any" />
+        <style>{TYPOGRAPHY_CSS}</style>
         <HydrationScript />
       </head>
       <body>

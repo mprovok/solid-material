@@ -1,7 +1,9 @@
 import type { Component } from 'solid-js';
 
+import { Style } from '@solidjs/meta';
+
 import { MaterialSkeletonManager } from '@solidmaterial/material/components/skeleton';
-import { MaterialTheme, ThemeColorMode } from '@solidmaterial/material/styling';
+import { MaterialTheme, ThemeColorMode, TYPOGRAPHY_CSS } from '@solidmaterial/material/styling';
 import { enableViewTransitions } from '@solidmaterial/material/utils';
 
 const App: Component = () => {
@@ -11,6 +13,8 @@ const App: Component = () => {
   // Set up a theme using the default color and light/dark mode
   return (
     <MaterialTheme color="#6750a4" mode={ThemeColorMode.SYSTEM}>
+      {/* Alternatively add <style>{TYPOGRAPHY_CSS}</style> to Document.tsx */}
+      <Style>{TYPOGRAPHY_CSS}</Style>
       <MaterialSkeletonManager>
         {/* Your routes and application content go here */}
       </MaterialSkeletonManager>

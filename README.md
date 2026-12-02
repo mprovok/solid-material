@@ -77,16 +77,19 @@ src/App.tsx:
 ```tsx
 import type { Component } from 'solid-js';
 
+import { Style } from '@solidjs/meta';
 import { MaterialButton } from '@solidmaterial/material/components/button';
 import { MaterialCard, MaterialCardBody } from '@solidmaterial/material/components/card';
 import { H1 } from '@solidmaterial/material/components/typography';
-import { MaterialTheme } from '@solidmaterial/material/styling';
+import { MaterialTheme, TYPOGRAPHY_CSS } from '@solidmaterial/material/styling';
 
 import TotalDissolvedSolidsIcon from '@solidmaterial/icons/400/outlined/total_dissolved_solids.svg';
 
 const App: Component = () => {
   return (
     <MaterialTheme>
+      {/* Alternatively add <style>{TYPOGRAPHY_CSS}</style> to Document.tsx */}
+      <Style>{TYPOGRAPHY_CSS}</Style>
       <main style={{ margin: '1rem' }}>
         <MaterialCard variant="elevated" size="extra-large">
           <MaterialCardBody>
