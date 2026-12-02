@@ -22,16 +22,12 @@ import {
   NAVIGATION,
   UTILITIES
 } from '../../pages/components/ComponentList';
+import { getStorybookBaseURL } from '../../storybook-base-url';
 
 import styles from './[[name]].module.css';
 
 import CodeBlocksIcon from '@solidmaterial/icons/400/outlined/code_blocks.svg';
 import ErrorIcon from '@solidmaterial/icons/400/outlined/error.svg';
-
-const getStorybookBaseURL = () => {
-  const isDev = import.meta.env.MODE === 'development';
-  return isDev ? `http://${globalThis.location.hostname}:6006` : `${globalThis.location.origin}/storybook`;
-};
 
 const PageComponents: RouteComponent<typeof Router.paths.components> = props => {
   const selectedItem = createMemo(() =>

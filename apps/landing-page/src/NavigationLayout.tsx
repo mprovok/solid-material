@@ -8,6 +8,8 @@ import { MaterialNavigationLayout } from '@solidmaterial/material/layouts';
 import { Breakpoints } from '@solidmaterial/material/utils';
 import { createMemo, latest } from 'solid-js';
 
+import { getStorybookBaseURL } from './storybook-base-url';
+
 import styles from './NavigationLayout.module.css';
 
 import AppsFillIcon from '@solidmaterial/icons/400/outlined/apps-fill.svg';
@@ -21,11 +23,6 @@ import HomeIcon from '@solidmaterial/icons/400/outlined/home.svg';
 import LibraryBooksFillIcon from '@solidmaterial/icons/400/outlined/library_books-fill.svg';
 import LibraryBooksIcon from '@solidmaterial/icons/400/outlined/library_books.svg';
 import StartIcon from '@solidmaterial/icons/400/outlined/start.svg';
-
-const getStorybookBaseURL = () => {
-  const isDev = import.meta.env.MODE === 'development';
-  return isDev ? `http://${globalThis.location.hostname}:6006` : `${globalThis.location.origin}/storybook/`;
-};
 
 export const NavigationLayout: FlowComponent = props => {
   const location = useLocation();
@@ -73,7 +70,7 @@ export const NavigationLayout: FlowComponent = props => {
       label: 'Storybook',
       icon: LibraryBooksIcon,
       activeIcon: LibraryBooksFillIcon,
-      href: getStorybookBaseURL(),
+      href: `${getStorybookBaseURL()}/`,
       target: '_blank'
     },
     {
