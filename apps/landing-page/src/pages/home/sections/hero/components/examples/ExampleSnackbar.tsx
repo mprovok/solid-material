@@ -1,8 +1,7 @@
 import type { VoidComponent } from 'solid-js';
 
+import { MaterialSnackbar } from '@solidmaterial/material/components/snackbar';
 import { onSettled } from 'solid-js';
-
-import { MaterialSnackbar } from '../../../../../../../../../packages/material/src/components/snackbar/components/snackbar/MaterialSnackbar';
 
 export const ExampleSnackbar: VoidComponent = () => {
   // oxlint-disable-next-line no-unassigned-vars

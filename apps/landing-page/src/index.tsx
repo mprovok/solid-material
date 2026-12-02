@@ -1,17 +1,14 @@
 import '@fontsource/google-sans-flex/latin-400.css';
 import '@fontsource/google-sans-flex/latin-500.css';
+import type { ThemeVariant } from '@solidmaterial/material/styling';
 import type { ParentComponent } from 'solid-js';
 
 import { Link } from '@solidjs/meta';
 import { render } from '@solidjs/web';
 import { MaterialSkeletonManager } from '@solidmaterial/material/components/skeleton';
-import { MaterialTheme } from '@solidmaterial/material/styling';
+import { MaterialTheme, ThemeColorMode } from '@solidmaterial/material/styling';
 import { enableViewTransitions } from '@solidmaterial/material/utils';
 import { createSignal } from 'solid-js';
-
-import type { ThemeVariant } from '../../../packages/material/src/styling/material-theme/MaterialTheme';
-
-import { ThemeColorMode } from '../../../packages/material/src/styling/material-theme/MaterialTheme';
 
 import { ColorContext, ThemeColorModeContext, ThemeVariantContext } from './contexts';
 import { NavigationLayout } from './NavigationLayout';

@@ -1,3 +1,4 @@
+export { MaterialSnackbar } from './components/snackbar/MaterialSnackbar';
 export { MaterialSnackbarContainer } from './MaterialSnackbarContainer';
 export { showSnack } from './MaterialSnackbarContext';
 
