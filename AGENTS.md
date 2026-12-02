@@ -21,7 +21,7 @@ Node >= 22, pnpm 11 (enforced via `engineStrict`).
                                 #   (has its own tests: pnpm scripts:test)
 ```
 
-**In-repo, `@solidmaterial/material` is consumed directly from `src/`** (package `exports` point at source; `publishConfig` swaps in `dist/` only when publishing). You do NOT need to build packages before running apps, tests, or Storybook.
+**In-repo, `@solidmaterial/material` is consumed via its `dist/` build** (the same `exports` map is used in-repo and when publishing). Apps resolve the `solid`/`default` conditions through their own Vite pipelines; Storybook and material's own tests import `src/` via relative paths, so they never need a build. Run a material build (`pnpm --filter @solidmaterial/material build`) — or keep `pnpm dev` running, which starts a tsdown watch alongside the landing-page dev server — before using the apps: `pnpm dev`, app browser tests, app lint, and `pnpm preview` all read `dist/`. Turbo's `build` `dependsOn: ["^build"]` enforces this for CI.
 
 ## Commands
 

@@ -2,10 +2,12 @@
   "$schema": "./node_modules/turbo/schema.json",
   "tasks": {
     "build": {
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "dependsOn": ["^build"]
     },
     "storybook:build": {
-      "outputs": ["storybook-static/**"]
+      "outputs": ["storybook-static/**"],
+      "inputs": ["$TURBO_DEFAULT$", "../../packages/icons/package.json", "../../packages/icons/icons/**"]
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -17,6 +19,7 @@
       "cache": false
     },
     "dev": {
+      "with": ["@solidmaterial/material#dev"],
       "persistent": true,
       "interactive": true,
       "cache": false

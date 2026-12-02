@@ -1,0 +1,19 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!src/**/*.test.*",
+        "../../packages/icons/package.json",
+        "../../packages/icons/icons/**"
+      ]
+    },
+    "lint": {
+      "dependsOn": ["^build", "^lint"]
+    },
+    "test": {
+      "dependsOn": ["^build", "^test"]
+    }
+  }
+}
