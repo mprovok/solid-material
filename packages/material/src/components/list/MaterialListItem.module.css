@@ -290,6 +290,9 @@
       outline: none;
       text-align: start;
       cursor: pointer;
+
+      /* Do not underline text in list items */
+      text-decoration: none;
     }
 
     background-color: var(--md-list-item-container-color);
