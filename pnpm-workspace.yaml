@@ -38,13 +38,13 @@ catalogs:
     '@vitest/coverage-v8': 4.1.12
   vite:
     vite: 8.3.8
-    '@solidjs/vite-plugin': 3.0.0
+    '@solidjs/vite-plugin': 3.0.1
   solid:
-    solid-js: ^2.0.0
-    '@solidjs/web': ^2.0.0
-    '@solidjs/router': ^2.0.0
+    solid-js: ^2.0.4
+    '@solidjs/web': ^2.0.4
+    '@solidjs/router': ^2.0.1
     '@solidjs/meta': ^2.0.0
-    '@solidjs/compiler': ^2.0.0
+    '@solidjs/compiler': ^2.0.3
   primitives:
     '@solid-primitives/focus': ^1.0.0
     '@solid-primitives/interaction': ^1.0.0
