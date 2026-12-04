@@ -1,3 +1,4 @@
+import '@fontsource-variable/roboto-flex/wght.css';
 import '@fontsource/google-sans-flex/latin-400.css';
 import type { JSX } from '@solidjs/web';
 import type { ParentComponent } from 'solid-js';

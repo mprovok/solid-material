@@ -9,8 +9,6 @@ import { getStyleSheetBaselineColors } from './material-theme-baseline';
 // Import Material Web Components
 import '@material/web/elevation/elevation.js';
 
-// Import fonts
-import '@fontsource-variable/roboto-flex/wght.css';
 // Import design tokens and reset some default UA styling
 import '../index.css';
 import '../material.css';

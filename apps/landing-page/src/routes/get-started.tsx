@@ -13,6 +13,7 @@ import { createSignal } from 'solid-js';
 
 import exampleCssLayers from '../assets/example-css-layers.txt?raw';
 import exampleIndexCss from '../assets/example-index-css.txt?raw';
+import exampleIndexTsx from '../assets/example-index-tsx.txt?raw';
 import exampleMaterialTheme from '../assets/example-material-theme.txt?raw';
 import exampleNavigationLayout from '../assets/example-navigation-layout.txt?raw';
 import exampleTsconfigJson from '../assets/example-tsconfig-json.txt?raw';
@@ -95,24 +96,30 @@ const PageGetStarted: Component = () => {
               <H3 role="headline" size="small">
                 Fonts
               </H3>
-              <p>Optionally, you may want to use a separate font for large headers, for example:</p>
+              <p>
+                Solid Material ships design tokens, not fonts. Roboto Flex Variable is the default typeface for plain
+                text (<code>--md-ref-typeface-plain</code>) as well as for brand headlines (
+                <code>--md-ref-typeface-brand</code>). To render the fonts, add them to your project, for example via
+                fontsource. Google Sans Flex is only needed if you want to use a separate font for large headlines:
+              </p>
               <PromptBlock
                 prompts={{
-                  pnpm: 'pnpm add @fontsource/google-sans-flex',
-                  yarn: 'yarn add @fontsource/google-sans-flex',
-                  npm: 'npm install @fontsource/google-sans-flex'
+                  pnpm: 'pnpm add @fontsource-variable/roboto-flex @fontsource/google-sans-flex',
+                  yarn: 'yarn add @fontsource-variable/roboto-flex @fontsource/google-sans-flex',
+                  npm: 'npm install @fontsource-variable/roboto-flex @fontsource/google-sans-flex'
                 }}
                 active={activeTab()}
                 onChange={setActiveTab}
               />
               <p>
-                Import the font in <code>index.tsx</code> and apply the font in <code>index.css</code>:
+                Import the fonts in <code>index.tsx</code>. Optionally, apply Google Sans Flex to large headlines by
+                redefining the brand typeface token in <code>index.css</code>:
               </p>
               <FilesBlock
                 files={[
                   {
                     label: 'index.tsx',
-                    content: "import '@fontsource/google-sans-flex/latin-400.css';"
+                    content: exampleIndexTsx
                   },
                   {
                     label: 'index.css',

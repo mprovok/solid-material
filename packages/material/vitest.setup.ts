@@ -1,3 +1,4 @@
+import '@fontsource-variable/roboto-flex/wght.css';
 import { cleanup } from '@solidjs/testing-library';
 import { afterEach } from 'vitest';
 import { locators } from 'vitest/browser';
