@@ -1,3 +1,4 @@
+import '@fontsource-variable/roboto-flex/wght.css';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { createJSXDecorator, definePreview } from 'storybook-solidjs-vite';

@@ -63,7 +63,6 @@
     "storybook:preview": "vite preview --host --port 4000 --outDir storybook-static"
   },
   "dependencies": {
-    "@fontsource-variable/roboto-flex": "^5.2.8",
     "@material/material-color-utilities": "^0.4.0",
     "@material/web": "^2.4.1",
     "@solid-primitives/focus": "catalog:primitives",
@@ -79,6 +78,7 @@
     "@solidmaterial/icons": "workspace:*"
   },
   "devDependencies": {
+    "@fontsource-variable/roboto-flex": "5.2.8",
     "@solidjs/compiler": "catalog:solid",
     "@solidjs/router": "catalog:solid",
     "@solidjs/testing-library": "catalog:testing",

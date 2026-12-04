@@ -339,6 +339,9 @@ importers:
 
   apps/calculator:
     dependencies:
+      '@fontsource-variable/roboto-flex':
+        specifier: 5.2.8
+        version: 5.2.8
       '@fontsource/google-sans-flex':
         specifier: 5.2.3
         version: 5.2.3
@@ -397,6 +400,9 @@ importers:
 
   apps/hero:
     dependencies:
+      '@fontsource-variable/roboto-flex':
+        specifier: 5.2.8
+        version: 5.2.8
       '@fontsource/google-sans-flex':
         specifier: 5.2.3
         version: 5.2.3
@@ -428,6 +434,9 @@ importers:
 
   apps/landing-page:
     dependencies:
+      '@fontsource-variable/roboto-flex':
+        specifier: 5.2.8
+        version: 5.2.8
       '@fontsource/google-sans-flex':
         specifier: 5.2.3
         version: 5.2.3
@@ -479,9 +488,6 @@ importers:
 
   packages/material:
     dependencies:
-      '@fontsource-variable/roboto-flex':
-        specifier: ^5.2.8
-        version: 5.2.8
       '@material/material-color-utilities':
         specifier: ^0.4.0
         version: 0.4.0
@@ -525,6 +531,9 @@ importers:
         specifier: ^2.0.0
         version: 2.0.4
     devDependencies:
+      '@fontsource-variable/roboto-flex':
+        specifier: 5.2.8
+        version: 5.2.8
       '@solidjs/compiler':
         specifier: catalog:solid
         version: 2.0.3
