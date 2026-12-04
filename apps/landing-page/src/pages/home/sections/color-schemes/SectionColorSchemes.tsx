@@ -16,9 +16,6 @@ export const SectionColorSchemes: VoidComponent = () => {
   const [color, setColor] = useContext(ColorContext);
   const [theme, setTheme] = useContext(ThemeVariantContext);
 
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  const initialThemeColor = metaThemeColor?.getAttribute('content') ?? DEFAULT_MATERIAL_THEME_COLOR;
-
   const onChange = (_event: Event, value: string, _name: string | undefined) => {
     if (value === 'baseline') {
       setTheme(undefined);
@@ -45,7 +42,7 @@ export const SectionColorSchemes: VoidComponent = () => {
                 <Span role="body" size="large">
                   Color:
                 </Span>
-                <ColorButton color={color() ?? initialThemeColor} shape="square" onChange={setColor} />
+                <ColorButton color={color() ?? DEFAULT_MATERIAL_THEME_COLOR} shape="square" onChange={setColor} />
                 <Span role="body" size="large">
                   Theme:
                 </Span>
