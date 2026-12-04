@@ -14,7 +14,6 @@ import { createSignal } from 'solid-js';
 import exampleCssLayers from '../assets/example-css-layers.txt?raw';
 import exampleIndexCss from '../assets/example-index-css.txt?raw';
 import exampleMaterialTheme from '../assets/example-material-theme.txt?raw';
-import exampleMetaThemeColor from '../assets/example-meta-theme-color.txt?raw';
 import exampleNavigationLayout from '../assets/example-navigation-layout.txt?raw';
 import exampleTsconfigJson from '../assets/example-tsconfig-json.txt?raw';
 import exampleViteConfigTs from '../assets/example-vite-config-ts.txt?raw';
@@ -151,9 +150,8 @@ const PageGetStarted: Component = () => {
                   <p>
                     The props of <code>&lt;MaterialTheme&gt;</code> are optional and their defaults are given in the
                     example above. All colors in Material Design are generated from a single theme color, which is
-                    either the optional <code>color</code> prop or else the theme color defined in a{' '}
-                    <code>&lt;meta&gt;</code> element in your <code>index.html</code> file. For the <code>theme</code>{' '}
-                    prop you have two options:
+                    either the optional <code>color</code> prop or else <code>DEFAULT_MATERIAL_THEME_COLOR</code>. For
+                    the <code>theme</code> prop you have two options:
                   </p>
                   <ol>
                     <li>
@@ -171,19 +169,6 @@ const PageGetStarted: Component = () => {
                     <code>tonal-spot</code>. Compared to the baseline theme, the accent colors are less colorful, but
                     the accent container colors are more vibrant. You can play with the various themes and source color
                     on the <a href="/">home page</a>.
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    <b>(Optional)</b> Define a theme color in <code>index.html</code> to use as a fallback in case{' '}
-                    <code>&lt;MaterialTheme&gt;</code> is given no valid <code>color</code> prop:
-                  </p>
-                  <CodeBlock>{exampleMetaThemeColor}</CodeBlock>
-                  <p>
-                    If this element is desired to be used at one point during the lifetime of the application, then the
-                    element must exist before the <code>&lt;MaterialTheme&gt;</code> component is mounted, but the{' '}
-                    <code>content</code>
-                    attribute is not required until needed.
                   </p>
                 </li>
               </ol>
