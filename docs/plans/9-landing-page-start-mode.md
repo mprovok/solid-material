@@ -1,0 +1,44 @@
+# Landing page: start mode
+
+## Summary
+
+Move the landing page from a hand-wired Solid SPA (`index.html` + `src/index.tsx`) to `@solidjs/vite-plugin` start mode in client mode: `solidPlugin({ start: true })` generates the client entry, renders `src/App.tsx` into `document.body`, prerenders the shell from `src/Document.tsx` into `dist/client/index.html`, and lets `vite dev` / `vite preview` serve that shell for deep links. The app stays client-rendered per route; SSR, prerender crawling, and server functions are deliberately out of scope and remain the follow-up goal.
+
+## Current state
+
+- `apps/landing-page/vite.config.ts` configures `plugins: [solidPlugin(), solidSvg()]`, `server.port: 4000`, `build.license`, `build.target: 'es2025'`, `build.cssMinify: 'esbuild'`, and `resolve.conditions: ['browser']`; there is no start mode today.
+- `apps/landing-page/index.html` is the SPA shell: `<html lang="en">`, charset/viewport/description/referrer/theme-color/color-scheme meta tags, the inline `@layer material.reset, material.theme, material.transitions, material.components;` bootstrap block, `<div id="root"></div>`, and `<script type="module" src="/src/index.tsx"></script>`.
+- `apps/landing-page/src/index.tsx` defines `RootLayout`, mounts the module-level `Router` from `src/router.ts` with `render(() => <Router>{props => <RootLayout {...props} />}</Router>, document.querySelector('#root')!)`, and owns the font imports, `index.css`, theme signals/contexts, `Link` favicon, `MaterialTheme`, `MaterialSkeletonManager`, `NavigationLayout`, and `enableViewTransitions()`.
+- `apps/landing-page/src/router.ts` exports the module-level `createRouter({ routes })` instance with `/`, `/get-started`, `/components/:name?`, `/examples/:name?`, and the `*404` fallback to `RouteHome`.
+- The installed plugin is `@solidjs/vite-plugin` 3.0.1. Its README documents start mode: generated entries run when `start` is on; the root component defaults to `src/App.{tsx,jsx,ts,js,tsrx}`; the document defaults to `src/Document.{tsx,jsx,tsrx}`; client mode (`start: true` without `ssr`) prerenders one shell into `dist/client/index.html`, renders the app into `document.body`, strips `<HydrationScript />` from the served shell, and gives dev/preview history-fallback semantics.
+- `apps/landing-page/src/App.tsx` and `apps/landing-page/src/Document.tsx` do not exist. `apps/calculator/src/App.tsx` is the in-repo reference for a default-exported app root and its `// oxlint-disable-next-line import/no-default-export` pattern.
+- Root `package.json` currently copies site artifacts into `apps/landing-page/dist/storybook` and `apps/landing-page/dist/calculator`; `AGENTS.md` describes the same `landing-page/dist` destination.
+- `apps/landing-page/public/_redirects` contains `/* /index.html 200`; start mode copies `public/` into the client output, so the fallback must resolve against the generated `dist/client/index.html`.
+- `apps/landing-page/vitest.config.ts` keeps a plain `solidPlugin()` and the landing-page tests (`src/examples/todo-list/TodoList.test.tsx`, `src/components/copy-to-clipboard-button/CopyToClipboardButton.test.tsx`) import components directly; neither tests nor stories depend on `index.html` or `#root`.
+- README.md's `src/index.tsx` snippet and `src/routes/get-started.tsx`'s `index.html` instructions document consumer setup, not this app's entry, so they stay unchanged.
+
+## Task breakdown
+
+- [x] Step 1: Create `apps/landing-page/src/App.tsx` by moving `RootLayout` and the module-level `Router` mount from `src/index.tsx`; default-export `App` returning `<Router>{props => <RootLayout {...props} />}</Router>`, preserving the font and `index.css` imports, theme signals/contexts, `enableViewTransitions`, `Link` favicon, `MaterialTheme`, `MaterialSkeletonManager`, and `NavigationLayout` (`apps/landing-page/src/App.tsx`)
+- [x] Step 2: Create `apps/landing-page/src/Document.tsx` as a default-exported full document shell (with the justified `import/no-default-export` disable) that renders `props.children` in `<body>` and carries `lang="en"`, charset, viewport, description, referrer, `theme-color`, `color-scheme`, the inline `@layer` bootstrap block, and `<HydrationScript />` from `@solidjs/web` in `<head>` (`apps/landing-page/src/Document.tsx`)
+- [x] Step 3: Add `start: true` to the existing `solidPlugin()` call in `apps/landing-page/vite.config.ts`, leaving `solidSvg`, `server.port`, build options, and resolve conditions unchanged and adding no `ssr` or prerender plugins (`apps/landing-page/vite.config.ts`); depends on Steps 1 and 2
+- [x] Step 4: Delete `apps/landing-page/index.html` and `apps/landing-page/src/index.tsx` so no `#root` element or manual `render()` call remains (`apps/landing-page/index.html`, `apps/landing-page/src/index.tsx`); depends on Steps 1-3
+- [x] Step 5: Point `site:copy-storybook` and `site:copy-calculator` at `apps/landing-page/dist/client/{storybook,calculator}` and update the `pnpm site:build` description in `AGENTS.md` to match (`package.json`, `AGENTS.md`)
+- [x] Step 6: Run the verification matrix — `pnpm --filter @solidmaterial/landing-page build`, inspect `dist/client/index.html` and `dist/client/_redirects`, run `pnpm site:build`, `pnpm --filter @solidmaterial/landing-page lint`, and `pnpm --filter @solidmaterial/landing-page test` on Chromium per the `run-tests` skill, and smoke-test `pnpm dev` and `pnpm preview` at `/`, `/get-started`, `/components`, and `/examples` — fixing only start-mode fallout in the files from Steps 1-3 (`apps/landing-page/src/App.tsx`, `apps/landing-page/src/Document.tsx`, `apps/landing-page/vite.config.ts`); depends on Steps 3-5
+
+## Acceptance criteria
+
+- After Step 1: `apps/landing-page/src/App.tsx` default-exports `App`, contains the moved `RootLayout`, mounts the module-level `Router`, and contains no `render()` call or `document.querySelector('#root')`; the default export carries the same justified oxlint disable as `apps/calculator/src/App.tsx`.
+- After Step 2: `apps/landing-page/src/Document.tsx` default-exports a shell rendering `<html lang="en">`, the full set of head meta tags from the old `index.html`, the inline `@layer` bootstrap style, and `<HydrationScript />`, with `props.children` inside `<body>`.
+- After Step 3: `apps/landing-page/vite.config.ts` passes `{ start: true }` to `solidPlugin()` and still has `solidSvg()`, the port, build options, and resolve conditions; no `ssr`, prerender, crawler, or server plugin appears.
+- After Step 4: `apps/landing-page/index.html` and `apps/landing-page/src/index.tsx` are absent, and no file under `apps/landing-page/src/` contains `#root` or a manual `render()` mount.
+- After Step 5: root `package.json` copies storybook and calculator into `apps/landing-page/dist/client/storybook` and `apps/landing-page/dist/client/calculator`; `AGENTS.md` describes the same destination.
+- After Step 6 (assembled whole): a landing-page build exits 0 and emits `apps/landing-page/dist/client/index.html` with hashed script/CSS references, one shell (no per-route HTML), and `dist/client/_redirects` containing `/* /index.html 200`; no `dist/server` bundle is emitted. `pnpm site:build` places `storybook/index.html` and `calculator/index.html` under `dist/client`. `pnpm dev` and `pnpm preview` serve the shell and client-rendered route content at `/`, `/get-started`, `/components`, and `/examples`, including a deep-link reload. Landing-page lint and browser tests pass on Chromium, and `pnpm format:check` passes.
+- At handoff: no landing-page test imports `index.html` or `#root`; a patch changeset intent for `@solidmaterial/landing-page` is recorded via the changeset flow (AGENTS.md), and no version or ledger files are hand-edited.
+
+## Risks and open questions
+
+- Client start mode is documented as experimental in plugin 3.0.1. The main visual risk is CSS ordering: the generated shell injects hashed CSS while `Document.tsx` carries the inline `@layer` bootstrap block. If the injected links land before the `@layer` statement and layer precedence changes, the fix belongs in the start-mode files and should be confirmed against the plugin README/maintainer rather than by adding a CSS fallback.
+- The goal requires keeping `resolve.conditions: ['browser']`. The shell is prerendered through the plugin's server-side handler; if browser-condition resolution makes that shell render fail, the maintainer should decide whether the constraint or the plugin behavior wins. Do not silently drop the condition.
+- Whether `public/_redirects` is copied into `dist/client` by start mode should be confirmed from the actual build in Step 6; if it is missing, the static-host fallback needs a deliberate fix rather than an assumption.
+- The private landing-page app gets a patch intent for these build-wiring changes per AGENTS.md; the start-mode migration is not a user-facing feature bump.
