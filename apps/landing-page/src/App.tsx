@@ -1,10 +1,10 @@
 import '@fontsource/google-sans-flex/latin-400.css';
 import '@fontsource/google-sans-flex/latin-500.css';
+import type { JSX } from '@solidjs/web';
 import type { ThemeVariant } from '@solidmaterial/material/styling';
 import type { ParentComponent } from 'solid-js';
 
 import { Link } from '@solidjs/meta';
-import { render } from '@solidjs/web';
 import { MaterialSkeletonManager } from '@solidmaterial/material/components/skeleton';
 import { MaterialTheme, ThemeColorMode } from '@solidmaterial/material/styling';
 import { enableViewTransitions } from '@solidmaterial/material/utils';
@@ -14,7 +14,6 @@ import { ColorContext, ThemeColorModeContext, ThemeVariantContext } from './cont
 import { NavigationLayout } from './NavigationLayout';
 
 import './index.css';
-
 import { Router } from './router';
 
 import totalDissolvedSolidsIcon from '@solidmaterial/icons/400/outlined/total_dissolved_solids.svg?raw';
@@ -42,6 +41,7 @@ const RootLayout: ParentComponent = props => {
   );
 };
 
-const root = document.querySelector('#root');
-
-render(() => <Router>{props => <RootLayout {...props} />}</Router>, root!);
+// oxlint-disable-next-line import/no-default-export
+export default function App(): JSX.Element {
+  return <Router>{props => <RootLayout {...props} />}</Router>;
+}

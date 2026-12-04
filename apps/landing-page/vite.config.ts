@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 
 // oxlint-disable-next-line import/no-default-export
 export default defineConfig({
-  plugins: [solidPlugin(), solidSvg()],
+  plugins: [solidPlugin({ start: true }), solidSvg()],
   server: {
     port: 4000
   },

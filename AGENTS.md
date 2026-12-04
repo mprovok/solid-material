@@ -37,7 +37,7 @@ pnpm --filter @solidmaterial/material lint:fix   # oxlint --fix (per package; th
 pnpm format             # oxfmt (NOT prettier); format:check runs in CI and pre-commit
 pnpm test               # all browser tests via turbo (serialized)
 pnpm test:update        # regenerate VRT baselines (Chromium on Linux, matching CI)
-pnpm site:build         # full site: build + storybook build + copies storybook & calculator into landing-page/dist
+pnpm site:build         # full site: build + storybook build + copies storybook & calculator into landing-page/dist/client
 ```
 
 CI (`ci.yml`) uses turbo `--affected` for build/lint/test — scope changes accordingly.
