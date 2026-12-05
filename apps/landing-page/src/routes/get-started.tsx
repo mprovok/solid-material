@@ -30,7 +30,7 @@ const PageGetStarted: Component = () => {
 
   return (
     <>
-      <Title>Solid Material - Geting started</Title>
+      <Title>Solid Material - Getting started</Title>
       <MaterialBodyLayout variant="flexible-fixed">
         <MaterialPane>
           <MaterialAppBar
@@ -111,17 +111,18 @@ const PageGetStarted: Component = () => {
                 onChange={setActiveTab}
               />
               <p>
-                Import the fonts in <code>index.tsx</code>. Optionally, apply Google Sans Flex to large headlines by
-                redefining the brand typeface token in <code>index.css</code>:
+                Import the fonts at the top of <code>src/App.tsx</code>. Optionally, apply Google Sans Flex to large
+                headlines by redefining the brand typeface token in a global stylesheet (for example{' '}
+                <code>src/App.module.css</code>, imported from <code>src/App.tsx</code>):
               </p>
               <FilesBlock
                 files={[
                   {
-                    label: 'index.tsx',
+                    label: 'src/App.tsx',
                     content: exampleIndexTsx
                   },
                   {
-                    label: 'index.css',
+                    label: 'src/App.module.css',
                     content: exampleIndexCss
                   }
                 ]}
@@ -135,14 +136,14 @@ const PageGetStarted: Component = () => {
                   <p>
                     Wrap your application in <code>&lt;MaterialTheme&gt;</code> and{' '}
                     <code>&lt;MaterialSkeletonManager&gt;</code> (if your components use{' '}
-                    <code>&lt;MaterialSkeleton&gt;</code>) in your root layout.
+                    <code>&lt;MaterialSkeleton&gt;</code>) in <code>src/App.tsx</code>.
                     <code>&lt;MaterialTheme&gt;</code> is needed because it adds CSS stylesheets for the design tokens
                     of the colors. Without it the components will look unstyled.
                   </p>
                   <FilesBlock
                     files={[
                       {
-                        label: 'index.tsx',
+                        label: 'src/App.tsx',
                         content: exampleMaterialTheme
                       }
                     ]}

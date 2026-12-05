@@ -1,12 +1,10 @@
-import type { ParentComponent } from 'solid-js';
+import type { Component } from 'solid-js';
 
 import { MaterialSkeletonManager } from '@solidmaterial/material/components/skeleton';
 import { MaterialTheme, ThemeColorMode } from '@solidmaterial/material/styling';
 import { enableViewTransitions } from '@solidmaterial/material/utils';
 
-import RouteRoot from './src/routes';
-
-const RootLayout: ParentComponent = props => {
+const App: Component = () => {
   // (Optional) Enable animated transitions between pages using the View Transitions API
   enableViewTransitions();
 
@@ -14,19 +12,10 @@ const RootLayout: ParentComponent = props => {
   return (
     <MaterialTheme color="#6750a4" mode={ThemeColorMode.SYSTEM}>
       <MaterialSkeletonManager>
-        {props.children}
+        {/* Your routes and application content go here */}
       </MaterialSkeletonManager>
     </MaterialTheme>
   );
 };
 
-const root = document.querySelector('#root');
-
-render(
-  () => (
-    <Router root={RootLayout}>
-      <Route path="/" component={RouteRoot} />
-    </Router>
-  ),
-  root!
-);
+export default App;

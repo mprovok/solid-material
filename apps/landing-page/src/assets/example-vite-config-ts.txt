@@ -3,7 +3,7 @@ import solidSvg from '@solidmaterial/vite-plugin-solid-svg';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [solidPlugin(), solidSvg()],
+  plugins: [solidPlugin({ start: true }), solidSvg()],
   build: {
     target: 'es2025',
 

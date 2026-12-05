@@ -20,7 +20,7 @@ export const FeatureCard: FlowComponent<FeatureCardProps> = props => {
       <MaterialCard variant="filled" size="large">
         <MaterialCardBody>
           <Icon />
-          <H2 role="title" size="large">
+          <H2 role="title" size="medium">
             {props.title}
           </H2>
           <Span role="body" size="large">
