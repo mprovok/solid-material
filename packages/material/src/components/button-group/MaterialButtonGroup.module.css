@@ -1,3 +1,4 @@
+@import '../../styling/material-layers.css';
 @import './styling/variant/MaterialButtonGroupVariantStandard.module.css';
 @import './styling/variant/MaterialButtonGroupVariantConnected.module.css';
 

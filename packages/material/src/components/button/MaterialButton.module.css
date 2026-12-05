@@ -1,3 +1,4 @@
+@import '../../styling/material-layers.css';
 @import './styling/variants/MaterialButtonVariantElevated.module.css';
 @import './styling/variants/MaterialButtonVariantFilled.module.css';
 @import './styling/variants/MaterialButtonVariantTonal.module.css';

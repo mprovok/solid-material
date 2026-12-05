@@ -1,3 +1,4 @@
+@import '../../styling/material-layers.css';
 @import './styling/variants/MaterialCarouselItemHolderVariantCenteredHero.module.css';
 @import './styling/variants/MaterialCarouselItemHolderVariantFullScreen.module.css';
 @import './styling/variants/MaterialCarouselItemHolderVariantHero.module.css';
