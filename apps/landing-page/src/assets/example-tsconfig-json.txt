@@ -1,5 +1,5 @@
 {
   "compilerOptions": {
-    "types": ["@solidmaterial/vite-plugin-solid-svg/types", "vite/client"],
-  },
+    "types": ["@solidmaterial/vite-plugin-solid-svg/types", "vite/client"]
+  }
 }

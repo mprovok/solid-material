@@ -57,7 +57,7 @@ pnpm add @solidmaterial/material @solidmaterial/icons
 Add the Vite plugin to be able to import SVG files as Solid components:
 
 ```bash
-pnpm add -D @solidjs/vite-plugin @solidmaterial/vite-plugin-solid-svg
+pnpm add -D @solidmaterial/vite-plugin-solid-svg
 ```
 
 vite.config.ts:
@@ -68,14 +68,15 @@ import solidSvg from '@solidmaterial/vite-plugin-solid-svg';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [solidPlugin(), solidSvg()]
+  plugins: [solidPlugin({ start: true }), solidSvg()]
 });
 ```
 
-src/index.tsx:
+src/App.tsx:
 
 ```tsx
-import { render } from '@solidjs/web';
+import type { Component } from 'solid-js';
+
 import { MaterialButton } from '@solidmaterial/material/components/button';
 import { MaterialCard, MaterialCardBody } from '@solidmaterial/material/components/card';
 import { H1 } from '@solidmaterial/material/components/typography';
@@ -83,7 +84,7 @@ import { MaterialTheme } from '@solidmaterial/material/styling';
 
 import TotalDissolvedSolidsIcon from '@solidmaterial/icons/400/outlined/total_dissolved_solids.svg';
 
-const App = () => {
+const App: Component = () => {
   return (
     <MaterialTheme>
       <main style={{ margin: '1rem' }}>
@@ -109,7 +110,7 @@ const App = () => {
   );
 };
 
-render(() => <App />, document.querySelector('#root')!);
+export default App;
 ```
 
 ## 📖 Documentation
