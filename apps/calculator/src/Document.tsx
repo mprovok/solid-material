@@ -21,7 +21,6 @@ const Document: ParentComponent = props => {
         <meta name="referrer" content="same-origin" />
         <link rel="manifest" href={manifestUrl} />
         <link rel="icon" href={faviconUrl} sizes="any" />
-        <style>@layer material.reset, material.theme, material.transitions, material.components;</style>
         <HydrationScript />
       </head>
       <body>

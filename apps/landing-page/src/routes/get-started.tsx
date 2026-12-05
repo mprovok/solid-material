@@ -11,7 +11,6 @@ import {
 import { Breakpoints } from '@solidmaterial/material/utils';
 import { createSignal } from 'solid-js';
 
-import exampleCssLayers from '../assets/example-css-layers.txt?raw';
 import exampleIndexCss from '../assets/example-index-css.txt?raw';
 import exampleIndexTsx from '../assets/example-index-tsx.txt?raw';
 import exampleMaterialTheme from '../assets/example-material-theme.txt?raw';
@@ -130,14 +129,8 @@ const PageGetStarted: Component = () => {
               <H2 role="headline" size="medium">
                 Setup
               </H2>
-              <p>Setting up Solid Material involves only a few steps:</p>
+              <p>Setting up Solid Material involves one step:</p>
               <ol>
-                <li>
-                  <p>
-                    Define the order of the CSS layers in your <code>index.html</code> file:
-                  </p>
-                  <CodeBlock>{exampleCssLayers}</CodeBlock>
-                </li>
                 <li>
                   <p>
                     Wrap your application in <code>&lt;MaterialTheme&gt;</code> and{' '}
