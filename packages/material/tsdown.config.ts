@@ -68,13 +68,23 @@ const generateConfig = (jsx: boolean): UserConfig => ({
         // externalized so rolldown leaves the specifiers untouched, and the
         // stylesheets are copied at their source-relative paths so the
         // relative imports resolve inside the package. Only module
-        // stylesheets and the plain `index.css` aggregate are copied: every
-        // other plain stylesheet is imported by the graph itself, so the DOM
-        // build always emits the compiled form, and copying it would race
-        // that emission into nondeterministic dist output. Their compiled
-        // forms still resolve the `.jsx` side-effect imports.
+        // stylesheets, the plain `index.css` aggregate, and the
+        // `material-layers.css` statement (which raw module css imports as
+        // their first line to pin the `material.*` layer order) are copied:
+        // every other plain stylesheet is imported by the graph itself, so
+        // the DOM build always emits the compiled form, and copying it would
+        // race that emission into nondeterministic dist output. Their
+        // compiled forms still resolve the `.jsx` side-effect imports.
         inputOptions: { external: [/\.css$/u] },
-        copy: { from: ['src/**/*.module.css', 'src/styling/index.css', '!src/**/*.stories.module.css'], flatten: false }
+        copy: {
+          from: [
+            'src/**/*.module.css',
+            'src/styling/index.css',
+            'src/styling/material-layers.css',
+            '!src/**/*.stories.module.css'
+          ],
+          flatten: false
+        }
       }
     : {
         // The compiled declarations are identical for both variants, so

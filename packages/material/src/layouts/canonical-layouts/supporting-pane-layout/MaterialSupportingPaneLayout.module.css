@@ -1,3 +1,4 @@
+@import '../../../styling/material-layers.css';
 @layer material.components {
   :root {
     --md-comp-layouts-supporting-pane-width: 360px;
