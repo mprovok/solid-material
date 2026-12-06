@@ -1,5 +1,6 @@
 export {
   DEFAULT_MATERIAL_THEME_COLOR,
+  getThemeStyleSheet,
   MaterialTheme,
   ThemeColorMode,
   isThemeVariant

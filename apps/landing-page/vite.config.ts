@@ -54,7 +54,8 @@ export default defineConfig({
     solidPlugin({
       ssr: true,
       start: {
-        serverRenderSetup: './src/server-render-setup.tsx'
+        serverRenderSetup: './src/server-render-setup.tsx',
+        clientSetup: './src/client-setup.ts'
       }
     }),
     solidSvg(),

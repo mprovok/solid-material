@@ -1,9 +1,8 @@
 import '@fontsource-variable/roboto-flex/wght.css';
 import '@fontsource/google-sans-flex/latin-400.css';
 import '@fontsource/google-sans-flex/latin-500.css';
-import type { JSX } from '@solidjs/web';
-import type { ThemeVariant } from '@solidmaterial/material/styling';
 import type { RouterInstance } from '@solidjs/router';
+import type { ThemeVariant } from '@solidmaterial/material/styling';
 import type { ParentComponent } from 'solid-js';
 
 import { Link } from '@solidjs/meta';
