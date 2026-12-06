@@ -1,7 +1,5 @@
 import type { VoidComponent } from 'solid-js';
 
-import { useNavigate } from '@solidjs/router';
-
 import type { ListItemType } from '../../components/list/List';
 
 import { List } from '../../components/list/List';
@@ -353,9 +351,7 @@ export interface ComponentListProps {
 }
 
 export const ComponentList: VoidComponent<ComponentListProps> = props => {
-  const navigate = useNavigate();
-
-  const onClick = (name: string) => navigate(`/components/${name}`, { state: { transition: 'forward' } });
-
-  return <List items={props.items} name={props.name} onClick={onClick} />;
+  return (
+    <List items={props.items} name={props.name} transition="forward" getItemHref={name => `/components/${name}`} />
+  );
 };
