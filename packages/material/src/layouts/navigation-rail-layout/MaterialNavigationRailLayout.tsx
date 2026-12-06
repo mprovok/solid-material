@@ -1,7 +1,7 @@
 import type { Accessor, Context, FlowComponent } from 'solid-js';
 
 import { createElementSize } from '@solid-primitives/resize-observer';
-import { createContext, createEffect, createMemo, createSignal, untrack } from 'solid-js';
+import { createContext, createMemo, createSignal, untrack } from 'solid-js';
 
 import type { MaterialNavigationLayoutProps } from '../navigation-layout/MaterialNavigationLayout.types';
 
@@ -36,16 +36,7 @@ export const MaterialNavigationRailLayout: FlowComponent<MaterialNavigationLayou
   const [target, setTarget] = createSignal<HTMLElement>();
   const elementSize = createElementSize(target);
 
-  const [navigationRailWidth, setNavigationRailWidth] = createSignal(0);
-
-  createEffect(
-    () => elementSize.width,
-    (width, prev = 0) => {
-      if (width !== null && width !== prev) {
-        setNavigationRailWidth(width);
-      }
-    }
-  );
+  const navigationRailWidth = createMemo(() => elementSize.width ?? 0);
 
   const [isExpanded, setIsExpanded] = createSignal(untrack(() => Breakpoints.isExtraLargeWidth()));
 
