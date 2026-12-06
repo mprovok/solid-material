@@ -17,7 +17,8 @@ export type ListItemType = {
 export interface ListProps {
   items: ListItemType[];
   name: string | undefined;
-  onClick: (name: string) => void;
+  transition?: string;
+  getItemHref: (name: string) => string;
   ariaLabel?: string;
 }
 
@@ -38,7 +39,8 @@ export const List: VoidComponent<ListProps> = props => {
               }
               overlineText={item.overlineText}
               supportingText={item.supportingText}
-              onClick={() => props.onClick(item.name)}
+              href={props.getItemHref(item.name)}
+              transition={props.transition}
             >
               {item.label}
             </MaterialListItem>
