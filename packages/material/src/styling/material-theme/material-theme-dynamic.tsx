@@ -28,7 +28,7 @@ export const getStyleSheetDynamicColors = (
   themeColor: string,
   variant: Variant = Variant.TONAL_SPOT,
   version: '2021' | '2025' = '2025'
-): CSSStyleSheet => {
+): string => {
   const sourceColor = argbFromHex(themeColor);
   const sourceColorHct = Hct.fromInt(sourceColor);
 
@@ -71,7 +71,7 @@ export const getStyleSheetDynamicColors = (
     return colorScheme.map(([property, color]) => `${property}: ${color};`).join('\n');
   };
 
-  const css = `@layer material.theme {
+  return `@layer material.theme {
   :root {
 ${getCssVariables(schemeLightNormal)}
     @media (prefers-contrast: more) {
@@ -86,8 +86,4 @@ ${getCssVariables(schemeDarkContrast)}
   }
 }
   `;
-
-  const styleSheet = new CSSStyleSheet();
-  styleSheet.replaceSync(css);
-  return styleSheet;
 };

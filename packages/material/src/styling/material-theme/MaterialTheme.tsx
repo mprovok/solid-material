@@ -63,12 +63,19 @@ const THEME_VARIANT_MAPPING: Record<ThemeVariant, Variant> = {
 
 type ThemeVersion = '2021' | '2025';
 
-type ThemeGenerator = (themeColor: string) => CSSStyleSheet;
+type ThemeGenerator = (themeColor: string) => string;
 
 const baselineTheme: () => ThemeGenerator = () => getStyleSheetBaselineColors;
 const dynamicTheme: (variant: ThemeVariant, version: ThemeVersion) => ThemeGenerator =
   (variant, version) => (color: string) =>
     getStyleSheetDynamicColors(color, THEME_VARIANT_MAPPING[variant], version);
+
+export const getThemeStyleSheet = (color?: string, theme?: ThemeVariant): string => {
+  const themeColor = color !== undefined && isValidColor(color) ? color : DEFAULT_MATERIAL_THEME_COLOR;
+
+  const getStylesheet = theme !== undefined ? dynamicTheme(theme, '2025') : baselineTheme();
+  return getStylesheet(themeColor);
+};
 
 /**
  * A component which adds CSS stylesheets for the design tokens of the colors
@@ -81,14 +88,25 @@ const dynamicTheme: (variant: ThemeVariant, version: ThemeVersion) => ThemeGener
  * it manages the document's adopted style sheets.
  */
 export const MaterialTheme: FlowComponent<MaterialThemeProps> = props => {
+  let initialized = false;
+
   // Update CSS for palette colors
   createEffect(
     () => [props.color, props.theme] as const,
     ([color, theme]) => {
-      const themeColor = color !== undefined && isValidColor(color) ? color : DEFAULT_MATERIAL_THEME_COLOR;
+      // The document shell applies the initial theme during SSR; skip that
+      // duplicate generation during hydration and only generate later changes.
+      if (!initialized) {
+        initialized = true;
 
-      const getStylesheet = theme !== undefined ? dynamicTheme(theme, '2025') : baselineTheme();
-      const styleSheet = getStylesheet(themeColor);
+        if (document.querySelector('style[data-material-theme]')) {
+          // oxlint-disable-next-line unicorn/no-useless-undefined
+          return undefined;
+        }
+      }
+
+      const styleSheet = new CSSStyleSheet();
+      styleSheet.replaceSync(getThemeStyleSheet(color, theme));
 
       const sheets = [styleSheet];
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, ...sheets];
