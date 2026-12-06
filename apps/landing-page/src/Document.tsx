@@ -1,5 +1,8 @@
 import type { ParentComponent } from 'solid-js';
 
+import robotoFlexLatinUrl from '@fontsource-variable/roboto-flex/files/roboto-flex-latin-wght-normal.woff2?url';
+import googleSansFlexLatin400Url from '@fontsource/google-sans-flex/files/google-sans-flex-latin-400-normal.woff2?url';
+import googleSansFlexLatin500Url from '@fontsource/google-sans-flex/files/google-sans-flex-latin-500-normal.woff2?url';
 import { HydrationScript } from '@solidjs/web';
 import { TYPOGRAPHY_CSS } from '@solidmaterial/material/styling';
 
@@ -11,6 +14,9 @@ const Document: ParentComponent = props => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content="Material 3 Expressive for SolidJS" />
         <meta name="referrer" content="same-origin" />
+        <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={googleSansFlexLatin400Url} />
+        <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={googleSansFlexLatin500Url} />
+        <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={robotoFlexLatinUrl} />
         <style>{TYPOGRAPHY_CSS}</style>
         <HydrationScript />
       </head>
