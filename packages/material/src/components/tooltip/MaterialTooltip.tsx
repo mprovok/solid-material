@@ -20,9 +20,7 @@ export interface MaterialTooltipProps {
 
 export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
   const [refAnchor, setRefAnchor] = createSignal<HTMLDivElement>();
-
-  // oxlint-disable-next-line no-unassigned-vars
-  let refTooltip!: HTMLDivElement | undefined;
+  const [refTooltip, setRefTooltip] = createSignal<HTMLDivElement>();
 
   const isPersistentOnMount = () => props.persistent === 'mount' && props.variant === 'rich';
   const isPersistentOnClick = () => props.persistent === 'click' && props.variant === 'rich';
@@ -38,9 +36,10 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
   createEffect(
     () => {
       const { open: isShouldOpen, immediately } = shouldOpen();
-      return [isShouldOpen, immediately, isOpen(), isClicking(), isHoveringOverTooltip()] as const;
+      // isOpen is not read on purpose: writing it below must not rerun this effect
+      return [isShouldOpen, immediately, isClicking(), isHoveringOverTooltip()] as const;
     },
-    ([isShouldOpen, immediately, isOpen, isClicking, isHoveringOverTooltip]) => {
+    ([isShouldOpen, immediately, isClicking, isHoveringOverTooltip]) => {
       if (immediately) {
         setIsOpen(isShouldOpen);
       }
@@ -48,9 +47,9 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
       let timerId: number;
 
       if (!immediately) {
-        if (isShouldOpen && !isOpen) {
+        if (isShouldOpen) {
           timerId = setTimeout(() => setIsOpen(!isClicking), 450);
-        } else if (!isShouldOpen && isOpen && !isHoveringOverTooltip) {
+        } else if (!isHoveringOverTooltip) {
           timerId = setTimeout(() => setIsOpen(false), 1_500);
         }
       }
@@ -61,7 +60,7 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
     }
   );
 
-  const isTooltipVisible = () => Boolean(refTooltip?.matches(':popover-open'));
+  const isTooltipVisible = () => Boolean(refTooltip()?.matches(':popover-open'));
   const hasAnchorOrTooltipFocus = createDebouncedMemo(
     () => isAnchorFocused() && refAnchor()?.querySelector(':focus-visible') !== null,
     50
@@ -85,10 +84,10 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
 
   // Actually show/hide tooltip using Popover API
   createEffect(
-    () => isOpen() !== isTooltipVisible(),
-    shouldToggleVisibility => {
+    () => [isOpen() !== isTooltipVisible(), refTooltip()] as const,
+    ([shouldToggleVisibility, tooltipElement]) => {
       if (shouldToggleVisibility) {
-        refTooltip?.togglePopover();
+        tooltipElement?.togglePopover();
       }
     }
   );
@@ -161,7 +160,7 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
       >
         {props.children}
         <sm-tooltip
-          ref={refTooltip}
+          ref={setRefTooltip}
           class={styles['tooltip']}
           data-variant={props.variant ?? 'plain'}
           popover="auto"
