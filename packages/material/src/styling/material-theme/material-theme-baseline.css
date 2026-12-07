@@ -1,6 +1,9 @@
 @import '../material-layers.css';
 
-@layer material.theme {
+/* Baseline tokens are a fallback: apps inlining or adopting concrete theme
+   tokens (SSR head, MaterialTheme's runtime sheet) must win over these
+   palette references, which stay invalid until a palette is provided. */
+@layer material.theme.baseline {
   /* Baseline color tokens from https://m3.material.io/styles/color/static/baseline */
 
   /* Baseline color scheme light normal */

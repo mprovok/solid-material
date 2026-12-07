@@ -144,9 +144,14 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
 
   const tooltipId = createUniqueId();
 
+  // props.tooltip instantiates its content on each prop read; reading it
+  // through a memo keeps a single instance at the same owner position in SSR
+  // and hydration.
+  const tooltip = createMemo(() => props.tooltip);
+
   // Use popover="hint" when supported in Safari
   return (
-    <Show when={props.tooltip !== undefined} fallback={props.children}>
+    <Show when={tooltip() !== undefined} fallback={props.children}>
       {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
         ref={setRefAnchor}
@@ -169,7 +174,7 @@ export const MaterialTooltip: FlowComponent<MaterialTooltipProps> = props => {
           onPointerEnter={onPointerEnterTooltip}
           onPointerLeave={onPointerLeaveTooltip}
         >
-          {props.tooltip}
+          {tooltip()}
         </sm-tooltip>
       </div>
     </Show>
