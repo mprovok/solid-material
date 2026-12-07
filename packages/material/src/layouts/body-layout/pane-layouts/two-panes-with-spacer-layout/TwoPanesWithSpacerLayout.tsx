@@ -24,7 +24,9 @@ export interface TwoPanesWithSpacerLayoutProps extends FixedAndFlexiblePaneLayou
 }
 
 export const TwoPanesWithSpacerLayout: FlowComponent<TwoPanesWithSpacerLayoutProps> = props => {
-  const [isDraggingHandle, setIsDraggingHandle] = createSignal(false);
+  // Writes arrive from pointer callbacks that run under an owner scope, so
+  // the signal must opt into owned writes
+  const [isDraggingHandle, setIsDraggingHandle] = createSignal(false, { ownedWrite: true });
 
   const maximumWidth = createMemo(() => props.maximumWidth - SPACER_WIDTH);
   const clampedWidth = () => clamp(0, props.width, maximumWidth());
