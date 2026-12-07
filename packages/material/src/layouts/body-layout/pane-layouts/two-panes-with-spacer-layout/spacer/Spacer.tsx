@@ -1,7 +1,7 @@
 import type { VoidComponent } from 'solid-js';
 
 import { createPerPointerListeners } from '@solid-primitives/pointer';
-import { createEffect, createSignal, untrack } from 'solid-js';
+import { createSignal, untrack } from 'solid-js';
 
 import type { DragHandleDirection, DragHandleMovement } from '../../../../drag-handle/DragHandle';
 import type { DragHandlePosition } from '../../../MaterialBodyLayout.types';
@@ -27,10 +27,11 @@ export const SPACER_WIDTH = 24;
 export const Spacer: VoidComponent<SpacerProps> = props => {
   // The drag handle can be activated by the pointer, but
   // also by the keyboard
-  const [isActive, setIsActive] = createSignal(false);
-
   const [isPointerActive, setIsPointerActive] = createSignal(false, { ownedWrite: true });
+  const [isKeyboardActive, setIsKeyboardActive] = createSignal(false, { ownedWrite: true });
   const [hasMoved, setHasMoved] = createSignal(false, { ownedWrite: true });
+
+  const isActive = () => isPointerActive() || isKeyboardActive();
 
   let pointerRef!: HTMLDivElement;
 
@@ -41,6 +42,12 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
       }
 
       setIsPointerActive(true);
+      setHasMoved(false);
+
+      // If the drag handle was activated by the pointer, then call onDrag
+      // so that animations for the width of the fixed pane can be disabled.
+      // This causes the width of the pane to adjust instantly and not lag behind.
+      props.onDrag(true);
       const startPosition = props.position;
 
       onMove(e => {
@@ -60,22 +67,13 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
           }
         }
       });
-      onUp(() => setIsPointerActive(false));
+      onUp(() => {
+        setIsPointerActive(false);
+        setHasMoved(false);
+        props.onDrag(false);
+      });
     }
   });
-
-  createEffect(
-    () => isPointerActive(),
-    isPointerActive => {
-      // If the drag handle was activated by the pointer, then call onDrag
-      // so that animations for the width of the fixed pane can be disabled.
-      // This causes the width of the pane to adjust instantly and not lag behind.
-      props.onDrag(isPointerActive);
-
-      setIsActive(isPointerActive);
-      setHasMoved(false);
-    }
-  );
 
   // The focusable element inside the spacer is the drag handle. When it
   // loses focus, the drag handle is deactivated unless the pointer is
@@ -84,7 +82,7 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
     const pointerActive = untrack(() => isPointerActive());
 
     if (!pointerActive) {
-      setIsActive(false);
+      setIsKeyboardActive(false);
     }
   };
 
@@ -100,7 +98,7 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
 
   const onKeyDownDragHandle = () => {
     if (!hasMoved()) {
-      setIsActive(active => !active);
+      setIsKeyboardActive(active => !active);
     }
   };
 
