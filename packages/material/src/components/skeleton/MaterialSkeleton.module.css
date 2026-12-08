@@ -22,6 +22,8 @@
 
   .container {
     position: relative;
+    display: block;
+    height: 100%;
 
     /**
      * Hide children while skeleton is visible to avoid graphical
