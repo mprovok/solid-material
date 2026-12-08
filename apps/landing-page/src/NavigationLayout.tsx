@@ -2,7 +2,10 @@ import type { MaterialNavigationItemType } from '@solidmaterial/material/compone
 import type { MaterialNavigationRailSecondaryItems } from '@solidmaterial/material/components/navigation-rail';
 import type { FlowComponent } from 'solid-js';
 
+import { useLocation } from '@solidjs/router';
+import { MaterialSkeleton } from '@solidmaterial/material/components/skeleton';
 import { MaterialNavigationLayout } from '@solidmaterial/material/layouts';
+import { createMemo, latest } from 'solid-js';
 
 import AppsFillIcon from '@solidmaterial/icons/400/outlined/apps-fill.svg';
 import AppsIcon from '@solidmaterial/icons/400/outlined/apps.svg';
@@ -22,6 +25,12 @@ const getStorybookBaseURL = () => {
 };
 
 export const NavigationLayout: FlowComponent = props => {
+  const location = useLocation();
+  // While a navigation's async work (the lazy route chunk) is in flight, the
+  // location write is held: `latest` already reports the target path while the
+  // committed read still serves the previous one. The skeleton then overlays
+  // the previous route, fading out over the new content when the hold commits.
+  const routePending = createMemo(() => latest(() => location.pathname) !== location.pathname);
   const items: MaterialNavigationItemType[] = [
     {
       label: 'Home',
@@ -82,7 +91,7 @@ export const NavigationLayout: FlowComponent = props => {
       }}
       snackbarAlignment="start"
     >
-      {props.children}
+      <MaterialSkeleton show={routePending()}>{props.children}</MaterialSkeleton>
     </MaterialNavigationLayout>
   );
 };
