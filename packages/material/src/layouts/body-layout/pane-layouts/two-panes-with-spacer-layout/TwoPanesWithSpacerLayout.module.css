@@ -3,6 +3,7 @@
   .layout {
     display: flex;
     contain: layout size;
+    height: 100%;
 
     /**
      * Animate changing width of panes if spacer is active, but not if
