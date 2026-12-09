@@ -12,7 +12,7 @@ import { NavigationLayout } from './NavigationLayout';
 
 const LazyPage: Component = lazy(async () => {
   const { promise, resolve } = Promise.withResolvers<{ default: Component }>();
-  setTimeout(() => resolve({ default: () => <div data-testid="lazy-page">lazy page</div> }), 100);
+  setTimeout(() => resolve({ default: () => <div data-testid="lazy-page">lazy page</div> }), 500);
   return promise;
 });
 
@@ -48,6 +48,26 @@ describe('NavigationLayout', () => {
       // exactly once — the navigation overlay stays off with no previous route
       await expect.element(screen.getByElement('sm-skeleton').first()).toBeVisible();
       expect(container.querySelectorAll('sm-skeleton[data-show]')).toHaveLength(1);
+
+      // And the pulse borrows the pane geometry: rounded like the panes, with
+      // margins on all four sides at the compact width (Vitest default viewport)
+      const pulse = container.querySelector('sm-skeleton')!;
+      const region = pulse.closest('[class*="route-region"]')!;
+      const pulseRect = pulse.getBoundingClientRect();
+      const regionRect = region.getBoundingClientRect();
+      expect(pulseRect.top - regionRect.top).toBeCloseTo(16);
+      expect(regionRect.right - pulseRect.right).toBeCloseTo(16);
+      expect(pulseRect.left - regionRect.left).toBeCloseTo(16);
+      expect(getComputedStyle(pulse).borderRadius).toBe('28px');
+
+      // And with the rail present, the pulse matches the two-pane layouts:
+      // the panes' trailing margin and flush against the rail
+      await page.viewport(1024, 768);
+      const widePulseRect = pulse.getBoundingClientRect();
+      const wideRegionRect = region.getBoundingClientRect();
+      expect(wideRegionRect.right - widePulseRect.right).toBeCloseTo(24);
+      expect(widePulseRect.left - wideRegionRect.left).toBeCloseTo(0);
+      expect(widePulseRect.top - wideRegionRect.top).toBeCloseTo(16);
 
       // When the chunk lands
       // Then the content reveals, the pulse fades, and no out-of-boundary

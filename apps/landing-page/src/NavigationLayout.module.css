@@ -1,0 +1,8 @@
+/* Borrows the body layouts' pane geometry: a pulse here reads as a pane
+   rather than a flush overlay. Only contractually eager tokens are referenced:
+   during a cold load none of the pane modules' CSS has arrived yet. */
+.route-region {
+  height: 100%;
+
+  --md-comp-skeleton-shape: var(--md-sys-shape-corner-extra-large);
+}
