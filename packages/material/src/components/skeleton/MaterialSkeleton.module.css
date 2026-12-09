@@ -4,6 +4,7 @@
     --md-comp-skeleton-color-start: var(--md-sys-color-surface-container);
     --md-comp-skeleton-color-end: var(--md-sys-color-surface-container-lowest);
     --md-comp-skeleton-shape: var(--md-sys-shape-corner-medium);
+    --md-comp-skeleton-inset: 0;
 
     --md-comp-skeleton-pulse-speed: 1.5s;
     --md-comp-skeleton-pulse-delay: 150ms;
@@ -41,7 +42,7 @@
   .skeleton {
     display: block;
     position: absolute;
-    inset: 0;
+    inset: var(--md-comp-skeleton-inset);
     border-radius: var(--md-comp-skeleton-shape);
 
     /* Pulsing animation */
