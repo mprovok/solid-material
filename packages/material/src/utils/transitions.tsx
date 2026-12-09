@@ -61,6 +61,7 @@ export const Transition: FlowComponent<TransitionProps> = props => {
         queueMicrotask(() => {
           if (!el.parentNode) {
             done();
+            return;
           }
 
           el.dataset['show'] = '';
@@ -71,11 +72,38 @@ export const Transition: FlowComponent<TransitionProps> = props => {
       onExit(el, done) {
         if (!el.parentNode) {
           done();
+          return;
         }
 
         delete el.dataset['show'];
-        el.addEventListener('transitionend', done, { once: true });
-        el.addEventListener('transitioncancel', done, { once: true });
+
+        // When the shown state was never computed (show flipped before the
+        // first paint), the browser starts no transition and the events below
+        // never fire. Settle the exit once a style pass has had the chance.
+        let started = false;
+        let settled = false;
+        const finish = () => {
+          if (!settled) {
+            settled = true;
+            done();
+          }
+        };
+        el.addEventListener(
+          'transitionrun',
+          () => {
+            started = true;
+          },
+          { once: true }
+        );
+        el.addEventListener('transitionend', finish, { once: true });
+        el.addEventListener('transitioncancel', finish, { once: true });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!started) {
+              finish();
+            }
+          });
+        });
       }
     }
   );
