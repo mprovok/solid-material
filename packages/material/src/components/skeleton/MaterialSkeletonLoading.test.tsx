@@ -24,11 +24,11 @@ const Loader: VoidComponent<{ flight: Promise<string> }> = props => {
 
 const Placeholder = () => <div data-testid="placeholder" style={{ width: '200px', height: '100px' }} />;
 
-const renderComponent = (flight: Promise<string>) => {
+const renderComponent = (flight: Promise<string>, show?: () => boolean) => {
   const { container, baseElement } = render(
     () => (
       <MaterialSkeletonManager>
-        <MaterialSkeletonLoading placeholder={<Placeholder />}>
+        <MaterialSkeletonLoading show={show?.()} placeholder={<Placeholder />}>
           <Loader flight={flight} />
         </MaterialSkeletonLoading>
       </MaterialSkeletonManager>
@@ -85,6 +85,32 @@ describe('MaterialSkeletonLoading', () => {
       await expect.element(screen.getByTestId('placeholder')).not.toBeInTheDocument();
     });
 
+    it('pulses on the declared show alone', async () => {
+      const [show, setShow] = createSignal(true);
+      const { baseElement } = render(
+        () => (
+          <MaterialSkeletonManager>
+            <MaterialSkeletonLoading show={show()} placeholder={<Placeholder />}>
+              <div data-testid="static">settled content</div>
+            </MaterialSkeletonLoading>
+          </MaterialSkeletonManager>
+        ),
+        { wrapper: MaterialTheme }
+      );
+      const screen = page.elementLocator(baseElement);
+
+      // Given no async read is pending but the caller declares pending
+      // Then the pulse shows over the content, hidden under it
+      await expect.element(screen.getByElement('sm-skeleton').first()).toBeVisible();
+      await expect.element(screen.getByTestId('static')).not.toBeVisible();
+
+      // When the declared pending clears
+      // Then the pulse drops with no boundary write involved and the content reveals
+      setShow(false);
+      await expect.element(screen.getByElement('sm-skeleton').first()).not.toBeInTheDocument();
+      await expect.element(screen.getByTestId('static')).toBeVisible();
+    });
+
     it('shows the pulse again while an on-triggered refetch is pending', async () => {
       const [source, setSource] = createSignal(deferResolution());
 
@@ -127,6 +153,27 @@ describe('MaterialSkeletonLoading', () => {
       await vi.waitFor(() => expect(container.querySelectorAll('sm-skeleton[data-show]')).toHaveLength(0));
       await expect.element(screen.getByText('second')).toBeVisible();
       expect(container.textContent).not.toContain('first');
+    });
+
+    it('re-drives the pulse on a later declared show after the boundary wrote its pendings', async () => {
+      const [show, setShow] = createSignal(false);
+      const { resolve, promise } = deferResolution();
+      const { screen } = renderComponent(promise, show);
+
+      // Given the boundary has written pending true then false and the content landed
+      await expect.element(screen.getByElement('sm-skeleton').first()).toBeVisible();
+      resolve('Loaded');
+      await expect.element(screen.getByElement('sm-skeleton').first()).not.toBeInTheDocument();
+      await expect.element(screen.getByText('Loaded')).toBeVisible();
+
+      // When the caller declares pending afterwards
+      // Then the show derivation re-runs over the written pendings and pulses again
+      setShow(true);
+      await expect.element(screen.getByElement('sm-skeleton').first()).toBeVisible();
+
+      // And drops when the declared pending clears
+      setShow(false);
+      await expect.element(screen.getByElement('sm-skeleton').first()).not.toBeInTheDocument();
     });
   });
 

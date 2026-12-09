@@ -7,6 +7,13 @@ import { MaterialSkeleton } from './MaterialSkeleton';
 
 export interface MaterialSkeletonLoadingProps {
   /**
+   * Declared pending: while true, the pulse shows even when the children's
+   * async reads are not, for holds the caller runs outside this boundary.
+   * The boundary's own pendings take over from each write until the next
+   * change to this prop.
+   */
+  show?: boolean;
+  /**
    * Sets the size the pulse covers while pending. Never visible — the
    * skeleton's styles hide it under the pulse until the content lands.
    */
@@ -40,7 +47,7 @@ const PendingMark: VoidComponent<{ placeholder: JSX.Element; onPending: (pending
  * content swaps in and the pulse fades over it.
  */
 export const MaterialSkeletonLoading: FlowComponent<MaterialSkeletonLoadingProps> = props => {
-  const [pending, setPending] = createSignal(false);
+  const [pending, setPending] = createSignal(() => props.show ?? false);
 
   return (
     <MaterialSkeleton show={pending()}>
