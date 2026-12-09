@@ -3,7 +3,7 @@ import type { MaterialNavigationRailSecondaryItems } from '@solidmaterial/materi
 import type { FlowComponent } from 'solid-js';
 
 import { useLocation } from '@solidjs/router';
-import { MaterialSkeleton, MaterialSkeletonLoading } from '@solidmaterial/material/components/skeleton';
+import { MaterialSkeletonLoading } from '@solidmaterial/material/components/skeleton';
 import { MaterialNavigationLayout } from '@solidmaterial/material/layouts';
 import { Breakpoints } from '@solidmaterial/material/utils';
 import { createMemo, latest } from 'solid-js';
@@ -101,14 +101,9 @@ export const NavigationLayout: FlowComponent = props => {
       snackbarAlignment="start"
     >
       <div class={styles['route-region']} style={{ '--md-comp-skeleton-inset': skeletonInset() }}>
-        <MaterialSkeleton show={routePending()}>
-          {/* A cold lazy route reads its chunk in no navigation, so its pending
-              read lands on this boundary; held navigations commit only after
-              their chunk landed and stay with the overlay above. */}
-          <MaterialSkeletonLoading placeholder={<div style={{ 'min-height': '100dvh' }} />}>
-            {props.children}
-          </MaterialSkeletonLoading>
-        </MaterialSkeleton>
+        <MaterialSkeletonLoading show={routePending()} placeholder={<div style={{ 'min-height': '100dvh' }} />}>
+          {props.children}
+        </MaterialSkeletonLoading>
       </div>
     </MaterialNavigationLayout>
   );
