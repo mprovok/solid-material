@@ -206,11 +206,11 @@ settings:
 catalogs:
   primitives:
     '@solid-primitives/focus':
-      specifier: ^1.0.0
-      version: 1.0.0
+      specifier: ^1.1.0
+      version: 1.1.0
     '@solid-primitives/interaction':
-      specifier: ^1.0.0
-      version: 1.0.0
+      specifier: ^1.1.0
+      version: 1.1.0
     '@solid-primitives/intersection-observer':
       specifier: ^3.0.0
       version: 3.0.0
@@ -218,8 +218,8 @@ catalogs:
       specifier: ^4.0.0
       version: 4.0.0
     '@solid-primitives/mutation-observer':
-      specifier: ^3.0.0
-      version: 3.0.0
+      specifier: ^3.0.1
+      version: 3.0.1
     '@solid-primitives/pointer':
       specifier: ^1.0.0
       version: 1.0.0
@@ -227,21 +227,21 @@ catalogs:
       specifier: ^3.0.0
       version: 3.0.0
     '@solid-primitives/resize-observer':
-      specifier: ^4.0.0
-      version: 4.0.0
+      specifier: ^4.1.0
+      version: 4.1.0
     '@solid-primitives/scheduled':
-      specifier: ^2.0.0
-      version: 2.0.0
+      specifier: ^2.1.0
+      version: 2.1.0
     '@solid-primitives/storage':
-      specifier: ^5.0.0
-      version: 5.0.0
+      specifier: ^5.0.1
+      version: 5.0.1
     '@solid-primitives/transition-group':
       specifier: ^2.0.0
       version: 2.0.0
   solid:
     '@solidjs/compiler':
-      specifier: ^2.0.3
-      version: 2.0.3
+      specifier: ^2.0.4
+      version: 2.0.4
     '@solidjs/meta':
       specifier: ^2.0.0
       version: 2.0.0
@@ -249,11 +249,11 @@ catalogs:
       specifier: ^2.0.1
       version: 2.0.1
     '@solidjs/web':
-      specifier: ^2.0.4
-      version: 2.0.4
+      specifier: ^2.0.5
+      version: 2.0.5
     solid-js:
-      specifier: ^2.0.4
-      version: 2.0.4
+      specifier: ^2.0.5
+      version: 2.0.5
   storybook:
     '@storybook/addon-a11y':
       specifier: 10.6.7
@@ -347,19 +347,19 @@ importers:
         version: 5.2.3
       '@solid-primitives/media':
         specifier: catalog:primitives
-        version: 4.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/storage':
         specifier: catalog:primitives
-        version: 5.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 5.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/meta':
         specifier: catalog:solid
-        version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/router':
         specifier: catalog:solid
-        version: 2.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web':
         specifier: catalog:solid
-        version: 2.0.4(solid-js@2.0.4)
+        version: 2.0.5(solid-js@2.0.5)
       '@solidmaterial/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -371,14 +371,14 @@ importers:
         version: 10.6.0
       solid-js:
         specifier: catalog:solid
-        version: 2.0.4
+        version: 2.0.5
     devDependencies:
       '@solidjs/testing-library':
         specifier: catalog:testing
-        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/vite-plugin':
         specifier: catalog:vite
-        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       '@solidmaterial/vite-plugin-solid-svg':
         specifier: workspace:*
         version: link:../../packages/vite-plugin-solid-svg
@@ -408,10 +408,10 @@ importers:
         version: 5.2.3
       '@solidjs/router':
         specifier: catalog:solid
-        version: 2.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web':
         specifier: catalog:solid
-        version: 2.0.4(solid-js@2.0.4)
+        version: 2.0.5(solid-js@2.0.5)
       '@solidmaterial/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -420,11 +420,11 @@ importers:
         version: link:../../packages/material
       solid-js:
         specifier: catalog:solid
-        version: 2.0.4
+        version: 2.0.5
     devDependencies:
       '@solidjs/vite-plugin':
         specifier: catalog:vite
-        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       '@solidmaterial/vite-plugin-solid-svg':
         specifier: workspace:*
         version: link:../../packages/vite-plugin-solid-svg
@@ -442,13 +442,13 @@ importers:
         version: 5.2.3
       '@solidjs/meta':
         specifier: catalog:solid
-        version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/router':
         specifier: catalog:solid
-        version: 2.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web':
         specifier: catalog:solid
-        version: 2.0.4(solid-js@2.0.4)
+        version: 2.0.5(solid-js@2.0.5)
       '@solidmaterial/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -457,14 +457,14 @@ importers:
         version: link:../../packages/material
       solid-js:
         specifier: catalog:solid
-        version: 2.0.4
+        version: 2.0.5
     devDependencies:
       '@solidjs/testing-library':
         specifier: catalog:testing
-        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/vite-plugin':
         specifier: catalog:vite
-        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       '@solidmaterial/vite-plugin-solid-svg':
         specifier: workspace:*
         version: link:../../packages/vite-plugin-solid-svg
@@ -496,59 +496,59 @@ importers:
         version: 2.4.1
       '@solid-primitives/focus':
         specifier: catalog:primitives
-        version: 1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/interaction':
         specifier: catalog:primitives
-        version: 1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/intersection-observer':
         specifier: catalog:primitives
-        version: 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/media':
         specifier: catalog:primitives
-        version: 4.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/mutation-observer':
         specifier: catalog:primitives
-        version: 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/pointer':
         specifier: catalog:primitives
-        version: 1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/refs':
         specifier: catalog:primitives
-        version: 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/resize-observer':
         specifier: catalog:primitives
-        version: 4.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 4.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/scheduled':
         specifier: catalog:primitives
-        version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/transition-group':
         specifier: catalog:primitives
-        version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidmaterial/icons':
         specifier: workspace:*
         version: link:../icons
       solid-js:
         specifier: ^2.0.0
-        version: 2.0.4
+        version: 2.0.5
     devDependencies:
       '@fontsource-variable/roboto-flex':
         specifier: 5.2.8
         version: 5.2.8
       '@solidjs/compiler':
         specifier: catalog:solid
-        version: 2.0.3
+        version: 2.0.4
       '@solidjs/router':
         specifier: catalog:solid
-        version: 2.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/testing-library':
         specifier: catalog:testing
-        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+        version: 1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/vite-plugin':
         specifier: catalog:vite
-        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+        version: 3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       '@solidjs/web':
         specifier: catalog:solid
-        version: 2.0.4(solid-js@2.0.4)
+        version: 2.0.5(solid-js@2.0.5)
       '@solidmaterial/vite-plugin-solid-svg':
         specifier: workspace:*
         version: link:../vite-plugin-solid-svg
@@ -581,7 +581,7 @@ importers:
         version: 10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       storybook-solidjs-vite:
         specifier: catalog:storybook
-        version: 10.7.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(typescript@6.0.2)(vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+        version: 10.7.4(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)(storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(typescript@6.0.2)(vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       tsdown:
         specifier: catalog:tsdown
         version: 0.23.5(@tsdown/css@0.23.5)(@volar/typescript@2.4.28)(oxc-resolver@11.21.2)(typescript@6.0.2)
@@ -599,7 +599,7 @@ importers:
         version: 24.13.2
       solid-js:
         specifier: catalog:solid
-        version: 2.0.4
+        version: 2.0.5
       tsdown:
         specifier: catalog:tsdown
         version: 0.23.5(@tsdown/css@0.23.5)(@volar/typescript@2.4.28)(oxc-resolver@11.21.2)(typescript@6.0.2)
@@ -1559,14 +1559,14 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/focus@1.0.0':
-    resolution: {integrity: sha512-Zg110I0UkpAoMK7C+vXSAptoqamZt7GXLPuSVQqiTajLhTwTVTYGS04pEsQezfiHJYghgVYSHOFO9r/rLWKmFQ==}
+  '@solid-primitives/focus@1.1.0':
+    resolution: {integrity: sha512-mEM9QeR5/tTo/kK7ScPLQ8xtFYijp8UeaG1VEkxn9NyJXukMGAokQd4PmSOcmvs7lB3Sbd1/rPwcfp5IvPvq+g==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/interaction@1.0.0':
-    resolution: {integrity: sha512-PN4K92MERywHNVPq3/H3alk7mbqpTxv0xe+r0Pr3dt01Pv+HY+KxPqWeFFwEQNvoCPcV5WSNb8c0VmfmNC46cQ==}
+  '@solid-primitives/interaction@1.1.0':
+    resolution: {integrity: sha512-YNpk5aKAtGnBewYuGlgRYtV+iIxAegTndmZ/esdI8hSg1YtA5oSvGCPssPiRM+hv+El5Z0Vh7WzbxiKoGTH86Q==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -1583,8 +1583,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/mutation-observer@3.0.0':
-    resolution: {integrity: sha512-4qVUsTgd0taV1JYqC8zeVGO0k/c+pgZZoTlQ8Mk6RS1UgoWrli+upSk9U7E7DjbzMox89R4vUmyd38SWMYnqQA==}
+  '@solid-primitives/mutation-observer@3.0.1':
+    resolution: {integrity: sha512-DK9zoMgrFfRxHmc3AblvkdAmfkJHDdRYLqMCty33IHWaZKnQREjV4bz+N+sJUMlezB/NxYbphrUd95pU8NKG7w==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -1601,8 +1601,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/resize-observer@4.0.0':
-    resolution: {integrity: sha512-J+O70F3LL9GCDZ0iUEmL4yZnUOoWgCzyCN9KL2FcqZSNgY0TVj7vUTgAJaL+wOGsz1VReBrRK02b9DxutE9SMA==}
+  '@solid-primitives/resize-observer@4.1.0':
+    resolution: {integrity: sha512-/7fCgnblzeDxC5P+vOb271wMoJrKcJCUScIlYFfVfhlKyAOznbf4mBGA/PR+m6xKiziVciSpkOQ9O1GBjzfXcg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -1613,8 +1613,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/scheduled@2.0.0':
-    resolution: {integrity: sha512-NBfY37wR/rgXRTjf8y1oPUZnENEf3aXYXGfSkc5eWWty1rxKhtBPVoGWX3O9OFkuFsZsiovfBQUXKz/BbjkCqg==}
+  '@solid-primitives/scheduled@2.1.0':
+    resolution: {integrity: sha512-+bUxyl/HCG7yXOeOhtIdVZxcDW7BGsVKgW46VyfwYQnZBtBbg/y7bDRlem831XF7hvg8UNefpm4nfkQVDsp/Xg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -1625,8 +1625,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/storage@5.0.0':
-    resolution: {integrity: sha512-HNZxmWrOqiz8kzxrSkghP2DTVrIxzgYmE2txT9K/OiHV1ReCbcW/OzCFchvUguJzhxqi4YCkU36B2JSUgO5/Og==}
+  '@solid-primitives/storage@5.0.1':
+    resolution: {integrity: sha512-euC7xJ/skaiAbgv3k6wmM7I6IuEpsp55CKCwx01XT4kN1Y5EKj50Duce/h0QifmHAyT+7ZCq/7x442ml0R1R+Q==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       '@tauri-apps/plugin-store': '*'
@@ -1646,39 +1646,45 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solidjs/compiler-darwin-arm64@2.0.3':
-    resolution: {integrity: sha512-X0HUNmnrQDayNdnJeXpu96qtHqyHMFAFyOkXN9U4DCc0s+Mx6W30RvyPK7TedMao05osAdr/wWg5ycICxFdRww==}
+  '@solid-primitives/utils@7.0.1':
+    resolution: {integrity: sha512-g5gcdsAF/lI2Pa/U+Hrj4FzE2CUCQiu7QCFcNrmX8jAPJvf8qOOYEA3DjcHHUCcIW2HSo9T5MEXkfYdZ9m5J4w==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@solidjs/compiler-darwin-arm64@2.0.4':
+    resolution: {integrity: sha512-RRhqp7t0qA2kVfD9oPDSO/KJzc9H0hdJJbboxOrZj2GHrhrjd2+zCZertHrgikenQPZOX+TnjfF5nquRR1daQw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@solidjs/compiler-darwin-x64@2.0.3':
-    resolution: {integrity: sha512-N0bySpSsxB4xwF66yqJwnPCzCqnxaorkyucJqFtgl6u3Wi8cYcmUFW9+6CyDm5YLVQBBDnl622KS4t51LD8yNw==}
+  '@solidjs/compiler-darwin-x64@2.0.4':
+    resolution: {integrity: sha512-8Tc43slX3Nf7QeiXEPFJ3DMcJiQ3K89hVDl7YhHlmscUm3Qp7hKU3kLKOnEL4LyXa7YMnjCl3tZHRyjNWLDRSA==}
     cpu: [x64]
     os: [darwin]
 
-  '@solidjs/compiler-linux-arm64-gnu@2.0.3':
-    resolution: {integrity: sha512-ZxXB/qtHDYlucbBfLRvjGXFjAv1dLs/3PvA0IgU2IjcF0YmBjzHvYp25o7UFi07HLrAsSRZXasND7R2VKMcBLw==}
+  '@solidjs/compiler-linux-arm64-gnu@2.0.4':
+    resolution: {integrity: sha512-ohCDPDuB/qcrGJ2QI9UfzcGn83HKaAxrOSq/3hrOVMEW/116ppg1xYYBw53U8Xtt9WYWXqDM2NHNp9pxy2aDnA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@solidjs/compiler-linux-x64-gnu@2.0.3':
-    resolution: {integrity: sha512-xcJp6ApQu30uC+74lj8beulmaZsVo7kXjI+rPgH6SXhRcv74XXa7yvbAyO0v+66+dPXuUT6ztxy5q9zHrfMx+g==}
+  '@solidjs/compiler-linux-x64-gnu@2.0.4':
+    resolution: {integrity: sha512-6YUyQNyhE16znihrhiHOTAf3yncnroasKtpioybbcpJxLQo7FlyVxYhL4ubk7Eabnra/NYLpQVut5Wrdp4GzzA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@solidjs/compiler-wasm32-wasi@2.0.3':
-    resolution: {integrity: sha512-DxM+IucpmkzKpS6d9WFMC8HKiw1/OJNx0aapsqMDgh9uPafM7n+lP2+lMI5zzeV7ZokVVGwXxqwhHVNX4hj/Fw==}
+  '@solidjs/compiler-wasm32-wasi@2.0.4':
+    resolution: {integrity: sha512-OlEZ3YFoEezbaYkhHYzuXJd3JNULEMb0rnpvvI5zZQXfaChVRT0xLNdAfcWxke7cjnbUTxrKISkdOAwnVfLTaQ==}
     engines: {node: '>=14.0.0'}
 
-  '@solidjs/compiler-win32-x64-msvc@2.0.3':
-    resolution: {integrity: sha512-nRY5PkGieRnyUH1HASIq3V0YSzfozLQS5U3rSglSqS1a/MY/gAyvPBN2MOtqXBM+QtcOBwHoTLvI0Tx69uzmCQ==}
+  '@solidjs/compiler-win32-x64-msvc@2.0.4':
+    resolution: {integrity: sha512-DLHeWcECySKAn7MQH2AOMUd4jNlqutiBRkCEKwt14lL+wzxwSnPsGZceA7VcTHapWr6pucouK96O3hifSOwCxw==}
     cpu: [x64]
     os: [win32]
 
-  '@solidjs/compiler@2.0.3':
-    resolution: {integrity: sha512-05CTYXgogEf1Ww7AXFRKbIhmev5RrEyEumBjqyubTD0015l26f6DySW8/pbkEcWIaSRzTtbE4usuMIOOugig/Q==}
+  '@solidjs/compiler@2.0.4':
+    resolution: {integrity: sha512-RKpjb0DietZiM0vAixqJZxkGNhu0zjBzitrk5yGqKW81wLckpNJpEi4c07bZ+Z62MWLAWrh95V1zvLTG+V4eMw==}
 
   '@solidjs/meta@2.0.0':
     resolution: {integrity: sha512-DcT6PbCm03u8fkO8GEhLF/Dcz1vLIy4L1f3GaSbcaVpLn8nF+dJRRkrQ/7366HJecNZGRysrcHl5R7IynH1CAQ==}
@@ -1696,8 +1702,8 @@ packages:
       filesystem-routing:
         optional: true
 
-  '@solidjs/signals@2.0.4':
-    resolution: {integrity: sha512-U/Z0DOsoJO18Wsw/5piSrJhtj85nMOOD/ldn8ZP+CCA5RVcu4GDheNTOECOZwxCS+l7BVIzIakToJC91Q6lMXQ==}
+  '@solidjs/signals@2.0.5':
+    resolution: {integrity: sha512-oiqlo1pQYs6YjXqmdHv7Iw8K8LPUeez0JHrLCViZg7JfPGyF+0yTjPLoI9tsW6GIla6dPwFuVX+1ChSWpuGugQ==}
     engines: {node: '>=22.12.0'}
 
   '@solidjs/testing-library@1.0.0-rc.2':
@@ -1728,11 +1734,11 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
-  '@solidjs/web@2.0.4':
-    resolution: {integrity: sha512-E7bEnI/+z5Lj8fthibMbud8zXbdn5fc0/QJpC4kruxmVIwj/FyrkgiMVqfBmILjaYtKXD3QNEZCKyTV3agbH5A==}
+  '@solidjs/web@2.0.5':
+    resolution: {integrity: sha512-Ko6SGud0TeytNFpho1jw4O86cUjZkSUdOqY8OR150LSzqTu8e5CsA1fWZdcSwrH9hmqM3Ky9wRr/E+yG+LiDrg==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
-      solid-js: ^2.0.4
+      solid-js: ^2.0.5
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -2592,8 +2598,8 @@ packages:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
 
-  solid-js@2.0.4:
-    resolution: {integrity: sha512-RaBVDtzYGgQEAcMa9QgyT8UdzOayFgXJ1w1/f8vz7aoeF5tQDZwrHLfM1PDTIuprb8RdMWFGZwwyKCXtXEUX0w==}
+  solid-js@2.0.5:
+    resolution: {integrity: sha512-NCckQA6aM+SJQqRJr8Cnb6l7xqKrwW1srq6Ebz09LH7cOFlj8lUxY9UmrnMjjzlPW2Ylq+hyyp+0f2hHyfN8lA==}
     engines: {node: '>=22.12.0'}
 
   solid-refresh@0.6.3:
@@ -3535,173 +3541,178 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@solid-primitives/event-listener@3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/event-listener@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/focus@1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/focus@1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/interaction@1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/interaction@1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/intersection-observer@3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/intersection-observer@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/media@4.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/media@4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/mutation-observer@3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/mutation-observer@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/pointer@1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/pointer@1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/refs@3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/refs@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/resize-observer@4.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/resize-observer@4.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/rootless@2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/rootless@2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/scheduled@2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/scheduled@2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/static-store@1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/static-store@1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/storage@5.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/storage@5.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solid-primitives/transition-group@2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/transition-group@2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      solid-js: 2.0.5
     transitivePeerDependencies:
       - '@solidjs/web'
 
-  '@solid-primitives/utils@7.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solid-primitives/utils@7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solidjs/compiler-darwin-arm64@2.0.3':
+  '@solid-primitives/utils@7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solidjs/compiler-darwin-arm64@2.0.4':
     optional: true
 
-  '@solidjs/compiler-darwin-x64@2.0.3':
+  '@solidjs/compiler-darwin-x64@2.0.4':
     optional: true
 
-  '@solidjs/compiler-linux-arm64-gnu@2.0.3':
+  '@solidjs/compiler-linux-arm64-gnu@2.0.4':
     optional: true
 
-  '@solidjs/compiler-linux-x64-gnu@2.0.3':
+  '@solidjs/compiler-linux-x64-gnu@2.0.4':
     optional: true
 
-  '@solidjs/compiler-wasm32-wasi@2.0.3':
+  '@solidjs/compiler-wasm32-wasi@2.0.4':
     dependencies:
       '@emnapi/core': 1.11.3
       '@emnapi/runtime': 1.11.3
       '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
     optional: true
 
-  '@solidjs/compiler-win32-x64-msvc@2.0.3':
+  '@solidjs/compiler-win32-x64-msvc@2.0.4':
     optional: true
 
-  '@solidjs/compiler@2.0.3':
+  '@solidjs/compiler@2.0.4':
     optionalDependencies:
-      '@solidjs/compiler-darwin-arm64': 2.0.3
-      '@solidjs/compiler-darwin-x64': 2.0.3
-      '@solidjs/compiler-linux-arm64-gnu': 2.0.3
-      '@solidjs/compiler-linux-x64-gnu': 2.0.3
-      '@solidjs/compiler-wasm32-wasi': 2.0.3
-      '@solidjs/compiler-win32-x64-msvc': 2.0.3
+      '@solidjs/compiler-darwin-arm64': 2.0.4
+      '@solidjs/compiler-darwin-x64': 2.0.4
+      '@solidjs/compiler-linux-arm64-gnu': 2.0.4
+      '@solidjs/compiler-linux-x64-gnu': 2.0.4
+      '@solidjs/compiler-wasm32-wasi': 2.0.4
+      '@solidjs/compiler-win32-x64-msvc': 2.0.4
 
-  '@solidjs/meta@2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solidjs/meta@2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solidjs/router@2.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solidjs/router@2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
-      solid-js: 2.0.4
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
 
-  '@solidjs/signals@2.0.4': {}
+  '@solidjs/signals@2.0.5': {}
 
-  '@solidjs/testing-library@1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+  '@solidjs/testing-library@1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
       '@testing-library/dom': 10.4.2
-      solid-js: 2.0.4
+      solid-js: 2.0.5
 
-  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))':
+  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.7(supports-color@7.2.0))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))':
     dependencies:
       '@ampproject/remapping': 2.3.0
-      '@solidjs/compiler': 2.0.3
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      '@solidjs/compiler': 2.0.4
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
       magic-string: 0.30.21
       merge-anything: 5.1.7
-      solid-js: 2.0.4
+      solid-js: 2.0.5
       vite: 8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)
       vitefu: 1.1.3(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
     optionalDependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
       '@testing-library/jest-dom': 6.9.1
 
-  '@solidjs/web@2.0.4(solid-js@2.0.4)':
+  '@solidjs/web@2.0.5(solid-js@2.0.5)':
     dependencies:
       csstype: 3.2.3
       seroval: 1.8.1
       seroval-plugins: 1.8.0(seroval@1.8.1)
-      solid-js: 2.0.4
+      solid-js: 2.0.5
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -4027,12 +4038,12 @@ snapshots:
       html-entities: 2.3.3
       parse5: 7.3.0
 
-  babel-preset-solid@1.9.12(@babel/core@7.29.7(supports-color@7.2.0))(solid-js@2.0.4):
+  babel-preset-solid@1.9.12(@babel/core@7.29.7(supports-color@7.2.0))(solid-js@2.0.5):
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
       babel-plugin-jsx-dom-expressions: 0.40.7(@babel/core@7.29.7(supports-color@7.2.0))
     optionalDependencies:
-      solid-js: 2.0.4
+      solid-js: 2.0.5
 
   baseline-browser-mapping@2.11.15: {}
 
@@ -4554,18 +4565,18 @@ snapshots:
       mrmime: 2.0.1
       totalist: 3.0.1
 
-  solid-js@2.0.4:
+  solid-js@2.0.5:
     dependencies:
-      '@solidjs/signals': 2.0.4
+      '@solidjs/signals': 2.0.5
       seroval: 1.8.1
       seroval-plugins: 1.8.0(seroval@1.8.1)
 
-  solid-refresh@0.6.3(solid-js@2.0.4)(supports-color@7.2.0):
+  solid-refresh@0.6.3(solid-js@2.0.5)(supports-color@7.2.0):
     dependencies:
       '@babel/generator': 7.29.7
       '@babel/helper-module-imports': 7.29.7(supports-color@7.2.0)
       '@babel/types': 7.29.7
-      solid-js: 2.0.4
+      solid-js: 2.0.5
     transitivePeerDependencies:
       - supports-color
 
@@ -4577,7 +4588,7 @@ snapshots:
 
   std-env@4.1.0: {}
 
-  storybook-solidjs-vite@10.7.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(typescript@6.0.2)(vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)):
+  storybook-solidjs-vite@10.7.4(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)(storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(typescript@6.0.2)(vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)):
     dependencies:
       '@storybook/builder-vite': 10.6.7(storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
       '@storybook/global': 5.0.0
@@ -4585,12 +4596,12 @@ snapshots:
       '@volar/language-core': 2.4.28
       '@volar/typescript': 2.4.28
       semver: 7.8.5
-      solid-js: 2.0.4
+      solid-js: 2.0.5
       storybook: 10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       vite: 8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)
-      vite-plugin-solid: 2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
+      vite-plugin-solid: 2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
     optionalDependencies:
-      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
       typescript: 6.0.2
 
   storybook@10.6.7(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
@@ -4719,14 +4730,14 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)):
+  vite-plugin-solid@2.11.16(@testing-library/jest-dom@6.9.1)(solid-js@2.0.5)(supports-color@7.2.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)):
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
       '@types/babel__core': 7.20.5
-      babel-preset-solid: 1.9.12(@babel/core@7.29.7(supports-color@7.2.0))(solid-js@2.0.4)
+      babel-preset-solid: 1.9.12(@babel/core@7.29.7(supports-color@7.2.0))(solid-js@2.0.5)
       merge-anything: 5.1.7
-      solid-js: 2.0.4
-      solid-refresh: 0.6.3(solid-js@2.0.4)(supports-color@7.2.0)
+      solid-js: 2.0.5
+      solid-refresh: 0.6.3(solid-js@2.0.5)(supports-color@7.2.0)
       vite: 8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1)
       vitefu: 1.1.3(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.1)(jiti@2.6.1))
     optionalDependencies:
@@ -4811,23 +4822,23 @@ time:
   '@fontsource/google-sans-flex@5.2.3': '2026-04-05T02:07:03.914Z'
   '@material/material-color-utilities@0.4.0': '2026-01-21T18:35:58.484Z'
   '@material/web@2.4.1': '2025-10-27T16:18:45.720Z'
-  '@solid-primitives/focus@1.0.0': '2026-11-17T17:12:43.293Z'
-  '@solid-primitives/interaction@1.0.0': '2026-11-17T17:13:40.592Z'
+  '@solid-primitives/focus@1.1.0': '2026-11-28T03:34:17.503Z'
+  '@solid-primitives/interaction@1.1.0': '2026-11-28T03:31:25.344Z'
   '@solid-primitives/intersection-observer@3.0.0': '2026-11-17T17:13:09.198Z'
   '@solid-primitives/media@4.0.0': '2026-11-17T17:13:46.605Z'
-  '@solid-primitives/mutation-observer@3.0.0': '2026-11-17T17:14:53.053Z'
+  '@solid-primitives/mutation-observer@3.0.1': '2026-11-28T03:34:17.845Z'
   '@solid-primitives/pointer@1.0.0': '2026-11-17T17:13:57.953Z'
   '@solid-primitives/refs@3.0.0': '2026-11-17T17:13:14.123Z'
-  '@solid-primitives/resize-observer@4.0.0': '2026-11-17T17:13:15.564Z'
-  '@solid-primitives/scheduled@2.0.0': '2026-11-17T17:13:14.966Z'
-  '@solid-primitives/storage@5.0.0': '2026-11-17T17:14:48.030Z'
+  '@solid-primitives/resize-observer@4.1.0': '2026-11-28T03:31:29.033Z'
+  '@solid-primitives/scheduled@2.1.0': '2026-11-28T03:42:37.158Z'
+  '@solid-primitives/storage@5.0.1': '2026-11-26T18:19:25.530Z'
   '@solid-primitives/transition-group@2.0.0': '2026-11-17T17:13:47.032Z'
-  '@solidjs/compiler@2.0.3': '2026-11-25T00:52:33.735Z'
+  '@solidjs/compiler@2.0.4': '2026-12-06T10:16:46.369Z'
   '@solidjs/meta@2.0.0': '2026-11-17T08:21:40.155Z'
   '@solidjs/router@2.0.1': '2026-11-20T03:04:37.403Z'
   '@solidjs/testing-library@1.0.0-rc.2': '2026-10-21T19:25:26.115Z'
   '@solidjs/vite-plugin@3.0.1': '2026-11-17T20:34:55.263Z'
-  '@solidjs/web@2.0.4': '2026-11-25T00:53:41.270Z'
+  '@solidjs/web@2.0.5': '2026-12-06T10:16:33.740Z'
   '@storybook/addon-a11y@10.6.7': '2026-11-10T11:33:38.812Z'
   '@storybook/addon-docs@10.6.7': '2026-11-10T11:49:09.970Z'
   '@tsconfig/strictest@2.0.8': '2025-11-13T04:19:37.439Z'
@@ -4842,7 +4853,7 @@ time:
   oxlint-tsgolint@7.0.2003: '2026-09-24T15:18:41.730Z'
   oxlint@1.87.0: '2026-10-05T11:05:35.081Z'
   playwright@1.64.1: '2026-10-14T11:54:49.998Z'
-  solid-js@2.0.4: '2026-11-25T00:53:35.909Z'
+  solid-js@2.0.5: '2026-12-06T10:16:27.114Z'
   storybook-solidjs-vite@10.7.4: '2026-10-20T15:33:28.113Z'
   storybook@10.6.7: '2026-11-10T11:36:21.119Z'
   tsdown@0.23.5: '2026-11-03T16:17:02.632Z'
