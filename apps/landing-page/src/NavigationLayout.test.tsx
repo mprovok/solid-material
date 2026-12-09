@@ -1,7 +1,8 @@
 import type { Component } from 'solid-js';
 
-import { createRouter, memoryHistory } from '@solidjs/router';
+import { createRouter, memoryHistory, useNavigate } from '@solidjs/router';
 import { render } from '@solidjs/testing-library';
+import { MaterialButton } from '@solidmaterial/material/components/button';
 import { MaterialSkeletonManager } from '@solidmaterial/material/components/skeleton';
 import { MaterialTheme } from '@solidmaterial/material/styling';
 import { lazy } from 'solid-js';
@@ -10,16 +11,36 @@ import { page } from 'vitest/browser';
 
 import { NavigationLayout } from './NavigationLayout';
 
-const LazyPage: Component = lazy(async () => {
-  const { promise, resolve } = Promise.withResolvers<{ default: Component }>();
-  setTimeout(() => resolve({ default: () => <div data-testid="lazy-page">lazy page</div> }), 500);
-  return promise;
-});
+const lazyPageWithDelay = (ms: number) =>
+  lazy(async () => {
+    const { promise, resolve } = Promise.withResolvers<{ default: Component }>();
+    setTimeout(() => resolve({ default: () => <div data-testid="lazy-page">lazy page</div> }), ms);
+    return promise;
+  });
 
-const renderColdRoute = () => {
+const LazyPage: Component = lazyPageWithDelay(500);
+
+const EagerPage: Component = () => {
+  const navigate = useNavigate();
+  return (
+    <div data-testid="eager-page">
+      <MaterialButton variant="tonal" onClick={() => navigate('/lazy')}>
+        go lazy
+      </MaterialButton>
+    </div>
+  );
+};
+
+const renderApp = (initialPath: string, chunkMs = 500) => {
+  // A fresh lazy component per render so module-level chunk caches cannot
+  // short-circuit a slower in-flight read
+  const SlowLazyPage = chunkMs === 500 ? LazyPage : lazyPageWithDelay(chunkMs);
   const TestApp = createRouter({
-    routes: [{ path: '/lazy', component: LazyPage }],
-    history: memoryHistory('/lazy')
+    routes: [
+      { path: '/', component: EagerPage },
+      { path: '/lazy', component: SlowLazyPage }
+    ],
+    history: memoryHistory(initialPath)
   });
 
   const { baseElement, container } = render(() => (
@@ -31,6 +52,8 @@ const renderColdRoute = () => {
   ));
   return { container, screen: page.elementLocator(baseElement) };
 };
+
+const renderColdRoute = () => renderApp('/lazy');
 
 describe('NavigationLayout', () => {
   afterEach(() => {
@@ -45,7 +68,7 @@ describe('NavigationLayout', () => {
 
       // Given the lazy route chunk is still in flight after mount
       // Then the loading boundary pulses over the placeholder-sized pane,
-      // exactly once — the navigation overlay stays off with no previous route
+      // exactly once — the declared pending stays off with no previous route
       await expect.element(screen.getByElement('sm-skeleton').first()).toBeVisible();
       expect(container.querySelectorAll('sm-skeleton[data-show]')).toHaveLength(1);
 
@@ -76,6 +99,30 @@ describe('NavigationLayout', () => {
       await vi.waitFor(() => expect(container.querySelectorAll('sm-skeleton')).toHaveLength(0));
 
       expect(console.warn).not.toHaveBeenCalledWith(expect.stringContaining('ASYNC_OUTSIDE_LOADING_BOUNDARY'));
+    });
+
+    it('covers a held navigation with the declared pulse while the old route stays', async () => {
+      const { container, screen } = renderApp('/', 1500);
+
+      // Given the eager route is showing with no pulse
+      await expect.element(screen.getByTestId('eager-page')).toBeVisible();
+      await expect.element(screen.getByElement('sm-skeleton').first()).not.toBeInTheDocument();
+
+      // When navigating to a lazy route whose chunk is still in flight
+      await screen.getByText('go lazy').click();
+
+      // Then the declared pending pulses over the still-visible old route,
+      // as the single pulse the merged boundary renders
+      // (synchronous snapshots: awaited locator polling would outlast the hold)
+      expect(container.querySelectorAll('sm-skeleton[data-show]')).toHaveLength(1);
+      expect(container.querySelectorAll('sm-skeleton')).toHaveLength(1);
+      expect(container.querySelector('[data-testid="eager-page"]')).not.toBeNull();
+      expect(container.querySelector('[data-testid="lazy-page"]')).toBeNull();
+
+      // When the chunk lands and the navigation commits
+      // Then the content swaps in and the pulse drops
+      await expect.element(screen.getByTestId('lazy-page')).toBeVisible();
+      await expect.element(screen.getByElement('sm-skeleton').first()).not.toBeInTheDocument();
     });
   });
 });
