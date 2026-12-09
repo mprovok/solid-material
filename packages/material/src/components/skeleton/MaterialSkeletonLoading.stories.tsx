@@ -98,3 +98,19 @@ export const Refetch = meta.story({
     );
   }
 });
+
+export const DeclaredPending = meta.story({
+  render: () => {
+    const [show, setShow] = createSignal(false);
+    return (
+      <div style={{ display: 'grid', gap: '1rem', 'justify-items': 'start' }}>
+        <MaterialSkeletonLoading show={show()} placeholder={<Placeholder />}>
+          <Load flight={startLoad(0)} />
+        </MaterialSkeletonLoading>
+        <MaterialButton variant="tonal" onClick={() => setShow(held => !held)}>
+          Declare pending
+        </MaterialButton>
+      </div>
+    );
+  }
+});
