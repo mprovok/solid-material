@@ -1,7 +1,7 @@
 import type { PathEnd, RouteComponent, RouterInstance } from '@solidjs/router';
 import type { Component } from 'solid-js';
 
-import { createRouter } from '@solidjs/router';
+import { createRouter, intentPreload } from '@solidjs/router';
 import { lazy } from 'solid-js';
 
 import RouteGetStarted from './routes/get-started';
@@ -38,6 +38,9 @@ export const Router: RouterInstance<
     }
   ]
 > = createRouter({
+  // Warm lazy route chunks on hover/focus/touchstart so a click lands on a
+  // loaded module and the location write is not held on first navigation
+  preloadLinks: intentPreload(),
   routes: [
     { path: '/', component: RouteHome },
     { path: '/get-started', component: RouteGetStarted },
