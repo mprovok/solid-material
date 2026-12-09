@@ -251,8 +251,10 @@ describe('MaterialCheckbox', () => {
 - `await waitFor(() => expect(cb).toHaveBeenCalledOnce())` only for
   indirect/async effects (events bubbling out of web components). No fake
   timers.
-- Stateful/controlled components: wrap in a file-local component that owns a
-  `createSignal` (simulating the parent app) instead of re-rendering manually.
+- Stateful/controlled components: declare `createSignal` at test-file scope and
+  pass its value through the render accessor (e.g. `checked={checked()}`); the
+  reactive graph updates the component on write, so no wrapper or re-render
+  helper is needed. Simulating the parent app is the test's job.
 - Parametrize whole suites with `describe.each(['standard', 'modal'] satisfies
   MaterialBottomSheetVariant[])('variant = $0', variant => { ... })`.
 
