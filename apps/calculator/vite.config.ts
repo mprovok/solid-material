@@ -1,9 +1,13 @@
-import type { Plugin } from 'vite';
+import type { Plugin, ViteBuilder } from 'vite';
 
 import solidPlugin from '@solidjs/vite-plugin';
 import solidSvg from '@solidmaterial/vite-plugin-solid-svg';
 // oxlint-disable-next-line import/no-nodejs-modules
+import { createHash } from 'node:crypto';
+// oxlint-disable-next-line import/no-nodejs-modules
 import { readFileSync } from 'node:fs';
+// oxlint-disable-next-line import/no-nodejs-modules
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 // oxlint-disable-next-line import/no-nodejs-modules
 import path from 'node:path';
 import { defineConfig } from 'vite';
@@ -41,9 +45,75 @@ const withServiceWorkerEntry = (): Plugin => {
   };
 };
 
+const POST_BUILD_EXCLUDED = new Set(['sw.js', 'precache-manifest.json']);
+const REVISION_COMMENT = /\n?\/\/ precache revision: [0-9a-f]{64}\n?$/u;
+
+const collectFiles = async (dir: string, subdir = ''): Promise<string[]> => {
+  const entries = await readdir(path.join(dir, subdir), { withFileTypes: true });
+  const nested = await Promise.all(
+    entries.map(async entry => {
+      const relative = path.join(subdir, entry.name);
+
+      if (entry.isDirectory()) {
+        return entry.name === '.vite' ? [] : collectFiles(dir, relative);
+      }
+      return POST_BUILD_EXCLUDED.has(relative) ? [] : [relative];
+    })
+  );
+
+  return nested.flat();
+};
+
+// Reads the build output from disk after every environment build, not from the
+// in-memory bundle, so copied public/ files are covered too. The post-ordered
+// hook runs after the solid start prerender has written the final index.html
+// and after the ssr build removed its build-only files (.vite/manifest.json).
+const generatePrecacheManifest = (): Plugin => ({
+  name: 'generate-precache-manifest',
+  apply: 'build',
+  buildApp: {
+    order: 'post',
+    async handler(builder: ViteBuilder) {
+      const { client } = builder.environments;
+      if (client === undefined) {
+        return;
+      }
+      const {
+        base,
+        build: { outDir }
+      } = client.config;
+
+      const prefix = base.endsWith('/') ? base : `${base}/`;
+
+      const collected = await collectFiles(outDir);
+      const files = collected
+        .map(relative => relative.split(path.sep).join('/'))
+        // oxlint-disable-next-line unicorn/no-array-sort -- Array#toSorted is not visible to the type-aware linter for this file
+        .sort();
+
+      const revision = createHash('sha256');
+      const hashed = await Promise.all(
+        files.map(async relative => {
+          const url = `${prefix}${relative}`;
+          const content = await readFile(path.join(outDir, relative));
+          return { url, content };
+        })
+      );
+      for (const { url, content } of hashed) {
+        revision.update(url).update(content);
+      }
+      await writeFile(path.join(outDir, 'precache-manifest.json'), JSON.stringify(hashed.map(({ url }) => url)));
+
+      const swPath = path.join(outDir, 'sw.js');
+      const sw = await readFile(swPath, 'utf8');
+      await writeFile(swPath, `${sw.replace(REVISION_COMMENT, '')}\n// precache revision: ${revision.digest('hex')}\n`);
+    }
+  }
+});
+
 // oxlint-disable-next-line import/no-default-export
 export default defineConfig({
-  plugins: [solidPlugin({ start: true }), solidSvg(), withServiceWorkerEntry()],
+  plugins: [solidPlugin({ start: true }), solidSvg(), generatePrecacheManifest(), withServiceWorkerEntry()],
   server: {
     port: 4000
   },
