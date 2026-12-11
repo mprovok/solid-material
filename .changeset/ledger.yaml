@@ -61,6 +61,15 @@
   dir: apps/calculator
   intents:
     - nice-aliens-knock
+'@solidmaterial/calculator@2.0.2':
+  dir: apps/calculator
+  intents:
+    - busy-keys-stare
+    - clever-cobras-ask
+    - deep-mice-raise
+    - floppy-papayas-shine
+    - free-berries-like
+    - wicked-terms-grab
 '@solidmaterial/hero@1.1.0':
   dir: apps/hero
   intents:
@@ -74,6 +83,11 @@
     - eleven-camels-beam
     - tangy-plants-crash
     - tasty-lilies-own
+'@solidmaterial/hero@2.0.2':
+  dir: apps/hero
+  intents:
+    - clever-cobras-ask
+    - wicked-terms-grab
 '@solidmaterial/icons@1.0.0':
   dir: packages/icons
   intents:
@@ -136,6 +150,25 @@
   dir: apps/landing-page
   intents:
     - nice-aliens-knock
+'@solidmaterial/landing-page@2.0.2':
+  dir: apps/landing-page
+  intents:
+    - busy-keys-stare
+    - chubby-crews-give
+    - clever-cobras-ask
+    - dark-windows-love
+    - eleven-ends-buy
+    - eleven-otters-clap
+    - free-berries-like
+    - green-bars-care
+    - little-bees-drive
+    - odd-ties-spend
+    - proud-beds-cross
+    - ready-mice-attend
+    - silly-goats-knock
+    - thin-showers-repair
+    - wicked-terms-grab
+    - wild-spies-jam
 '@solidmaterial/material@1.0.0':
   dir: packages/material
   intents:
@@ -216,6 +249,25 @@
     - cuddly-files-warn
     - khaki-peaches-accept
     - some-eels-shout
+'@solidmaterial/material@2.2.0':
+  dir: packages/material
+  intents:
+    - cyan-tigers-wonder
+    - dark-teeth-deny
+    - dirty-wolves-eat
+    - dull-hornets-send
+    - easy-actors-fix
+    - few-hotels-smell
+    - floppy-files-repair
+    - forty-badgers-march
+    - little-lilies-rush
+    - many-crews-buy
+    - mighty-cobras-stop
+    - purple-radios-fall
+    - ready-results-wonder
+    - slow-rivers-read
+    - swift-zebras-send
+    - wild-spies-jam
 '@solidmaterial/vite-plugin-solid-svg@1.0.0':
   dir: packages/vite-plugin-solid-svg
   intents:

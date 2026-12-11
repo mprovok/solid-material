@@ -1,5 +1,16 @@
 # @solidmaterial/hero
 
+## 2.0.2
+
+### Patch Changes
+
+- Add Roboto Flex as a direct dependency so rendering is unchanged now that the library no longer ships fonts
+
+- Drop manual material cascade layer statements now that the material package pins them
+
+- Updated dependencies:
+  - @solidmaterial/material@2.2.0
+
 ## 2.0.1
 
 ### Patch Changes

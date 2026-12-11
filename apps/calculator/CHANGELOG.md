@@ -1,5 +1,24 @@
 # @solidmaterial/calculator
 
+## 2.0.2
+
+### Patch Changes
+
+- Fix dev SSR by inlining material-color-utilities through Vite ssr.noExternal
+
+- Add Roboto Flex as a direct dependency so rendering is unchanged now that the library no longer ships fonts
+
+- Generate service worker precache manifest from client build
+
+- Migrate calculator to vite plugin start mode
+
+- Layer global typography styling into the document head
+
+- Drop manual material cascade layer statements now that the material package pins them
+
+- Updated dependencies:
+  - @solidmaterial/material@2.2.0
+
 ## 2.0.1
 
 ### Patch Changes
