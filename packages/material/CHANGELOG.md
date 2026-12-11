@@ -1,5 +1,43 @@
 # @solidmaterial/material
 
+## 2.2.0
+
+### Minor Changes
+
+- Declare material cascade layer order in a shipped stylesheet
+
+- Add MaterialSkeletonLoading component
+
+- Ship design tokens, not fonts: remove the bundled Roboto Flex `@font-face` import and dependency
+
+- Add show prop to MaterialSkeletonLoading for declared pending
+
+- MaterialTheme no longer applies typography styles; apps embed `TYPOGRAPHY_CSS` from the styling export in their document head
+
+- Expose `--md-comp-skeleton-inset` as a skeleton pulse geometry hook
+
+### Patch Changes
+
+- Export MaterialSnackbar from the snackbar module; in-repo package exports now resolve to the built dist instead of src
+
+- Adopt typescale styles while MaterialTheme is mounted instead of on module import, fix the adoptedStyleSheets cleanup to remove only its own sheets, and document that MaterialTheme must be rendered exactly once
+
+- List items do not underline text
+
+- Fix navigation rail width relay tear by deriving it from the resize source with a memo
+
+- Keep pane and skeleton content geometry stable while a skeleton fades out
+
+- Fix tooltips broken by rolldown dead-code elimination in the dist build by using a signal-backed popover ref
+
+- Complete the Transition exit when no CSS transition is created
+
+- Fix drag-handle spacer effect-relay tears with event-driven onDrag and owned signal writes
+
+- Update Solid and Solid Primitives dependencies
+
+- Set light dark color scheme in styling reset and drop landing-page theme-color metas
+
 ## 2.1.0
 
 ### Minor Changes

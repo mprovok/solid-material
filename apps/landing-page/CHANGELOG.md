@@ -1,5 +1,44 @@
 # @solidmaterial/landing-page
 
+## 2.0.2
+
+### Patch Changes
+
+- Fix dev SSR by inlining material-color-utilities through Vite ssr.noExternal
+
+- Show a skeleton while lazy route navigation is pending
+
+- Add Roboto Flex as a direct dependency so rendering is unchanged now that the library no longer ships fonts
+
+- Convert list navigation to real anchors with view transitions
+
+- Migrate the landing page from the hand-wired SPA entry to the @solidjs/vite-plugin client start mode, emitting dist/client and moving site copies under dist/client
+
+- Preload latin font files in the document head
+
+- Layer global typography styling into the document head
+
+- Update docs snippets to solid start mode and restyle home feature cards
+
+- Drive held-navigation pulse via skeleton loading show prop
+
+- Pre-declare transitive browser deps of built material in landing-page test config
+
+- Enable intentPreload link preloading on the landing-page router
+
+- Inset the routed pane skeleton pulse like body layout panes
+
+- Wrap the routed pane in the skeleton loading boundary
+
+- Import @solidmaterial/material through package exports instead of relative source paths
+
+- Drop manual material cascade layer statements now that the material package pins them
+
+- Set light dark color scheme in styling reset and drop landing-page theme-color metas
+
+- Updated dependencies:
+  - @solidmaterial/material@2.2.0
+
 ## 2.0.1
 
 ### Patch Changes
