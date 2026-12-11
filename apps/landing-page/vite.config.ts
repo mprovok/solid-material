@@ -8,6 +8,12 @@ export default defineConfig({
   server: {
     port: 4000
   },
+  ssr: {
+    // material-color-utilities' internal imports omit file extensions; Vite
+    // must transform it so its resolver applies, instead of leaving the
+    // import to Node's ESM loader, which requires them.
+    noExternal: ['@material/material-color-utilities']
+  },
   build: {
     license: true,
     target: 'es2025',
