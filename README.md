@@ -68,7 +68,13 @@ import solidSvg from '@solidmaterial/vite-plugin-solid-svg';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [solidPlugin({ start: true }), solidSvg()]
+  plugins: [solidPlugin({ start: true }), solidSvg()],
+  ssr: {
+    // material-color-utilities' internal imports omit file extensions; Vite
+    // must transform it so its resolver applies, instead of leaving the
+    // import to Node's ESM loader, which requires them.
+    noExternal: ['@material/material-color-utilities']
+  }
 });
 ```
 
