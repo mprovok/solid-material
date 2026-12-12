@@ -51,7 +51,6 @@ catalogs:
     '@solid-primitives/intersection-observer': ^3.0.0
     '@solid-primitives/media': ^4.0.0
     '@solid-primitives/mutation-observer': ^3.0.1
-    '@solid-primitives/pointer': ^1.0.0
     '@solid-primitives/refs': ^3.0.0
     '@solid-primitives/resize-observer': ^4.1.0
     '@solid-primitives/scheduled': ^2.1.0

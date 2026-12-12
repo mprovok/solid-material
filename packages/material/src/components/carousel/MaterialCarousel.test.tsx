@@ -63,9 +63,8 @@ const renderCarousel = async (carousel?: Omit<MaterialCarouselProps, 'ariaLabel'
 
   // Park the real pointer on the body corner, away from the carousel: after
   // userEvent.click in another test the stationary mouse rests over the
-  // fixture, and the boundary/pointer events Chromium re-synthesizes for it
-  // would arm or drive the component's pointer listeners alongside the
-  // synthetic events dispatched by the drag tests
+  // fixture, and events re-synthesized for it must not interleave with the
+  // synthetic pointer events the drag tests dispatch
   await userEvent.hover(document.body, { position: { x: 0, y: 0 } });
 
   return { screen: page.elementLocator(baseElement), itemClickSpies };
@@ -239,6 +238,9 @@ describe('MaterialCarousel', () => {
   });
 
   describe('Drag', () => {
+    // The carousel captures the drag pointer on pointerdown, so out-of-area
+    // moves are retargeted to the carousel element: dispatching them there
+    // stands in for a drag that has left the carousel's bounds
     it('scrolls the carousel when dragging with the mouse', async () => {
       const { screen } = await renderCarousel();
 
@@ -247,14 +249,7 @@ describe('MaterialCarousel', () => {
       await expect.element(carousel).toBeVisible();
       expect(carousel.element().scrollLeft).toBe(0);
 
-      // When the pointer enters the carousel and is dragged to the left
-      carousel
-        .element()
-        .dispatchEvent(new PointerEvent('pointerenter', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
-      // Solid 2 stages signal writes until the next reactive flush: the enter
-      // handler's pointerId write is only visible to the down handler's guard
-      // after a flush, so flush between the synthetic dispatches
-      flush();
+      // When the pointer presses the carousel and is dragged to the left
       carousel.element().dispatchEvent(
         new PointerEvent('pointerdown', {
           pointerId: 1,
@@ -265,12 +260,6 @@ describe('MaterialCarousel', () => {
           cancelable: true
         })
       );
-
-      // The drag's move/up listeners are attached in render effects
-      // (createPerPointerListeners -> createEventListener), which run on the
-      // next reactive flush — flush so the moves reach attached listeners
-      flush();
-
       carousel.element().dispatchEvent(
         new PointerEvent('pointermove', {
           pointerId: 1,
@@ -312,7 +301,7 @@ describe('MaterialCarousel', () => {
       await expect.element(carousel).not.toHaveAttribute('data-dragging');
     });
 
-    it('ignores drag after pointer leaves', async () => {
+    it('keeps dragging when the pointer leaves the carousel', async () => {
       const { screen } = await renderCarousel();
 
       // Given the carousel is visible and not scrolled
@@ -320,20 +309,7 @@ describe('MaterialCarousel', () => {
       await expect.element(carousel).toBeVisible();
       expect(carousel.element().scrollLeft).toBe(0);
 
-      // When the pointer entered the carousel and then left it again
-      carousel
-        .element()
-        .dispatchEvent(new PointerEvent('pointerenter', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
-      // Solid 2 stages signal writes until the next reactive flush: flush so
-      // the enter's pointerId write settles before the leave clears it, and
-      // the leave's clear settles before the down handler reads it
-      flush();
-      carousel
-        .element()
-        .dispatchEvent(new PointerEvent('pointerleave', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
-      flush();
-
-      // and a pointer down and move of the same pointer id follows
+      // When the pointer presses the carousel and starts dragging
       carousel.element().dispatchEvent(
         new PointerEvent('pointerdown', {
           pointerId: 1,
@@ -344,6 +320,68 @@ describe('MaterialCarousel', () => {
           cancelable: true
         })
       );
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 400,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+
+      // and continues dragging outside the carousel, where captured moves are
+      // retargeted to the carousel element (see the describe's note)
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: -100,
+          clientY: 400,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+
+      // Then the carousel keeps scrolling and stays marked as dragging
+      await expect.poll(() => carousel.element().scrollLeft).toBeGreaterThan(100);
+      await expect.element(carousel).toHaveAttribute('data-dragging');
+
+      // When the drag is cancelled while outside
+      carousel
+        .element()
+        .dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
+      flush();
+
+      // Then the dragging marker is removed
+      await expect.element(carousel).not.toHaveAttribute('data-dragging');
+    });
+
+    it('disarms a drag whose pointer leaves the carousel without being captured', async () => {
+      const { screen } = await renderCarousel();
+
+      // Given the carousel is visible and not scrolled
+      const carousel = screen.getByElement('sm-carousel');
+      await expect.element(carousel).toBeVisible();
+      expect(carousel.element().scrollLeft).toBe(0);
+
+      // When the pointer presses the carousel and flicks out before the first
+      // move: no move captured the drag, and the pointerup lands outside, so
+      // only pointerleave is left to clear it
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointerdown', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 500,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+      carousel.element().dispatchEvent(new PointerEvent('pointerleave', { pointerId: 1, pointerType: 'mouse' }));
+
+      // and a stale move of the same pointer follows
       carousel.element().dispatchEvent(
         new PointerEvent('pointermove', {
           pointerId: 1,
@@ -356,20 +394,46 @@ describe('MaterialCarousel', () => {
       );
 
       // Then the carousel does not scroll and is not marked as dragging
-      await expect.poll(() => carousel.element().scrollLeft).toBe(0);
+      expect(carousel.element().scrollLeft).toBe(0);
       await expect.element(carousel).not.toHaveAttribute('data-dragging');
+    });
 
-      // When a pointer down and move with an unknown pointer id follows
-      carousel.element().dispatchEvent(
+    it('ignores pointers that have not pressed the carousel', async () => {
+      const { screen } = await renderCarousel();
+
+      // Given the carousel is visible and not scrolled
+      const carousel = screen.getByElement('sm-carousel');
+      const button = screen.getByRole('button', { name: 'Focusable (below)' });
+      await expect.element(carousel).toBeVisible();
+      expect(carousel.element().scrollLeft).toBe(0);
+
+      // When the pointer presses a sibling of the carousel and drags
+      button.element().dispatchEvent(
         new PointerEvent('pointerdown', {
-          pointerId: 2,
+          pointerId: 1,
           pointerType: 'mouse',
           clientX: 500,
-          clientY: 200,
+          clientY: 600,
           bubbles: true,
           cancelable: true
         })
       );
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 300,
+          clientY: 600,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+
+      // Then the carousel does not scroll and is not marked as dragging
+      expect(carousel.element().scrollLeft).toBe(0);
+      await expect.element(carousel).not.toHaveAttribute('data-dragging');
+
+      // When a pointer moves over the carousel without having pressed it
       carousel.element().dispatchEvent(
         new PointerEvent('pointermove', {
           pointerId: 2,
@@ -382,7 +446,42 @@ describe('MaterialCarousel', () => {
       );
 
       // Then the carousel still does not scroll
-      await expect.poll(() => carousel.element().scrollLeft).toBe(0);
+      expect(carousel.element().scrollLeft).toBe(0);
+      await expect.element(carousel).not.toHaveAttribute('data-dragging');
+    });
+
+    it('does not drag with touch pointers', async () => {
+      const { screen } = await renderCarousel();
+
+      // Given the carousel is visible and not scrolled
+      const carousel = screen.getByElement('sm-carousel');
+      await expect.element(carousel).toBeVisible();
+      expect(carousel.element().scrollLeft).toBe(0);
+
+      // When a touch pointer presses the carousel and drags
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointerdown', {
+          pointerId: 1,
+          pointerType: 'touch',
+          clientX: 500,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'touch',
+          clientX: 300,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+
+      // Then the carousel does not scroll: touch scrolls it natively
+      expect(carousel.element().scrollLeft).toBe(0);
       await expect.element(carousel).not.toHaveAttribute('data-dragging');
     });
   });
