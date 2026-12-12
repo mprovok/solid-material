@@ -133,7 +133,7 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
     >
       <DragHandle
         active={isActive()}
-        direction="horizontal"
+        direction={props.orientation}
         ariaLabel={props.dragHandleAriaLabel}
         ariaValueText={props.dragHandleAriaValue ? props.dragHandleAriaValue(dragHandlePositionData()) : undefined}
         ariaValue={dragHandleValuePercentage()}

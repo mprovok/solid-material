@@ -1,7 +1,7 @@
 import type { VoidComponent } from 'solid-js';
 
 import { render } from '@solidjs/testing-library';
-import { flush } from 'solid-js';
+import { createSignal, flush } from 'solid-js';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
@@ -20,11 +20,30 @@ interface SpacerFixtureProps {
 }
 
 // The drag handle sits centered in the 24px-wide spacer
-const SpacerFixture: VoidComponent<SpacerFixtureProps> = props => (
-  <div style={{ height: '400px', 'padding-inline': '1rem' }}>
-    <Spacer {...props.spacer} onMove={props.onMove} onDrag={props.onDrag} />
-  </div>
-);
+const SpacerFixture: VoidComponent<SpacerFixtureProps> = props => {
+  // The keyboard snapping reads the position prop, so track it like the
+  // real pane layout does: drags report the position at press time plus a
+  // delta, snaps report the absolute target plus 0. Writes arrive from
+  // pointer callbacks that run under an owner scope, so the signal must
+  // opt into owned writes
+  const [position, setPosition] = createSignal(props.spacer.position, { ownedWrite: true });
+
+  return (
+    <div style={{ height: '400px', 'padding-inline': '1rem' }}>
+      <Spacer
+        {...props.spacer}
+        position={position()}
+        maximum={props.spacer.maximum}
+        snapWidths={props.spacer.snapWidths}
+        onMove={(movedPosition, delta) => {
+          props.onMove(movedPosition, delta);
+          setPosition(Math.max(0, Math.min(props.spacer.maximum, movedPosition + delta)));
+        }}
+        onDrag={props.onDrag}
+      />
+    </div>
+  );
+};
 
 const renderSpacer = async (spacer?: Partial<Omit<SpacerProps, 'onMove' | 'onDrag'>>) => {
   const onMove = vi.fn();
@@ -459,7 +478,8 @@ describe('Spacer', () => {
         cancelable: true
       })
     );
-    expect(onMove).toHaveBeenLastCalledWith(200, -50);
+    // The second drag starts from the width the double-click snapped to
+    expect(onMove).toHaveBeenLastCalledWith(150, -50);
 
     // and the pointer is released
     handle
@@ -472,6 +492,161 @@ describe('Spacer', () => {
     // Then the second drag ends without leaving active state
     expect(onDrag).toHaveBeenLastCalledWith(false);
     await expect.element(spacer).not.toHaveAttribute('data-active');
+  });
+
+  it('walks the snap widths with the arrow keys from an arbitrary position', async () => {
+    const { screen, onMove } = await renderSpacer({ position: 150 });
+
+    // Given the drag handle inside the spacer is visible
+    const handle = screen.getByRole('separator', { name: 'Resize' });
+    await expect.element(handle).toBeVisible();
+    expect(onMove).not.toHaveBeenCalled();
+
+    // When the handle is activated with the keyboard
+    await userEvent.click(handle);
+    await userEvent.keyboard('{Enter}');
+
+    // and the arrow keys walk the snap widths: stepping away from the
+    // arbitrary position inserts it into the snap list to anchor the first
+    // step, and later steps walk the plain snap widths
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard('{ArrowLeft}');
+    await userEvent.keyboard('{ArrowRight}');
+
+    // Then the position snaps 150 -> 300 -> 100 -> 300
+    expect(onMove).toHaveBeenNthCalledWith(1, 300, 0);
+    expect(onMove).toHaveBeenNthCalledWith(2, 100, 0);
+    expect(onMove).toHaveBeenNthCalledWith(3, 300, 0);
+  });
+
+  it('snaps with the arrow keys after dragging to a position between snaps', async () => {
+    const { screen, onMove, onDrag } = await renderSpacer();
+
+    // Given the drag handle inside the spacer is visible
+    const handle = screen.getByRole('separator', { name: 'Resize' });
+    await expect.element(handle).toBeVisible();
+    expect(onMove).not.toHaveBeenCalled();
+
+    // When the pointer drags the handle 20px to the left and releases
+    handle.element().dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 500,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle.element().dispatchEvent(
+      new PointerEvent('pointermove', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 480,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle
+      .element()
+      .dispatchEvent(
+        new PointerEvent('pointerup', { pointerId: 1, pointerType: 'mouse', clientX: 480, bubbles: true })
+      );
+    flush();
+    expect(onMove).toHaveBeenLastCalledWith(200, -20);
+    expect(onDrag).toHaveBeenLastCalledWith(false);
+
+    // and the handle is activated with the keyboard: the ended drag reset
+    // hasMoved, so activation is still offered
+    await userEvent.click(handle);
+    await userEvent.keyboard('{Enter}');
+
+    // and the arrow keys snap from the dragged position, which the snap
+    // list only knows by inserting it before computing the next step
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard('{ArrowLeft}');
+
+    // Then the position snaps 180 -> 300 -> 100
+    expect(onMove).toHaveBeenNthCalledWith(2, 300, 0);
+    expect(onMove).toHaveBeenNthCalledWith(3, 100, 0);
+    expect(onDrag).toHaveBeenLastCalledWith(false);
+  });
+
+  it('stops moving left at the leftmost snap width after dragging past it', async () => {
+    const { screen, onMove } = await renderSpacer({ position: 110 });
+
+    // Given the drag handle inside the spacer is visible
+    const handle = screen.getByRole('separator', { name: 'Resize' });
+    await expect.element(handle).toBeVisible();
+    expect(onMove).not.toHaveBeenCalled();
+
+    // When the pointer drags the handle 20px to the left and releases,
+    // landing below the leftmost snap width
+    handle.element().dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 500,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle.element().dispatchEvent(
+      new PointerEvent('pointermove', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 480,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle
+      .element()
+      .dispatchEvent(
+        new PointerEvent('pointerup', { pointerId: 1, pointerType: 'mouse', clientX: 480, bubbles: true })
+      );
+    flush();
+    expect(onMove).toHaveBeenLastCalledWith(110, -20);
+
+    // and the handle is activated with the keyboard and ArrowRight snaps up
+    // to the leftmost snap width
+    await userEvent.click(handle);
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{ArrowRight}');
+
+    // Then the position is on the leftmost snap width
+    expect(onMove).toHaveBeenNthCalledWith(2, 100, 0);
+
+    // When ArrowLeft is pressed on the leftmost snap width
+    await userEvent.keyboard('{ArrowLeft}');
+
+    // Then the spacer does not move: hiding the pane is a snap width the
+    // pane layout itself adds, not the spacer
+    expect(onMove).toHaveBeenCalledTimes(2);
+  });
+
+  it('snaps vertically with the up and down arrow keys', async () => {
+    const { screen, onMove } = await renderSpacer({ orientation: 'vertical' });
+
+    // Given the vertical drag handle inside the spacer is visible
+    const handle = screen.getByRole('separator', { name: 'Resize' });
+    await expect.element(handle).toBeVisible();
+    expect(onMove).not.toHaveBeenCalled();
+
+    // When the handle is activated with the keyboard and the arrow keys
+    // snap down and up
+    await userEvent.click(handle);
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{ArrowUp}');
+
+    // Then the position snaps 200 -> 100 -> 300: ArrowDown steps below the
+    // pressed position and ArrowUp back above it
+    expect(onMove).toHaveBeenNthCalledWith(1, 100, 0);
+    expect(onMove).toHaveBeenNthCalledWith(2, 300, 0);
   });
 
   it('ignores pointers that have not pressed the spacer', async () => {
