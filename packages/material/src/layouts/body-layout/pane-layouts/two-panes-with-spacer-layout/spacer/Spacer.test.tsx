@@ -391,6 +391,89 @@ describe('Spacer', () => {
     expect(onMove).toHaveBeenCalledWith(150, 0);
   });
 
+  it('drags again after a drag and a double-click', async () => {
+    const { screen, onMove, onDrag } = await renderSpacer({ preferredWidth: 150 });
+
+    // Given the drag handle inside the spacer is visible
+    const spacer = screen.getByElement('sm-spacer');
+    const handle = screen.getByRole('separator', { name: 'Resize' });
+    await expect.element(handle).toBeVisible();
+    expect(onMove).not.toHaveBeenCalled();
+
+    // When the pointer presses the handle and is dragged to the left
+    handle.element().dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 500,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle.element().dispatchEvent(
+      new PointerEvent('pointermove', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 400,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    expect(onMove).toHaveBeenLastCalledWith(200, -100);
+
+    // and the pointer is released
+    handle
+      .element()
+      .dispatchEvent(
+        new PointerEvent('pointerup', { pointerId: 1, pointerType: 'mouse', clientX: 400, bubbles: true })
+      );
+    flush();
+    expect(onDrag).toHaveBeenLastCalledWith(false);
+    await expect.element(spacer).not.toHaveAttribute('data-active');
+
+    // and the handle is double-clicked: the ended drag reset hasMoved, so the
+    // preferred-width snap is still offered after dragging
+    await userEvent.dblClick(handle);
+    expect(onMove).toHaveBeenCalledWith(150, 0);
+
+    // When the pointer presses the handle and is dragged again
+    handle.element().dispatchEvent(
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 500,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    handle.element().dispatchEvent(
+      new PointerEvent('pointermove', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        clientX: 450,
+        clientY: 200,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+    expect(onMove).toHaveBeenLastCalledWith(200, -50);
+
+    // and the pointer is released
+    handle
+      .element()
+      .dispatchEvent(
+        new PointerEvent('pointerup', { pointerId: 1, pointerType: 'mouse', clientX: 450, bubbles: true })
+      );
+    flush();
+
+    // Then the second drag ends without leaving active state
+    expect(onDrag).toHaveBeenLastCalledWith(false);
+    await expect.element(spacer).not.toHaveAttribute('data-active');
+  });
+
   it('ignores pointers that have not pressed the spacer', async () => {
     const { screen, onMove, onDrag } = await renderSpacer();
 
