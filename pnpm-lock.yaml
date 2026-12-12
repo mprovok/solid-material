@@ -220,9 +220,6 @@ catalogs:
     '@solid-primitives/mutation-observer':
       specifier: ^3.0.1
       version: 3.0.1
-    '@solid-primitives/pointer':
-      specifier: ^1.0.0
-      version: 1.0.0
     '@solid-primitives/refs':
       specifier: ^3.0.0
       version: 3.0.0
@@ -509,9 +506,6 @@ importers:
       '@solid-primitives/mutation-observer':
         specifier: catalog:primitives
         version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/pointer':
-        specifier: catalog:primitives
-        version: 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/refs':
         specifier: catalog:primitives
         version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
@@ -1585,12 +1579,6 @@ packages:
 
   '@solid-primitives/mutation-observer@3.0.1':
     resolution: {integrity: sha512-DK9zoMgrFfRxHmc3AblvkdAmfkJHDdRYLqMCty33IHWaZKnQREjV4bz+N+sJUMlezB/NxYbphrUd95pU8NKG7w==}
-    peerDependencies:
-      '@solidjs/web': ^2.0.0
-      solid-js: ^2.0.0
-
-  '@solid-primitives/pointer@1.0.0':
-    resolution: {integrity: sha512-BtNbrCHoorbdCkN+o2uC2/BrURuuWk3VwWKv4hrx2UKhqZZoB6JQiXSGWT/DSPXMaNd2x578jkfDeT7mzqV/7Q==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -3581,14 +3569,6 @@ snapshots:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/pointer@1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
-    dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
-      solid-js: 2.0.5
-
   '@solid-primitives/refs@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
       '@solid-primitives/utils': 7.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
@@ -4827,7 +4807,6 @@ time:
   '@solid-primitives/intersection-observer@3.0.0': '2026-11-17T17:13:09.198Z'
   '@solid-primitives/media@4.0.0': '2026-11-17T17:13:46.605Z'
   '@solid-primitives/mutation-observer@3.0.1': '2026-11-28T03:34:17.845Z'
-  '@solid-primitives/pointer@1.0.0': '2026-11-17T17:13:57.953Z'
   '@solid-primitives/refs@3.0.0': '2026-11-17T17:13:14.123Z'
   '@solid-primitives/resize-observer@4.1.0': '2026-11-28T03:31:29.033Z'
   '@solid-primitives/scheduled@2.1.0': '2026-11-28T03:42:37.158Z'

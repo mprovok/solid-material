@@ -1,11 +1,11 @@
 import type { VoidComponent } from 'solid-js';
 
-import { createPerPointerListeners } from '@solid-primitives/pointer';
 import { createSignal, untrack } from 'solid-js';
 
 import type { DragHandleDirection, DragHandleMovement } from '../../../../drag-handle/DragHandle';
 import type { DragHandlePosition } from '../../../MaterialBodyLayout.types';
 
+import { createPointerDrag } from '../../../../../utils/pointer-drag';
 import { DragHandle } from '../../../../drag-handle/DragHandle';
 
 import styles from './Spacer.module.css';
@@ -34,13 +34,12 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
   const isActive = () => isPointerActive() || isKeyboardActive();
 
   let pointerRef!: HTMLDivElement;
+  let dragStartPosition = 0;
 
-  createPerPointerListeners({
-    onDown(pointer, onMove, onUp) {
-      if (!(pointer.target instanceof HTMLElement) || !pointerRef?.contains(pointer.target)) {
-        return;
-      }
-
+  const dragHandlers = createPointerDrag({
+    element: () => pointerRef,
+    start: () => {
+      dragStartPosition = props.position;
       setIsPointerActive(true);
       setHasMoved(false);
 
@@ -48,30 +47,16 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
       // so that animations for the width of the fixed pane can be disabled.
       // This causes the width of the pane to adjust instantly and not lag behind.
       props.onDrag(true);
-      const startPosition = props.position;
-
-      onMove(e => {
-        if (isActive()) {
-          setHasMoved(true);
-
-          switch (props.orientation) {
-            case 'horizontal': {
-              props.onMove?.(startPosition, e.clientX - pointer.clientX);
-              break;
-            }
-            case 'vertical': {
-              props.onMove?.(startPosition, e.clientY - pointer.clientY);
-              break;
-            }
-            // No default
-          }
-        }
-      });
-      onUp(() => {
-        setIsPointerActive(false);
-        setHasMoved(false);
-        props.onDrag(false);
-      });
+    },
+    move: (event, startPoint) => {
+      setHasMoved(true);
+      const delta = props.orientation === 'horizontal' ? event.clientX - startPoint.x : event.clientY - startPoint.y;
+      props.onMove?.(dragStartPosition, delta);
+    },
+    end: () => {
+      setIsPointerActive(false);
+      setHasMoved(false);
+      props.onDrag(false);
     }
   });
 
@@ -144,6 +129,7 @@ export const Spacer: VoidComponent<SpacerProps> = props => {
       data-orientation={props.orientation}
       onContextMenu={onContextMenu}
       onFocusOut={onFocusOutDragHandle}
+      {...dragHandlers}
     >
       <DragHandle
         active={isActive()}

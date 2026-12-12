@@ -70,7 +70,6 @@
     "@solid-primitives/intersection-observer": "catalog:primitives",
     "@solid-primitives/media": "catalog:primitives",
     "@solid-primitives/mutation-observer": "catalog:primitives",
-    "@solid-primitives/pointer": "catalog:primitives",
     "@solid-primitives/refs": "catalog:primitives",
     "@solid-primitives/resize-observer": "catalog:primitives",
     "@solid-primitives/scheduled": "catalog:primitives",

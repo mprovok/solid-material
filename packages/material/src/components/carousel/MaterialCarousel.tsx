@@ -1,10 +1,10 @@
 import type { FlowComponent } from 'solid-js';
 
-import { createPerPointerListeners } from '@solid-primitives/pointer';
 import { Show, createSignal } from 'solid-js';
 
 import { clickElement, createOnKeyDown, focusElement, isFocusableElement } from '../../utils/a11y';
 import { getPreviousOrNextFocusableElement } from '../../utils/focus';
+import { createPointerDrag } from '../../utils/pointer-drag';
 import { MaterialButton } from '../button/MaterialButton';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
 import { H3 } from '../typography/Typography';
@@ -31,29 +31,27 @@ export interface MaterialCarouselProps {
 
 export const MaterialCarousel: FlowComponent<MaterialCarouselProps> = props => {
   const [isActive, setIsActive] = createSignal(false);
-  const [pointerId, setPointerId] = createSignal<number>();
 
   // oxlint-disable-next-line no-unassigned-vars
   let pointerRef!: HTMLDivElement;
 
-  createPerPointerListeners({
-    target: pointerRef,
-    onDown(pointer, onMove, onUp) {
-      if (pointer.pointerType !== 'touch' && pointer.pointerId === pointerId()) {
-        const startPosition = pointerRef.scrollLeft;
-        onMove(e => {
-          pointer.preventDefault();
-          setIsActive(true);
-          const dx = e.clientX - pointer.clientX;
-          pointerRef.scrollLeft = startPosition - dx;
-        });
-        onUp(() => setIsActive(false));
-      }
+  let dragStartPosition = 0;
+
+  const dragHandlers = createPointerDrag({
+    element: () => pointerRef,
+    // Touch scrolls the carousel natively
+    accepts: event => event.pointerType !== 'touch',
+    start: () => {
+      dragStartPosition = pointerRef.scrollLeft;
+    },
+    move: (event, startPoint) => {
+      setIsActive(true);
+      pointerRef.scrollLeft = dragStartPosition - (event.clientX - startPoint.x);
+    },
+    end: () => {
+      setIsActive(false);
     }
   });
-
-  const onPointerEnter = (event: PointerEvent) => setPointerId(event.pointerId);
-  const onPointerLeave = () => setPointerId(undefined);
 
   // Move focus to element before or after carousel when pressing arrow up/down
   const onKeyPress = (key: string, items: HTMLElement[]) => {
@@ -121,8 +119,7 @@ export const MaterialCarousel: FlowComponent<MaterialCarouselProps> = props => {
                   '--md-comp-carousel-item-large-max-width': props.itemMaxWidth
                 }
           }
-          onPointerEnter={onPointerEnter}
-          onPointerLeave={onPointerLeave}
+          {...dragHandlers}
           onKeyDown={onKeyDown}
         >
           {props.children}
