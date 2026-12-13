@@ -1,7 +1,7 @@
 import type { Context, FlowComponent } from 'solid-js';
 
 import { createMutationObserver } from '@solid-primitives/mutation-observer';
-import { createContext, createSignal, onSettled } from 'solid-js';
+import { createContext, createSignal } from 'solid-js';
 
 export const MaterialSkeletonIndexContext: Context<{
   add: (target: Element) => void;
@@ -36,7 +36,7 @@ export const MaterialSkeletonManager: FlowComponent = props => {
     }
   };
 
-  const [observe, { stop }] = createMutationObserver([], { attributes: true }, onAttributeChange);
+  const [observe] = createMutationObserver([], { attributes: true }, onAttributeChange);
 
   const add = (target: Element) => {
     updateVisibleSkeletons();
@@ -50,10 +50,6 @@ export const MaterialSkeletonManager: FlowComponent = props => {
   const index = (target: Element): number => {
     return skeletons().indexOf(target);
   };
-
-  onSettled(() => {
-    return () => stop();
-  });
 
   return <MaterialSkeletonIndexContext value={{ add, remove, index }}>{props.children}</MaterialSkeletonIndexContext>;
 };
