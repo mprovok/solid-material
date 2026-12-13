@@ -358,6 +358,60 @@ describe('MaterialCarousel', () => {
       await expect.element(carousel).not.toHaveAttribute('data-dragging');
     });
 
+    it('ends the drag when the carousel loses pointer capture', async () => {
+      const { screen } = await renderCarousel();
+
+      // Given the carousel is visible and being dragged
+      const carousel = screen.getByElement('sm-carousel');
+      await expect.element(carousel).toBeVisible();
+
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointerdown', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 500,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 400,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+      await expect.poll(() => carousel.element().scrollLeft).toBeGreaterThan(0);
+      await expect.element(carousel).toHaveAttribute('data-dragging');
+
+      // When the carousel reports losing the pointer capture
+      carousel
+        .element()
+        .dispatchEvent(new PointerEvent('lostpointercapture', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
+      flush();
+
+      // Then the dragging marker is removed
+      await expect.element(carousel).not.toHaveAttribute('data-dragging');
+
+      // and a stale move of the drag pointer no longer scrolls
+      const { scrollLeft } = carousel.element();
+      carousel.element().dispatchEvent(
+        new PointerEvent('pointermove', {
+          pointerId: 1,
+          pointerType: 'mouse',
+          clientX: 300,
+          clientY: 200,
+          bubbles: true,
+          cancelable: true
+        })
+      );
+      expect(carousel.element().scrollLeft).toBe(scrollLeft);
+    });
+
     it('disarms a drag whose pointer leaves the carousel without being captured', async () => {
       const { screen } = await renderCarousel();
 
