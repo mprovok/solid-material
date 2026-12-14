@@ -74,7 +74,7 @@ export const MaterialButton: ParentComponent<MaterialButtonProps> = props => {
   const size = () => props.size ?? 'small';
   const label = children(() => props.children);
 
-  const Icon = dynamic(() => props.icon);
+  const OptionalIcon = dynamic(() => props.icon);
 
   const onContextMenu = (event: Event) => {
     if (props.href === undefined) {
@@ -112,9 +112,7 @@ export const MaterialButton: ParentComponent<MaterialButtonProps> = props => {
         <MaterialFocusRing attachTo={refButton} />
         <MaterialRipple attachTo={ref} disabled={props.disabled} />
         <md-elevation></md-elevation>
-        <Show when={props.icon}>
-          <Icon />
-        </Show>
+        <OptionalIcon />
         <Show when={label()}>
           <div class={styles['label']}>
             <Show when={typeof label() === 'string'} fallback={label()}>

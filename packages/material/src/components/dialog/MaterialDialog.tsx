@@ -4,7 +4,7 @@ import type { FlowComponent } from 'solid-js';
 
 import { createMediaQuery } from '@solid-primitives/media';
 import { dynamic } from '@solidjs/web';
-import { Show } from 'solid-js';
+import { Show, createMemo } from 'solid-js';
 
 import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
@@ -34,7 +34,7 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
 
   const prefersReducedMotion = createMediaQuery('(prefers-reduced-motion: reduce)');
 
-  const Icon = dynamic(() => props.icon);
+  const OptionalIcon = dynamic(() => props.icon);
 
   return (
     <Show when={props.open}>
@@ -48,9 +48,7 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
         aria-label={props.ariaLabel}
         onClosed={(event: Event) => props.onClose?.(event)}
       >
-        <Show when={props.icon}>
-          <Icon slot="icon" />
-        </Show>
+        <OptionalIcon slot="icon" />
         <Show when={props.title}>
           <div slot="headline">
             <span>{props.title}</span>

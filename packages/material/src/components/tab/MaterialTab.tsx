@@ -3,7 +3,7 @@ import '@material/web/tabs/secondary-tab.js';
 import type { ParentComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
-import { Show, children } from 'solid-js';
+import { children } from 'solid-js';
 
 import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
@@ -23,7 +23,7 @@ export interface MaterialTabProps {
 const MaterialPrimaryTab: ParentComponent<MaterialTabProps> = props => {
   const hasIcon = () => props.icon !== undefined;
   const tabChildren = children(() => props.children);
-  const Icon = dynamic(() => props.icon);
+  const OptionalIcon = dynamic(() => props.icon);
 
   return (
     <md-primary-tab
@@ -34,9 +34,7 @@ const MaterialPrimaryTab: ParentComponent<MaterialTabProps> = props => {
       aria-controls={props.ariaControls}
       inline-icon={props.inlineIcon}
     >
-      <Show when={hasIcon()}>
-        <Icon slot="icon" />
-      </Show>
+      <OptionalIcon slot="icon" />
       {tabChildren()}
     </md-primary-tab>
   );
@@ -45,7 +43,7 @@ const MaterialPrimaryTab: ParentComponent<MaterialTabProps> = props => {
 const MaterialSecondaryTab: ParentComponent<MaterialTabProps> = props => {
   const hasIcon = () => props.icon !== undefined;
   const tabChildren = children(() => props.children);
-  const Icon = dynamic(() => props.icon);
+  const OptionalIcon = dynamic(() => props.icon);
 
   return (
     <md-secondary-tab
@@ -55,9 +53,7 @@ const MaterialSecondaryTab: ParentComponent<MaterialTabProps> = props => {
       aria-label={props.ariaLabel}
       aria-controls={props.ariaControls}
     >
-      <Show when={hasIcon()}>
-        <Icon slot="icon" />
-      </Show>
+      <OptionalIcon slot="icon" />
       {tabChildren()}
     </md-secondary-tab>
   );
