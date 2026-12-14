@@ -6,7 +6,6 @@ import { Match, Show, Switch, createEffect, createSignal, onSettled, untrack, us
 
 import { Transition } from '../../utils/transitions';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 import { MaterialRipple } from '../ripple/MaterialRipple';
 import { Span } from '../typography/Typography';
 
@@ -147,7 +146,7 @@ export const MaterialSearchBar: VoidComponent<MaterialSearchBarProps> = props =>
             <div class={styles['leading-button']}>
               <MaterialIconButton
                 variant="text"
-                icon={<ChevronBackwardIcon />}
+                icon={ChevronBackwardIcon}
                 ariaLabel={props.backButtonAriaLabel}
                 onClick={onClickBack}
               />
@@ -159,9 +158,7 @@ export const MaterialSearchBar: VoidComponent<MaterialSearchBarProps> = props =>
           <Match when={props.leadingButton === undefined}>
             <div class={styles['leading-button']}>
               <div class={styles['search-icon']}>
-                <MaterialIcon>
-                  <SearchIcon />
-                </MaterialIcon>
+                <SearchIcon fill="currentColor" aria-hidden="true" />
               </div>
             </div>
           </Match>
@@ -188,7 +185,7 @@ export const MaterialSearchBar: VoidComponent<MaterialSearchBarProps> = props =>
               <Show when={props.showClearButton !== false}>
                 <MaterialIconButton
                   variant="text"
-                  icon={<CloseIcon />}
+                  icon={CloseIcon}
                   ariaLabel={props.clearButtonAriaLabel}
                   onClick={onClickClear}
                 />

@@ -33,7 +33,7 @@ export const Icon = meta.story({
   args: {
     variant: 'assist',
     children: 'Icon',
-    icon: <MenuIcon />
+    icon: MenuIcon
   }
 });
 

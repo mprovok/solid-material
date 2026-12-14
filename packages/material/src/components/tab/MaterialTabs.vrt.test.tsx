@@ -21,24 +21,21 @@ const SETTLE_TRANSITIONS_MS = 800;
 // Mirrors the Photos/Videos/Music fixture from MaterialTabs.stories.tsx
 //
 // The fixture is returned by a factory which `renderComponent` calls inside
-// the render root: instantiating the icons' JSX outside of `render()` makes
-// Solid's dev-mode `spread` create render effects with no owner, printing
-// "computations created outside a `createRoot` or `render` will never be
-// disposed" for each of them (and leaking those computations)
+// the render root, and the icons are passed as component values.
 const getTabs = (): MaterialTabsProps['tabs'] => [
   {
     label: 'Photos',
-    icon: <PhotoIcon />,
+    icon: PhotoIcon,
     panel: () => <div>Photos panel</div>
   },
   {
     label: 'Videos',
-    icon: <VideocamIcon />,
+    icon: VideocamIcon,
     panel: () => <div>Videos panel</div>
   },
   {
     label: 'Music',
-    icon: <MusicIcon />,
+    icon: MusicIcon,
     panel: () => <div>Music panel</div>
   }
 ];
@@ -128,17 +125,17 @@ describe('MaterialTabs', () => {
     it('renders icon-only primary tabs', async () => {
       const getIconOnlyTabs = (): MaterialTabsProps['tabs'] => [
         {
-          icon: <PhotoIcon />,
+          icon: PhotoIcon,
           ariaLabel: 'Photos',
           panel: () => <div>Photos panel</div>
         },
         {
-          icon: <VideocamIcon />,
+          icon: VideocamIcon,
           ariaLabel: 'Videos',
           panel: () => <div>Videos panel</div>
         },
         {
-          icon: <MusicIcon />,
+          icon: MusicIcon,
           ariaLabel: 'Music',
           panel: () => <div>Music panel</div>
         }

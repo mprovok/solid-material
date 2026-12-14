@@ -32,7 +32,7 @@ const renderComponent = async (props: MaterialButtonProps) => {
 const renderComponentWithIcon = async (props: MaterialButtonProps) => {
   const { baseElement } = render(
     () => (
-      <MaterialButton {...props} icon={<PlayArrowIcon />}>
+      <MaterialButton {...props} icon={PlayArrowIcon}>
         Label
       </MaterialButton>
     ),

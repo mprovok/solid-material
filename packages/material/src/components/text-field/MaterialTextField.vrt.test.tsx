@@ -25,8 +25,8 @@ const FIELD_TAGS: Record<MaterialTextFieldVariant, string> = {
 
 // The text field stretches to the width of its container, so it is rendered
 // inside a fixed-width wrapper which keeps its box deterministic. The icon is
-// passed separately so that the JSX is constructed inside the render accessor.
-// No test focuses the field, so no caret is captured.
+// passed separately so that both tests and this helper share the same render
+// shape. No test focuses the field, so no caret is captured.
 const renderComponent = async (
   props: Omit<MaterialTextFieldProps, 'icon'>,
   iconPosition?: MaterialTextFieldIconPosition
@@ -36,7 +36,7 @@ const renderComponent = async (
       <main style={{ padding: '1rem', width: '320px' }}>
         <MaterialTextField
           {...props}
-          icon={iconPosition !== undefined ? <SearchIcon /> : undefined}
+          icon={iconPosition !== undefined ? SearchIcon : undefined}
           iconPosition={iconPosition}
         />
       </main>

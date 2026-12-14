@@ -15,7 +15,7 @@ import EditFillIcon from '@solidmaterial/icons/400/outlined/edit-fill.svg';
 // Written by Gemma 4 26B A4B, modified to fix lint warnings
 
 const renderComponent = async (props: ParentProps<MaterialFabProps>) => {
-  const { baseElement } = render(() => <MaterialFab {...props} icon={<EditFillIcon />} />, { wrapper: MaterialTheme });
+  const { baseElement } = render(() => <MaterialFab {...props} icon={EditFillIcon} />, { wrapper: MaterialTheme });
   await document.fonts.ready;
 
   // Move the pointer to the top-left corner so that hover state from a

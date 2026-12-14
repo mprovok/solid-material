@@ -1,0 +1,13 @@
+@import '../../styling/material-layers.css';
+
+@layer material.components {
+  /*
+   * Upstream md-field styles size and center the `.icon` containers but only
+   * position the slotted element.
+   */
+  .text-field svg[slot='leading-icon'],
+  .text-field svg[slot='trailing-icon'] {
+    width: 24px;
+    height: 24px;
+  }
+}

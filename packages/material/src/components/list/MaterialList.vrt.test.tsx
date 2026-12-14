@@ -7,7 +7,6 @@ import { page, userEvent } from 'vitest/browser';
 
 import { MaterialTheme } from '../../styling/material-theme/MaterialTheme';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 
 import type { MaterialListSelectable } from './MaterialList';
 import type { MaterialListItemAlignment } from './MaterialListItem';
@@ -26,28 +25,15 @@ const ExampleList: VoidComponent<{ segmented?: boolean }> = props => (
   <MaterialList segmented={props.segmented}>
     <MaterialListItem
       trailingText="Trailing text"
-      start={
-        <MaterialIcon>
-          <FavoriteIcon />
-        </MaterialIcon>
-      }
-      end={<MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />}
+      start={<FavoriteIcon />}
+      end={<MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />}
     >
       Label
     </MaterialListItem>
     <MaterialListItem onClick={vi.fn()} overlineText="Interactive item with overline text">
       Label
     </MaterialListItem>
-    <MaterialListItem
-      overlineText="Link"
-      href={globalThis.location.origin}
-      target="_blank"
-      end={
-        <MaterialIcon>
-          <OpenInNewIcon />
-        </MaterialIcon>
-      }
-    >
+    <MaterialListItem overlineText="Link" href={globalThis.location.origin} target="_blank" end={<OpenInNewIcon />}>
       Label
     </MaterialListItem>
     <MaterialListItem disabled supportingText="Supporting text">

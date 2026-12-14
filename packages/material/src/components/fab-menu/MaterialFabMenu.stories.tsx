@@ -59,17 +59,17 @@ const COLORS: MaterialFabColor[] = [
 const getItems: () => MaterialFabMenuItem[] = () => [
   {
     label: 'First',
-    icon: <PhotoFillIcon />,
+    icon: PhotoFillIcon,
     onClick: fn()
   },
   {
     label: 'Second',
-    icon: <VideocamFillIcon />,
+    icon: VideocamFillIcon,
     onClick: fn()
   },
   {
     label: 'Third',
-    icon: <SpeakerFillIcon />,
+    icon: SpeakerFillIcon,
     onClick: fn()
   }
 ];
@@ -77,9 +77,7 @@ const getItems: () => MaterialFabMenuItem[] = () => [
 const MaterialFabMenuColorRenderer: Component<Omit<MaterialFabMenuProps, 'color' | 'icon' | 'items'>> = args => {
   return (
     <div style={{ display: 'flex', gap: '1rem' }}>
-      <For each={COLORS}>
-        {color => <MaterialFabMenu color={color} icon={<EditIcon />} items={getItems()} {...args} />}
-      </For>
+      <For each={COLORS}>{color => <MaterialFabMenu color={color} icon={EditIcon} items={getItems()} {...args} />}</For>
     </div>
   );
 };
@@ -87,7 +85,7 @@ const MaterialFabMenuColorRenderer: Component<Omit<MaterialFabMenuProps, 'color'
 const MaterialFabMenuSizeRenderer: Component<Omit<MaterialFabMenuProps, 'size' | 'icon' | 'items'>> = args => {
   return (
     <div style={{ display: 'flex', gap: '1rem' }}>
-      <For each={SIZES}>{size => <MaterialFabMenu size={size} icon={<EditIcon />} items={getItems()} {...args} />}</For>
+      <For each={SIZES}>{size => <MaterialFabMenu size={size} icon={EditIcon} items={getItems()} {...args} />}</For>
     </div>
   );
 };
@@ -104,7 +102,7 @@ export const Tooltip = meta.story({
   args: {
     title: 'Tooltip',
     closeButtonAriaLabel: 'Close',
-    icon: <EditIcon />,
+    icon: EditIcon,
     items: getItems()
   }
 });

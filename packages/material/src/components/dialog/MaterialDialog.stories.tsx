@@ -58,7 +58,7 @@ const MaterialDialogStory: ParentComponent<Omit<MaterialDialogProps, 'open'>> = 
 
 export const Example = meta.story({
   args: {
-    icon: <BookmarkIcon />,
+    icon: BookmarkIcon,
     title: 'Title',
     ariaLabel: 'Dialog shown after clicking on button "Open"',
     closeButton: true,
@@ -81,7 +81,7 @@ export const Title = meta.story({
 
 export const Icon = meta.story({
   args: {
-    icon: <BookmarkIcon />
+    icon: BookmarkIcon
   },
   render: MaterialDialogStory
 });

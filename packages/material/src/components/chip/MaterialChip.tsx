@@ -2,13 +2,12 @@ import '@material/web/chips/assist-chip.js';
 import '@material/web/chips/filter-chip.js';
 import '@material/web/chips/input-chip.js';
 import '@material/web/chips/suggestion-chip.js';
-import type { JSX } from '@solidjs/web';
 import type { FlowComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
 import { Match, Show, Switch, createSignal } from 'solid-js';
 
-import { MaterialIcon } from '../icon/MaterialIcon';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 export type MaterialChipVariant = 'assist' | 'filter' | 'input' | 'suggestion';
 
@@ -18,7 +17,7 @@ export interface MaterialChipProps {
   ariaLabel?: string;
   disabled?: boolean;
   alwaysFocusable?: boolean;
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
 
   // Not used by filter chips
   href?: string;
@@ -30,7 +29,7 @@ export interface MaterialChipProps {
   elevated?: boolean;
 
   // Used by filter chips only
-  selectedIcon?: JSX.Element;
+  selectedIcon?: MaterialIconSvg;
 
   // Used by input chips only
   avatar?: boolean;
@@ -47,7 +46,7 @@ interface LinkChipProps {
 }
 
 interface BaseChipProps {
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   ariaLabel?: string;
   disabled?: boolean;
   alwaysFocusable?: boolean;
@@ -65,7 +64,7 @@ interface MaterialSuggestionChipProps extends BaseChipProps, LinkChipProps {
 
 interface MaterialFilterChipProps extends BaseChipProps {
   selected?: boolean;
-  selectedIcon?: JSX.Element;
+  selectedIcon?: MaterialIconSvg;
   elevated?: boolean;
   onRemove?: (event: Event) => void;
 }
@@ -81,6 +80,7 @@ interface MaterialInputChipProps extends BaseChipProps, LinkChipProps {
  * A chip which represents an action
  */
 const MaterialAssistChip: FlowComponent<MaterialAssistChipProps> = props => {
+  const Icon = dynamic(() => props.icon);
   const hasIcon = () => props.icon !== undefined;
 
   return (
@@ -97,7 +97,7 @@ const MaterialAssistChip: FlowComponent<MaterialAssistChipProps> = props => {
     >
       {props.children}
       <Show when={hasIcon()}>
-        <MaterialIcon slot="icon">{props.icon}</MaterialIcon>
+        <Icon slot="icon" />
       </Show>
     </md-assist-chip>
   );
@@ -109,6 +109,8 @@ const MaterialAssistChip: FlowComponent<MaterialAssistChipProps> = props => {
  * Can be used as an alternative to toggle buttons and checkboxes.
  */
 const MaterialFilterChip: FlowComponent<MaterialFilterChipProps> = props => {
+  const Icon = dynamic(() => props.icon);
+  const SelectedIcon = dynamic(() => props.selectedIcon);
   const [isSelected, setIsSelected] = createSignal(() => Boolean(props.selected));
 
   const hasIcon = () => props.icon !== undefined && !isSelected();
@@ -135,10 +137,10 @@ const MaterialFilterChip: FlowComponent<MaterialFilterChipProps> = props => {
       {props.children}
       <Switch>
         <Match when={hasIcon()}>
-          <MaterialIcon slot="icon">{props.icon}</MaterialIcon>
+          <Icon slot="icon" />
         </Match>
         <Match when={hasSelectedIcon()}>
-          <MaterialIcon slot="selected-icon">{props.selectedIcon}</MaterialIcon>
+          <SelectedIcon slot="selected-icon" />
         </Match>
       </Switch>
     </md-filter-chip>
@@ -149,6 +151,7 @@ const MaterialFilterChip: FlowComponent<MaterialFilterChipProps> = props => {
  * A chip which represents input from the user like options in a search bar
  */
 const MaterialInputChip: FlowComponent<MaterialInputChipProps> = props => {
+  const Icon = dynamic(() => props.icon);
   const hasIcon = () => props.icon !== undefined;
 
   return (
@@ -167,7 +170,7 @@ const MaterialInputChip: FlowComponent<MaterialInputChipProps> = props => {
     >
       {props.children}
       <Show when={hasIcon()}>
-        <MaterialIcon slot="icon">{props.icon}</MaterialIcon>
+        <Icon slot="icon" />
       </Show>
     </md-input-chip>
   );
@@ -177,6 +180,7 @@ const MaterialInputChip: FlowComponent<MaterialInputChipProps> = props => {
  * A chip used for dynamically generated suggestions
  */
 const MaterialSuggestionChip: FlowComponent<MaterialSuggestionChipProps> = props => {
+  const Icon = dynamic(() => props.icon);
   const hasIcon = () => props.icon !== undefined;
 
   return (
@@ -192,7 +196,7 @@ const MaterialSuggestionChip: FlowComponent<MaterialSuggestionChipProps> = props
     >
       {props.children}
       <Show when={hasIcon()}>
-        <MaterialIcon slot="icon">{props.icon}</MaterialIcon>
+        <Icon slot="icon" />
       </Show>
     </md-suggestion-chip>
   );

@@ -25,7 +25,7 @@ const getTwoItems = () => {
 describe('MaterialFabMenu', () => {
   describe('Interaction', () => {
     it('shows a tooltip when hovering over the FAB', async () => {
-      const { baseElement } = render(() => <MaterialFabMenu title="Tooltip" icon={<EditIcon />} items={[]} />, {
+      const { baseElement } = render(() => <MaterialFabMenu title="Tooltip" icon={EditIcon} items={[]} />, {
         wrapper: MaterialTheme
       });
       const screen = page.elementLocator(baseElement);
@@ -45,9 +45,7 @@ describe('MaterialFabMenu', () => {
 
     it('toggles a menu when clicking on the FAB', async () => {
       const { baseElement } = render(
-        () => (
-          <MaterialFabMenu title="Tooltip" closeButtonAriaLabel="Close" icon={<EditIcon />} items={getTwoItems()} />
-        ),
+        () => <MaterialFabMenu title="Tooltip" closeButtonAriaLabel="Close" icon={EditIcon} items={getTwoItems()} />,
         {
           wrapper: MaterialTheme
         }
@@ -90,7 +88,7 @@ describe('MaterialFabMenu', () => {
           <MaterialFabMenu
             title="Tooltip"
             closeButtonAriaLabel="Close"
-            icon={<EditIcon />}
+            icon={EditIcon}
             items={[
               {
                 label: 'First',
@@ -135,9 +133,7 @@ describe('MaterialFabMenu', () => {
 
     it.skipIf(Boolean(import.meta.env['CI']))('pressing Tab when menu is open cycles through items', async () => {
       const { baseElement } = render(
-        () => (
-          <MaterialFabMenu title="Tooltip" closeButtonAriaLabel="Close" icon={<EditIcon />} items={getTwoItems()} />
-        ),
+        () => <MaterialFabMenu title="Tooltip" closeButtonAriaLabel="Close" icon={EditIcon} items={getTwoItems()} />,
         {
           wrapper: MaterialTheme
         }
@@ -185,7 +181,7 @@ describe('MaterialFabMenu', () => {
           <MaterialFabMenu
             ariaLabel="Open menu"
             closeButtonAriaLabel="Close menu"
-            icon={<EditIcon />}
+            icon={EditIcon}
             items={getTwoItems()}
           />
         ),
@@ -212,7 +208,7 @@ describe('MaterialFabMenu', () => {
           <MaterialFabMenu
             ariaLabel="Open menu"
             closeButtonAriaLabel="Close menu"
-            icon={<EditIcon />}
+            icon={EditIcon}
             items={[
               {
                 label: 'First',

@@ -6,6 +6,8 @@ import type { Accessor, VoidComponent } from 'solid-js';
 
 import { For, Show, createSignal, createUniqueId } from 'solid-js';
 
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
+
 import type { MaterialTabVariant } from './MaterialTab';
 
 import { MaterialTab } from './MaterialTab';
@@ -14,7 +16,7 @@ export type MaterialTabsAlignment = 'start' | 'stretch';
 
 export type MaterialTabType = {
   label?: JSX.Element;
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   ariaLabel?: string;
   panel: Accessor<JSX.Element>;
 };

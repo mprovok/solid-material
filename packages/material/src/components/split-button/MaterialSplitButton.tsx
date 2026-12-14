@@ -1,9 +1,9 @@
-import type { JSX } from '@solidjs/web';
 import type { ParentComponent, Ref } from 'solid-js';
 
 import { omit } from 'solid-js';
 
 import type { MaterialButtonSize } from '../button/MaterialButton';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 import { MaterialButton } from '../button/MaterialButton';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
@@ -21,7 +21,7 @@ export interface MaterialSplitButtonProps {
   size?: MaterialButtonSize;
   disabled?: boolean;
 
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   ariaLabel?: string;
 
   menuButtonRef?: Ref<Element>;
@@ -59,7 +59,7 @@ export const MaterialSplitButton: ParentComponent<MaterialSplitButtonProps> = pr
         size={props.size}
         disabled={props.disabled}
         ref={props.menuButtonRef}
-        icon={<ChevronRightIcon />}
+        icon={ChevronRightIcon}
         shape="square"
         toggle={props.open}
         title={props.menuButtonTitle}

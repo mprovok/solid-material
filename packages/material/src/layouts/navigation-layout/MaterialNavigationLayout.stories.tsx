@@ -63,10 +63,10 @@ const getRailFabShowingSnackbar = () => ({
   onClick: showSnackbar
 });
 
-const getBarFab = () => <MaterialFab icon={<PhotoIcon />}>Above bar</MaterialFab>;
+const getBarFab = () => <MaterialFab icon={PhotoIcon}>Above bar</MaterialFab>;
 
 const getBarFabShowingSnackbar = () => (
-  <MaterialFab icon={<ToastIcon />} onClick={showSnackbar}>
+  <MaterialFab icon={ToastIcon} onClick={showSnackbar}>
     Show snackbar
   </MaterialFab>
 );

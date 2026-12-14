@@ -1,7 +1,5 @@
 import type { VoidComponent } from 'solid-js';
 
-import { Show } from 'solid-js';
-
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
 
 import MenuIcon from '@solidmaterial/icons/400/outlined/menu.svg';
@@ -26,11 +24,7 @@ export const MaterialNavigationRailMenuButton: VoidComponent<MaterialNavigationR
   return (
     <MaterialIconButton
       variant="text"
-      icon={
-        <Show when={props.expanded} fallback={<MenuIcon />}>
-          <MenuOpenIcon />
-        </Show>
-      }
+      icon={props.expanded ? MenuOpenIcon : MenuIcon}
       toggle={props.expanded}
       ariaLabel={label()}
       title={title()}

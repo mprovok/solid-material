@@ -57,7 +57,7 @@ const renderComponent = async (props: RenderDialogProps) => {
       <DialogFixture
         {...dialogProps}
         open={true}
-        icon={withIcon === true ? <BookmarkIcon /> : undefined}
+        icon={withIcon === true ? BookmarkIcon : undefined}
         actions={withActions === true ? getActions() : undefined}
       />
     ),
@@ -120,7 +120,7 @@ const OpenableDialog: VoidComponent = () => {
       <MaterialDialog
         open={openDialog()}
         onClose={onClose}
-        icon={<BookmarkIcon />}
+        icon={BookmarkIcon}
         title="Title"
         ariaLabel="Dialog shown after clicking on button Open"
         closeButton

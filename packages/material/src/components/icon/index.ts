@@ -1,2 +1,1 @@
-export { MaterialIcon } from './MaterialIcon';
-export type { MaterialIconProps, MaterialIconSize, MaterialIconSvg } from './MaterialIcon';
+export type { MaterialIconSvg } from './MaterialIcon.types';

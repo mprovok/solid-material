@@ -3,7 +3,6 @@ import { fn } from 'storybook/test';
 
 import preview from '../../../.storybook/preview';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 
 import { MaterialList } from './MaterialList';
 import { MaterialListItem } from './MaterialListItem';
@@ -84,12 +83,8 @@ export const Icon = meta.story({
   },
   args: {
     trailingText: 'Trailing text',
-    start: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    ),
-    end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+    start: <FavoriteIcon />,
+    end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
     children: 'Text'
   }
 });
@@ -107,12 +102,8 @@ export const Disabled = meta.story({
     overlineText: 'Overline text',
     supportingText: 'Supporting text',
     trailingText: 'Trailing text',
-    start: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    ),
-    end: <MaterialIconButton variant="text" icon={<StarIcon />} />,
+    start: <FavoriteIcon />,
+    end: <MaterialIconButton variant="text" icon={StarIcon} />,
     children: 'Text'
   }
 });
@@ -129,11 +120,7 @@ export const Link = meta.story({
     overlineText: 'Link',
     href: globalThis.location.origin,
     target: '_blank',
-    end: (
-      <MaterialIcon>
-        <OpenInNewIcon />
-      </MaterialIcon>
-    ),
+    end: <OpenInNewIcon />,
     children: 'Text'
   }
 });
@@ -162,12 +149,8 @@ export const AlignTop = meta.story({
     selected: true,
     overlineText: 'Overline text',
     supportingText: 'Supporting text',
-    start: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    ),
-    end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+    start: <FavoriteIcon />,
+    end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
     children: 'Text',
     align: 'top'
   }
@@ -202,12 +185,8 @@ export const Selected = meta.story({
     overlineText: 'Overline text',
     supportingText: 'Supporting text',
     trailingText: 'Trailing text',
-    start: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    ),
-    end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+    start: <FavoriteIcon />,
+    end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
     children: 'Text'
   }
 });
@@ -238,12 +217,8 @@ export const SelectedDisabled = meta.story({
     overlineText: 'Overline text',
     supportingText: 'Supporting text',
     trailingText: 'Trailing text',
-    start: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    ),
-    end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+    start: <FavoriteIcon />,
+    end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
     children: 'Text'
   }
 });

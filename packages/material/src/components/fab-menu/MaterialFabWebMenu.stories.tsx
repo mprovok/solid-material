@@ -33,7 +33,7 @@ export const Example = meta.story({
     color: 'primary',
     size: 'small',
     children: 'Label',
-    icon: <EditIcon />,
+    icon: EditIcon,
     items: getItems(),
     menuAriaLabel: 'FAB menu'
   }

@@ -360,7 +360,10 @@
       --md-icon-size: var(--md-comp-list-list-item-leading-icon-expressive-size);
       --sm-icon-button-icon-size: var(--md-comp-list-list-item-leading-icon-expressive-size);
 
-      md-icon {
+      svg {
+        width: var(--md-icon-size);
+        height: var(--md-icon-size);
+        fill: currentColor;
         color: var(--md-list-item-leading-icon-color);
       }
 
@@ -378,7 +381,10 @@
       --md-icon-size: var(--md-comp-list-list-item-trailing-icon-expressive-size);
       --sm-icon-button-icon-size: var(--md-comp-list-list-item-trailing-icon-expressive-size);
 
-      md-icon {
+      svg {
+        width: var(--md-icon-size);
+        height: var(--md-icon-size);
+        fill: currentColor;
         color: var(--md-list-item-trailing-icon-color);
       }
     }

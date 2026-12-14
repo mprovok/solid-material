@@ -56,7 +56,7 @@ const RenderComponent: VoidComponent<RenderComponentProps> = props => {
         clearButtonAriaLabel="Clear input"
         leadingButton={
           props.showLeadingButton === true ? (
-            <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Unfocused leading button" />
+            <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Unfocused leading button" />
           ) : undefined
         }
         trailingButtons={
@@ -64,10 +64,10 @@ const RenderComponent: VoidComponent<RenderComponentProps> = props => {
             ? focus => (
                 <Switch>
                   <Match when={focus}>
-                    <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Focused trailing button" />
+                    <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Focused trailing button" />
                   </Match>
                   <Match when={!focus}>
-                    <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Unfocused trailing button" />
+                    <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Unfocused trailing button" />
                   </Match>
                 </Switch>
               )

@@ -79,13 +79,13 @@ export const Color = meta.story({
   tags: ['!test'],
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', 'flex-wrap': 'wrap' }}>
-      <MaterialFab color="primary-container" icon={<EditFillIcon />} />
-      <MaterialFab color="secondary-container" icon={<EditFillIcon />} />
-      <MaterialFab color="tertiary-container" icon={<EditFillIcon />} />
+      <MaterialFab color="primary-container" icon={EditFillIcon} />
+      <MaterialFab color="secondary-container" icon={EditFillIcon} />
+      <MaterialFab color="tertiary-container" icon={EditFillIcon} />
 
-      <MaterialFab color="primary" icon={<EditFillIcon />} />
-      <MaterialFab color="secondary" icon={<EditFillIcon />} />
-      <MaterialFab color="tertiary" icon={<EditFillIcon />} />
+      <MaterialFab color="primary" icon={EditFillIcon} />
+      <MaterialFab color="secondary" icon={EditFillIcon} />
+      <MaterialFab color="tertiary" icon={EditFillIcon} />
     </div>
   )
 });
@@ -94,7 +94,7 @@ export const SizeSmall = meta.story({
   tags: ['!dev', '!autodocs'],
   args: {
     size: 'small',
-    icon: <EditFillIcon />
+    icon: EditFillIcon
   }
 });
 
@@ -102,7 +102,7 @@ export const SizeMedium = meta.story({
   tags: ['!dev', '!autodocs'],
   args: {
     size: 'medium',
-    icon: <NavigationIcon />
+    icon: NavigationIcon
   }
 });
 
@@ -110,7 +110,7 @@ export const SizeLarge = meta.story({
   tags: ['!dev', '!autodocs'],
   args: {
     size: 'large',
-    icon: <FavoriteIcon />
+    icon: FavoriteIcon
   }
 });
 
@@ -118,9 +118,9 @@ export const Size = meta.story({
   tags: ['!test'],
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', 'flex-wrap': 'wrap', 'align-items': 'center' }}>
-      <MaterialFab icon={<EditFillIcon />} size="small" />
-      <MaterialFab icon={<NavigationIcon />} size="medium" />
-      <MaterialFab icon={<FavoriteIcon />} size="large" />
+      <MaterialFab icon={EditFillIcon} size="small" />
+      <MaterialFab icon={NavigationIcon} size="medium" />
+      <MaterialFab icon={FavoriteIcon} size="large" />
     </div>
   )
 });
@@ -128,7 +128,7 @@ export const Size = meta.story({
 export const Label = meta.story({
   tags: ['!dev', '!autodocs'],
   args: {
-    icon: <EditFillIcon />,
+    icon: EditFillIcon,
     size: 'large',
     children: 'Edit'
   }
@@ -139,13 +139,13 @@ export const Extended_FAB = meta.story({
   render: () => {
     return (
       <div style={{ display: 'flex', gap: '1rem', 'flex-wrap': 'wrap', 'align-items': 'center' }}>
-        <MaterialFab icon={<EditFillIcon />} size="small">
+        <MaterialFab icon={EditFillIcon} size="small">
           Small
         </MaterialFab>
-        <MaterialFab icon={<NavigationIcon />} size="medium">
+        <MaterialFab icon={NavigationIcon} size="medium">
           Medium
         </MaterialFab>
-        <MaterialFab icon={<FavoriteIcon />} size="large">
+        <MaterialFab icon={FavoriteIcon} size="large">
           Large
         </MaterialFab>
       </div>
@@ -155,7 +155,7 @@ export const Extended_FAB = meta.story({
 
 export const Tooltip = meta.story({
   args: {
-    icon: <NavigationIcon />,
+    icon: NavigationIcon,
     color: 'primary',
     title: 'Tooltip'
   }

@@ -116,6 +116,7 @@
         width: var(--md-comp-nav-item-icon-size);
         height: var(--md-comp-nav-item-icon-size);
         position: relative;
+        fill: currentColor;
       }
 
       .indicator-label {

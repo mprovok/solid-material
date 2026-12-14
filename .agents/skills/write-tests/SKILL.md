@@ -14,7 +14,7 @@ Shared setup lives in `packages/material/vitest.setup.ts`:
 
 - `getByElement(tag)` — custom locator resolving a tag selector. Use it for
   `sm-*`/`md-*` custom elements when no accessible role exists. It is
-  chainable: `labelButton.getByElement('md-icon')`.
+  chainable: `labelButton.getByElement('svg')`.
 - `afterEach(cleanup())` is already registered — never import or call `cleanup`
   inside a test file.
 - `vitest.axe.ts` registers the `axe()` runner and the `toHaveNoViolations`
@@ -322,6 +322,6 @@ Rules:
   e.g. `getByRole('checkbox')` finds the node inside `<md-checkbox>`. Never
   query `shadowRoot` manually.
 - Use `getByElement('sm-…')` for the library's own custom elements and
-  `chained.getByElement('md-icon')` for internals of wrapped components.
+  `chained.getByElement('svg')` for internals of wrapped components.
 - `locator.element()` is the escape hatch for real DOM APIs only (`.focus()`,
   geometry, `.closest()`).

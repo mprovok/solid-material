@@ -98,7 +98,7 @@ export const MaterialSideSheet: FlowComponent<MaterialSideSheetProps> = props =>
                 <div class={styles['back-button']}>
                   <MaterialIconButton
                     variant="text"
-                    icon={<ArrowBackIcon />}
+                    icon={ArrowBackIcon}
                     ariaLabel={props.backButtonAriaLabel}
                     onClick={(event: PointerEvent) => props.onClickBack?.(event)}
                   />
@@ -113,7 +113,7 @@ export const MaterialSideSheet: FlowComponent<MaterialSideSheetProps> = props =>
                 <div class={styles['close-button']}>
                   <MaterialIconButton
                     variant="text"
-                    icon={<CloseIcon />}
+                    icon={CloseIcon}
                     ariaLabel={props.closeButtonAriaLabel}
                     onClick={(event: PointerEvent) => props.onClickClose?.(event)}
                   />

@@ -143,13 +143,13 @@ const MaterialButtonVariantRenderer: Component<Omit<MaterialButtonProps, 'varian
             {variant[0]?.toUpperCase()}
             {variant.slice(1)}
           </H3>
-          <MaterialButton {...args} icon={<EditFillIcon />} variant={variant}>
+          <MaterialButton {...args} icon={EditFillIcon} variant={variant}>
             Button
           </MaterialButton>
-          <MaterialButton {...args} icon={<EditFillIcon />} variant={variant} toggle={false}>
+          <MaterialButton {...args} icon={EditFillIcon} variant={variant} toggle={false}>
             Button
           </MaterialButton>
-          <MaterialButton {...args} icon={<EditFillIcon />} variant={variant} toggle={true}>
+          <MaterialButton {...args} icon={EditFillIcon} variant={variant} toggle={true}>
             Button
           </MaterialButton>
         </>
@@ -159,7 +159,7 @@ const MaterialButtonVariantRenderer: Component<Omit<MaterialButtonProps, 'varian
     <H3 role="body" size="large">
       Text
     </H3>
-    <MaterialButton variant="text" icon={<EditFillIcon />}>
+    <MaterialButton variant="text" icon={EditFillIcon}>
       Button
     </MaterialButton>
   </div>
@@ -247,11 +247,7 @@ export const Toggle = meta.story({
         variant="tonal"
         size="medium"
         toggle={toggle()}
-        icon={
-          <Show when={toggle()} fallback={<PlayArrowIcon />}>
-            <PauseFillIcon />
-          </Show>
-        }
+        icon={toggle() ? PauseFillIcon : PlayArrowIcon}
         onClick={() => setToggle(t => !t)}
       >
         <Show when={toggle()} fallback="Play">
@@ -265,7 +261,7 @@ export const Toggle = meta.story({
 export const Icon = meta.story({
   args: {
     variant: 'tonal',
-    icon: <BatteryAndroidBoltIcon />,
+    icon: BatteryAndroidBoltIcon,
     children: 'Button'
   }
 });
@@ -273,7 +269,7 @@ export const Icon = meta.story({
 export const IconPosition = meta.story({
   args: {
     variant: 'tonal',
-    icon: <ArrowForwardIcon />,
+    icon: ArrowForwardIcon,
     iconPosition: 'end',
     children: 'Button'
   }

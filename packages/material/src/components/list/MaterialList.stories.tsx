@@ -5,7 +5,6 @@ import { For, omit } from 'solid-js';
 
 import preview from '../../../.storybook/preview';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 
 import type { MaterialListProps } from './MaterialList';
 import type { MaterialListItemProps } from './MaterialListItem';
@@ -60,12 +59,8 @@ export const Example = meta.story({
       items={[
         {
           trailingText: 'Trailing text',
-          start: (
-            <MaterialIcon>
-              <FavoriteIcon />
-            </MaterialIcon>
-          ),
-          end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+          start: <FavoriteIcon />,
+          end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
           children: 'Label'
         },
         {
@@ -77,11 +72,7 @@ export const Example = meta.story({
           overlineText: 'Link',
           href: globalThis.location.origin,
           target: '_blank',
-          end: (
-            <MaterialIcon>
-              <OpenInNewIcon />
-            </MaterialIcon>
-          ),
+          end: <OpenInNewIcon />,
           children: 'Label'
         },
         {
@@ -116,12 +107,8 @@ export const Segmented = meta.story({
       items={[
         {
           trailingText: 'Trailing text',
-          start: (
-            <MaterialIcon>
-              <FavoriteIcon />
-            </MaterialIcon>
-          ),
-          end: <MaterialIconButton variant="text" icon={<StarIcon />} ariaLabel="Favorite" />,
+          start: <FavoriteIcon />,
+          end: <MaterialIconButton variant="text" icon={StarIcon} ariaLabel="Favorite" />,
           children: 'Label'
         },
         {
@@ -133,11 +120,7 @@ export const Segmented = meta.story({
           overlineText: 'Link',
           href: globalThis.location.origin,
           target: '_blank',
-          end: (
-            <MaterialIcon>
-              <OpenInNewIcon />
-            </MaterialIcon>
-          ),
+          end: <OpenInNewIcon />,
           children: 'Label'
         },
         {
@@ -159,29 +142,17 @@ export const Small = meta.story({
       {...Small.composed.args}
       items={[
         {
-          start: (
-            <MaterialIcon>
-              <StarIcon />
-            </MaterialIcon>
-          ),
+          start: <StarIcon />,
           trailingText: 1,
           children: 'First item'
         },
         {
-          start: (
-            <MaterialIcon>
-              <StarIcon />
-            </MaterialIcon>
-          ),
+          start: <StarIcon />,
           trailingText: 2,
           children: 'Second item'
         },
         {
-          start: (
-            <MaterialIcon>
-              <StarIcon />
-            </MaterialIcon>
-          ),
+          start: <StarIcon />,
           trailingText: 3,
           children: 'Third item'
         }

@@ -1,9 +1,9 @@
-import type { JSX } from '@solidjs/web';
 import type { VoidComponent } from 'solid-js';
 
 import { For, Show, createSignal, omit } from 'solid-js';
 
 import type { MaterialFabColor, MaterialFabSize } from '../fab/MaterialFab';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 import { Transition } from '../../utils/transitions';
 import { MaterialButton } from '../button/MaterialButton';
@@ -15,14 +15,14 @@ import CloseIcon from '@solidmaterial/icons/400/outlined/close.svg';
 
 export type MaterialFabMenuItem = {
   label: string;
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   ariaLabel?: string;
   onClick: (event: PointerEvent | KeyboardEvent) => void;
 };
 
 export interface MaterialFabMenuProps {
   items: MaterialFabMenuItem[];
-  icon: JSX.Element;
+  icon: MaterialIconSvg;
 
   color?: MaterialFabColor;
   size?: MaterialFabSize;
@@ -47,7 +47,7 @@ export const MaterialFabMenu: VoidComponent<MaterialFabMenuProps> = props => {
       <div data-open={isOpen()} class={styles['fab']}>
         <MaterialFab
           {...otherProps}
-          icon={isOpen() ? <CloseIcon /> : props.icon}
+          icon={isOpen() ? CloseIcon : props.icon}
           iconOnly={true}
           shape={isOpen() ? 'round' : 'square'}
           ariaLabel={isOpen() ? props.closeButtonAriaLabel : props.ariaLabel}

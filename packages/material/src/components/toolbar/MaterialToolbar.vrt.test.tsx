@@ -22,11 +22,11 @@ const renderComponent = async (props: MaterialToolbarProps) => {
   const { baseElement } = render(
     () => (
       <MaterialToolbar {...props}>
-        <MaterialIconButton variant="filled" icon={<FormatBoldFillIcon />} toggle={true} />
-        <MaterialIconButton variant="tonal" icon={<FormatItalicFillIcon />} toggle={true} />
-        <MaterialIconButton variant="text" icon={<FormatUnderlinedIcon />} toggle={false} />
-        <MaterialIconButton variant="tonal" icon={<FormatColorTextIcon />} toggle={false} />
-        <MaterialIconButton variant="filled" icon={<FormatColorFillIcon />} toggle={false} />
+        <MaterialIconButton variant="filled" icon={FormatBoldFillIcon} toggle={true} />
+        <MaterialIconButton variant="tonal" icon={FormatItalicFillIcon} toggle={true} />
+        <MaterialIconButton variant="text" icon={FormatUnderlinedIcon} toggle={false} />
+        <MaterialIconButton variant="tonal" icon={FormatColorTextIcon} toggle={false} />
+        <MaterialIconButton variant="filled" icon={FormatColorFillIcon} toggle={false} />
       </MaterialToolbar>
     ),
     { wrapper: MaterialTheme }
@@ -92,7 +92,7 @@ describe('MaterialToolbar', () => {
         mode: 'floating',
         fab: {
           color: 'tertiary',
-          icon: <EditIcon />,
+          icon: EditIcon,
           ariaLabel: 'FAB in toolbar'
         }
       });

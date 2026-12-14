@@ -2,11 +2,10 @@ import type { VoidComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
 
-import type { MaterialIconSvg } from '../icon/MaterialIcon';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 import { MaterialBadge } from '../badge/MaterialBadge';
 import { MaterialFocusRing } from '../focus-ring/MaterialFocusRing';
-import { MaterialIcon } from '../icon/MaterialIcon';
 import { MaterialRipple } from '../ripple/MaterialRipple';
 
 import styles from './MaterialNavigationItem.module.css';
@@ -67,10 +66,8 @@ export const MaterialNavigationItem: VoidComponent<MaterialNavigationItemProps> 
         <MaterialRipple attachTo={refIndicator} disabled={props.disabled} />
         <div class={styles['icon']}>
           <MaterialBadge value={props.badge?.value} ariaLabel={props.badge?.ariaLabel}>
-            <MaterialIcon size="medium">
-              <ActiveIcon class={styles['active']} />
-              <InactiveIcon class={styles['inactive']} />
-            </MaterialIcon>
+            <ActiveIcon class={styles['active']} aria-hidden="true" />
+            <InactiveIcon class={styles['inactive']} aria-hidden="true" />
           </MaterialBadge>
         </div>
         <span class={styles['indicator-label']}>{props.label}</span>

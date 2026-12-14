@@ -17,23 +17,22 @@ const TAB_NAMES = ['Photos', 'Videos', 'Music'];
 const PANEL_TEXTS = ['Photos panel', 'Videos panel', 'Music panel'];
 
 // Mirrors the Photos/Videos/Music fixture from the VRT file. The fixture is
-// created inside the render accessor: instantiating the icons' JSX outside of
-// `render()` makes Solid's dev-mode `spread` create render effects with no
-// owner, which are never disposed (see the VRT file for details).
+// created inside the render accessor (`renderTabs` invokes it there), and the
+// icons are passed as component values, not JSX elements.
 const getTabs = (): MaterialTabsProps['tabs'] => [
   {
     label: 'Photos',
-    icon: <PhotoIcon />,
+    icon: PhotoIcon,
     panel: () => <div>Photos panel</div>
   },
   {
     label: 'Videos',
-    icon: <VideocamIcon />,
+    icon: VideocamIcon,
     panel: () => <div>Videos panel</div>
   },
   {
     label: 'Music',
-    icon: <MusicIcon />,
+    icon: MusicIcon,
     panel: () => <div>Music panel</div>
   }
 ];

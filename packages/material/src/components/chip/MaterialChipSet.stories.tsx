@@ -61,7 +61,7 @@ export const FilterChips = meta.story({
 
       <MaterialChip
         variant="filter"
-        icon={<BatteryAndroidBoltIcon />}
+        icon={BatteryAndroidBoltIcon}
         onRemove={onRemoveFilter}
         selected={true}
         onClick={onClickFilter}
@@ -70,7 +70,7 @@ export const FilterChips = meta.story({
       </MaterialChip>
       <MaterialChip
         variant="filter"
-        icon={<BatteryAndroidBoltIcon />}
+        icon={BatteryAndroidBoltIcon}
         onRemove={onRemoveFilter}
         selected={false}
         onClick={onClickFilter}
@@ -79,8 +79,8 @@ export const FilterChips = meta.story({
       </MaterialChip>
       <MaterialChip
         variant="filter"
-        icon={<MenuIcon />}
-        selectedIcon={<CheckCircleIcon />}
+        icon={MenuIcon}
+        selectedIcon={CheckCircleIcon}
         selected={true}
         onClick={onClickFilter}
       >

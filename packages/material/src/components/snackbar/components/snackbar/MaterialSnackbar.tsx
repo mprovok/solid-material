@@ -45,7 +45,7 @@ export const MaterialSnackbar: FlowComponent<MaterialSnackbarProps> = props => {
         </Show>
         <Show when={props.onClose}>
           <div class={styles['icon']}>
-            <MaterialIconButton variant="text" icon={<CloseIcon />} title={props.closeTitle} onClick={props.onClose} />
+            <MaterialIconButton variant="text" icon={CloseIcon} title={props.closeTitle} onClick={props.onClose} />
           </div>
         </Show>
       </div>

@@ -7,7 +7,6 @@ import { page, userEvent } from 'vitest/browser';
 
 import { axe } from '../../../vitest.axe';
 import { MaterialTheme } from '../../styling/material-theme/MaterialTheme';
-import { MaterialIcon } from '../icon/MaterialIcon';
 import { MaterialList } from '../list/MaterialList';
 import { MaterialListItem } from '../list/MaterialListItem';
 
@@ -46,14 +45,7 @@ const RenderComponent: VoidComponent<RenderComponentProps> = props => {
       />
       <MaterialSearchResults>
         <MaterialList segmented={true}>
-          <MaterialListItem
-            start={
-              <MaterialIcon>
-                <StarIcon />
-              </MaterialIcon>
-            }
-            onClick={onClickSearchResultItem}
-          >
+          <MaterialListItem start={<StarIcon />} onClick={onClickSearchResultItem}>
             Search result item
           </MaterialListItem>
         </MaterialList>

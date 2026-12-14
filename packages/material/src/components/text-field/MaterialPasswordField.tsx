@@ -30,7 +30,7 @@ export const MaterialPasswordField: VoidComponent<MaterialPasswordFieldProps> = 
       <div slot="trailing-icon">
         <MaterialIconButton
           variant="text"
-          icon={isVisible() ? <VisibilityOffIcon /> : <VisibilityIcon />}
+          icon={isVisible() ? VisibilityOffIcon : VisibilityIcon}
           toggle={isVisible()}
           title={isVisible() ? 'Click to hide' : 'Click to show'}
           ariaLabel={isVisible() ? 'Click to hide' : 'Click to show'}

@@ -1,6 +1,5 @@
 import preview from '../../../.storybook/preview';
 import { MaterialButton } from '../button/MaterialButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 
 import { MaterialBadge } from './MaterialBadge';
 
@@ -29,10 +28,6 @@ export const LongText = meta.story({
 export const SmallDot = meta.story({
   args: {
     value: '',
-    children: (
-      <MaterialIcon>
-        <FavoriteIcon />
-      </MaterialIcon>
-    )
+    children: <FavoriteIcon fill="currentColor" aria-hidden="true" />
   }
 });

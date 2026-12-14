@@ -34,7 +34,7 @@ const renderComponent = async (props: Omit<MaterialSplitButtonProps, 'children' 
 const renderComponentWithIcon = async (props: Omit<MaterialSplitButtonProps, 'children' | 'onClick' | 'onToggle'>) => {
   const { baseElement } = render(
     () => (
-      <MaterialSplitButton {...props} icon={<EditIcon />} onClick={emptyFn} onToggle={emptyFn}>
+      <MaterialSplitButton {...props} icon={EditIcon} onClick={emptyFn} onToggle={emptyFn}>
         Label
       </MaterialSplitButton>
     ),
@@ -99,7 +99,7 @@ describe('MaterialSplitButton', () => {
       await expect.element(labelButton).toBeVisible();
 
       // Assert that no icon is present in the (first) button
-      const icon = labelButton.getByElement('md-icon');
+      const icon = labelButton.getByElement('svg');
       await expect.element(icon).not.toBeInTheDocument();
 
       await expect.element(splitButton).toMatchScreenshot();
