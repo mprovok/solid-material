@@ -6,7 +6,6 @@ import type { ParentComponent } from 'solid-js';
 
 import { TextField } from '@material/web/textfield/internal/text-field';
 import { dynamic } from '@solidjs/web';
-import { Show } from 'solid-js';
 
 import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
@@ -87,7 +86,7 @@ export const MaterialTextField: ParentComponent<MaterialTextFieldProps> = props 
 
   const Field = dynamic(() => textFields[props.variant]);
 
-  const Icon = dynamic(() => props.icon);
+  const OptionalIcon = dynamic(() => props.icon);
 
   return (
     <Field
@@ -126,9 +125,7 @@ export const MaterialTextField: ParentComponent<MaterialTextFieldProps> = props 
       onInput={[onInput, props.name]}
     >
       {props.children}
-      <Show when={props.icon}>
-        <Icon slot={props.iconPosition === 'end' ? 'trailing-icon' : 'leading-icon'} />
-      </Show>
+      <OptionalIcon slot={props.iconPosition === 'end' ? 'trailing-icon' : 'leading-icon'} />
     </Field>
   );
 };
