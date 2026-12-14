@@ -206,35 +206,35 @@ settings:
 catalogs:
   primitives:
     '@solid-primitives/focus':
-      specifier: ^1.1.0
-      version: 1.1.0
+      specifier: ^1.1.6
+      version: 1.1.6
     '@solid-primitives/interaction':
-      specifier: ^1.1.0
-      version: 1.1.0
+      specifier: ^1.2.3
+      version: 1.2.3
     '@solid-primitives/intersection-observer':
-      specifier: ^3.0.0
-      version: 3.0.0
-    '@solid-primitives/media':
-      specifier: ^4.0.0
-      version: 4.0.0
-    '@solid-primitives/mutation-observer':
       specifier: ^3.0.1
       version: 3.0.1
+    '@solid-primitives/media':
+      specifier: ^4.0.1
+      version: 4.0.1
+    '@solid-primitives/mutation-observer':
+      specifier: ^3.0.2
+      version: 3.0.2
     '@solid-primitives/refs':
-      specifier: ^3.0.0
-      version: 3.0.0
+      specifier: ^3.0.1
+      version: 3.0.1
     '@solid-primitives/resize-observer':
-      specifier: ^4.1.0
-      version: 4.1.0
+      specifier: ^4.1.2
+      version: 4.1.2
     '@solid-primitives/scheduled':
       specifier: ^2.1.0
       version: 2.1.0
     '@solid-primitives/storage':
-      specifier: ^5.0.1
-      version: 5.0.1
+      specifier: ^5.0.2
+      version: 5.0.2
     '@solid-primitives/transition-group':
-      specifier: ^2.0.0
-      version: 2.0.0
+      specifier: ^2.0.1
+      version: 2.0.1
   solid:
     '@solidjs/compiler':
       specifier: ^2.0.4
@@ -344,10 +344,10 @@ importers:
         version: 5.2.3
       '@solid-primitives/media':
         specifier: catalog:primitives
-        version: 4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 4.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/storage':
         specifier: catalog:primitives
-        version: 5.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 5.0.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/meta':
         specifier: catalog:solid
         version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
@@ -493,31 +493,31 @@ importers:
         version: 2.4.1
       '@solid-primitives/focus':
         specifier: catalog:primitives
-        version: 1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 1.1.6(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/interaction':
         specifier: catalog:primitives
-        version: 1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 1.2.3(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/intersection-observer':
         specifier: catalog:primitives
-        version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/media':
         specifier: catalog:primitives
-        version: 4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 4.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/mutation-observer':
         specifier: catalog:primitives
-        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 3.0.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/refs':
         specifier: catalog:primitives
-        version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/resize-observer':
         specifier: catalog:primitives
-        version: 4.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 4.1.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/scheduled':
         specifier: catalog:primitives
         version: 2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/transition-group':
         specifier: catalog:primitives
-        version: 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidmaterial/icons':
         specifier: workspace:*
         version: link:../icons
@@ -1522,44 +1522,50 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/focus@1.1.0':
-    resolution: {integrity: sha512-mEM9QeR5/tTo/kK7ScPLQ8xtFYijp8UeaG1VEkxn9NyJXukMGAokQd4PmSOcmvs7lB3Sbd1/rPwcfp5IvPvq+g==}
+  '@solid-primitives/event-listener@3.0.1':
+    resolution: {integrity: sha512-tB9j8gOAYnTL0ngqzzwWN/mYkOQss7usybvK3eWLQ7xSkl9DSMn3gqLeTx9mKDSiwwUbuYnqzvmatnm60bimpQ==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/interaction@1.1.0':
-    resolution: {integrity: sha512-YNpk5aKAtGnBewYuGlgRYtV+iIxAegTndmZ/esdI8hSg1YtA5oSvGCPssPiRM+hv+El5Z0Vh7WzbxiKoGTH86Q==}
+  '@solid-primitives/focus@1.1.6':
+    resolution: {integrity: sha512-JHHcaRyJPSPC1u5upCkbw36t2NGijQmNwH5IlcMnoqXWpx5jkj3I/uHBMn1gyVrxfl+2t3O5cM6I3Pi2X6HzVw==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/intersection-observer@3.0.0':
-    resolution: {integrity: sha512-rKRftRNAFcVYWjoo7sub9iCRJbOXqBBcLwa0coclb5y34u9QQ0pTjOQTZ0qqb6Wd0prnC2Gx5uYMlNW5Ep8kfg==}
+  '@solid-primitives/interaction@1.2.3':
+    resolution: {integrity: sha512-qUZ7IfQKf3B8MFUfLcTNjvXqAbxxFzm3T9M/jkp/w+wolnUEnK+3lCxkWvIE3cUh4ixOKvZn7yJcYxibOb7lHw==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/media@4.0.0':
-    resolution: {integrity: sha512-/HzxuE2UMx4fHCePy79DNaZvuPVKhN3p2njCGHxdjeLsybnVohlj3C6ca6YPnAXZAhAUHWk4tWriUDr5TadJlw==}
+  '@solid-primitives/intersection-observer@3.0.1':
+    resolution: {integrity: sha512-l6N2Q8NZlthe7P7ZCCNG4FWXz4tBp5GkNbG/Dt1obVFm9qixDfrz7aEAXd1Bpj6K6dH8JKqb6EbOqjJx+bJtzQ==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/mutation-observer@3.0.1':
-    resolution: {integrity: sha512-DK9zoMgrFfRxHmc3AblvkdAmfkJHDdRYLqMCty33IHWaZKnQREjV4bz+N+sJUMlezB/NxYbphrUd95pU8NKG7w==}
+  '@solid-primitives/media@4.0.1':
+    resolution: {integrity: sha512-Lv2F9id8FJ9U5GBdqV76vVkju5WOf3Ked+IMBJqMn+Ho6ZYxtBNeYych8/B3TS+NL//zES6p6k7gdCxOgCpEtg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/refs@3.0.0':
-    resolution: {integrity: sha512-vJaZcoF8MQ47rlhlMZhc+Y7u3U+6FyfhUms1JPTkTq0H8ZClIfw4TTEZBGopMg8fG0veL9cESzD9ZBQMHR4bzg==}
+  '@solid-primitives/mutation-observer@3.0.2':
+    resolution: {integrity: sha512-r4pyj3orhNihXC+SfAUeu/cuwK9GP25Gdr4HX33MnvC6EWYXUe/qcmdhIjLW/YP0CgToMdXqDfJaziouHpmZuQ==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/resize-observer@4.1.0':
-    resolution: {integrity: sha512-/7fCgnblzeDxC5P+vOb271wMoJrKcJCUScIlYFfVfhlKyAOznbf4mBGA/PR+m6xKiziVciSpkOQ9O1GBjzfXcg==}
+  '@solid-primitives/refs@3.0.1':
+    resolution: {integrity: sha512-QiwpxmECfUb3IA673Xxoy2ASfbRIkYwDT1AnMCeGZ5IcwLqiXkV8tWYYXU98qjSjAtQROv7QV5rSeBr/axr9qw==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@solid-primitives/resize-observer@4.1.2':
+    resolution: {integrity: sha512-tlj9ILaWf6zZQ2NoJb/10HjMGnt33LGUKDFsaQf86Sc6qSjKWMh8b1IpBIlZhLKh2SUGHKrPmvIdFzkbXFhLJA==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -1570,20 +1576,26 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
+  '@solid-primitives/rootless@2.0.1':
+    resolution: {integrity: sha512-M4fh+ugZioGzncOMTwP3X9ZW1Fu3PJ/F9UzNWY2TYfit/EmNmsBebaJ4s7s2lm3b9Rt4xcKFVm5EJyglXX7x6Q==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
   '@solid-primitives/scheduled@2.1.0':
     resolution: {integrity: sha512-+bUxyl/HCG7yXOeOhtIdVZxcDW7BGsVKgW46VyfwYQnZBtBbg/y7bDRlem831XF7hvg8UNefpm4nfkQVDsp/Xg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/static-store@1.0.0':
-    resolution: {integrity: sha512-mvVXrvXpPzNMMuiWF1c8eMvUJrpCyouOlNMAYmwx/7yRW2+Rhmcvnu/gBb3M/4PRdRm/Ncux2v7oUfAp+tuuGA==}
+  '@solid-primitives/static-store@1.0.1':
+    resolution: {integrity: sha512-LekDI48QrAL75TnuVJoFcKFFPMo1/CHihE8nbPdwOm2zzStKyfVFZdb7p+t/x/pwpfeqz6f6nuIq2Vob0dzdfg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@solid-primitives/storage@5.0.1':
-    resolution: {integrity: sha512-euC7xJ/skaiAbgv3k6wmM7I6IuEpsp55CKCwx01XT4kN1Y5EKj50Duce/h0QifmHAyT+7ZCq/7x442ml0R1R+Q==}
+  '@solid-primitives/storage@5.0.2':
+    resolution: {integrity: sha512-0HIfvCWuKTCb+qhzepRvXKXNCfXA8QmZdhivBnTV88dZw2sooNnJA2of8yFVtNTZY7ThEOMVccsje7q/9yZgJw==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       '@tauri-apps/plugin-store': '*'
@@ -1592,13 +1604,26 @@ packages:
       '@tauri-apps/plugin-store':
         optional: true
 
-  '@solid-primitives/transition-group@2.0.0':
-    resolution: {integrity: sha512-HCstnv2QWHRlGOgvWLnSAElnQr5m3DAWegp+1ZTeRqkbSfTf9oJhMYNw7gJLVO3M0AvySS7VYUgRESH2hy/ArA==}
+  '@solid-primitives/transition-group@2.0.1':
+    resolution: {integrity: sha512-TWiwaUZjLo2tqsoIwbEaNP2AqrVE6waoTbdQtUCyRTuPaTnoD95f3QzxKWEI+6VqUsFauItIuZdR8oicUnMZKA==}
     peerDependencies:
+      '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
   '@solid-primitives/utils@7.0.1':
     resolution: {integrity: sha512-g5gcdsAF/lI2Pa/U+Hrj4FzE2CUCQiu7QCFcNrmX8jAPJvf8qOOYEA3DjcHHUCcIW2HSo9T5MEXkfYdZ9m5J4w==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@solid-primitives/utils@7.1.0':
+    resolution: {integrity: sha512-bAO25x1gex6vdH7mnL5WKqCYFnzSVWIrvglF7xH2As2C6NvWk2rfMwuw7Fv1bEGQWVE95s1GujPZ70E60Ek9sg==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@solid-primitives/utils@7.1.1':
+    resolution: {integrity: sha512-cgLCc6VG+FR7C+wKeVv3/+z5iGDysFvXlxOr2N44L9hlh/S10C9FfPDEk4vAHnb/cHkM1Av6iZcd0jh5a367fw==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -3238,52 +3263,58 @@ snapshots:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/focus@1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/event-listener@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/interaction@1.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/focus@1.1.6(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/event-listener': 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/intersection-observer@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/interaction@1.2.3(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/media@4.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/intersection-observer@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/media@4.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/event-listener': 3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/rootless': 2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/static-store': 1.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/mutation-observer@3.0.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/refs@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/resize-observer@4.1.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
       '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
-      solid-js: 2.0.5
-
-  '@solid-primitives/mutation-observer@3.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
-    dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
-      solid-js: 2.0.5
-
-  '@solid-primitives/refs@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
-    dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
-      solid-js: 2.0.5
-
-  '@solid-primitives/resize-observer@4.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
-    dependencies:
-      '@solid-primitives/event-listener': 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/rootless': 2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/static-store': 1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/static-store': 1.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
@@ -3293,31 +3324,46 @@ snapshots:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
+  '@solid-primitives/rootless@2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
   '@solid-primitives/scheduled@2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/static-store@1.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/static-store@1.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solid-primitives/utils': 7.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/storage@5.0.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
       '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
 
-  '@solid-primitives/storage@5.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solid-primitives/transition-group@2.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+      '@solid-primitives/utils': 7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
-
-  '@solid-primitives/transition-group@2.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
-    dependencies:
-      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      solid-js: 2.0.5
-    transitivePeerDependencies:
-      - '@solidjs/web'
 
   '@solid-primitives/utils@7.0.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/utils@7.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+    dependencies:
+      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      solid-js: 2.0.5
+
+  '@solid-primitives/utils@7.1.1(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
     dependencies:
       '@solidjs/web': 2.0.5(solid-js@2.0.5)
       solid-js: 2.0.5
@@ -4258,16 +4304,16 @@ time:
   '@fontsource/google-sans-flex@5.2.3': '2026-04-05T02:07:03.914Z'
   '@material/material-color-utilities@0.4.0': '2026-01-21T18:35:58.484Z'
   '@material/web@2.4.1': '2025-10-27T16:18:45.720Z'
-  '@solid-primitives/focus@1.1.0': '2026-11-28T03:34:17.503Z'
-  '@solid-primitives/interaction@1.1.0': '2026-11-28T03:31:25.344Z'
-  '@solid-primitives/intersection-observer@3.0.0': '2026-11-17T17:13:09.198Z'
-  '@solid-primitives/media@4.0.0': '2026-11-17T17:13:46.605Z'
-  '@solid-primitives/mutation-observer@3.0.1': '2026-11-28T03:34:17.845Z'
-  '@solid-primitives/refs@3.0.0': '2026-11-17T17:13:14.123Z'
-  '@solid-primitives/resize-observer@4.1.0': '2026-11-28T03:31:29.033Z'
+  '@solid-primitives/focus@1.1.6': '2026-12-18T17:47:18.358Z'
+  '@solid-primitives/interaction@1.2.3': '2026-12-18T17:35:59.916Z'
+  '@solid-primitives/intersection-observer@3.0.1': '2026-12-18T17:33:28.882Z'
+  '@solid-primitives/media@4.0.1': '2026-12-18T17:38:08.185Z'
+  '@solid-primitives/mutation-observer@3.0.2': '2026-12-18T17:34:36.795Z'
+  '@solid-primitives/refs@3.0.1': '2026-12-18T17:36:15.669Z'
+  '@solid-primitives/resize-observer@4.1.2': '2026-12-12T12:12:39.717Z'
   '@solid-primitives/scheduled@2.1.0': '2026-11-28T03:42:37.158Z'
-  '@solid-primitives/storage@5.0.1': '2026-11-26T18:19:25.530Z'
-  '@solid-primitives/transition-group@2.0.0': '2026-11-17T17:13:47.032Z'
+  '@solid-primitives/storage@5.0.2': '2026-12-09T14:48:29.678Z'
+  '@solid-primitives/transition-group@2.0.1': '2026-12-18T17:36:18.116Z'
   '@solidjs/compiler@2.0.4': '2026-12-06T10:16:46.369Z'
   '@solidjs/meta@2.0.0': '2026-11-17T08:21:40.155Z'
   '@solidjs/router@2.0.1': '2026-11-20T03:04:37.403Z'
