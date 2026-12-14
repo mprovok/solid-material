@@ -30,25 +30,14 @@ const Wrapper: FlowComponent = props => (
   </MaterialTheme>
 );
 
-// The icon props are passed as components so that the JSX is constructed
-// inside the render accessor
-type RenderChipProps = Omit<MaterialChipProps, 'icon' | 'selectedIcon'> & {
-  Icon?: typeof MenuIcon;
-  SelectedIcon?: typeof CheckCircleIcon;
-};
-
 // Every chip renders inside a chip set, mirroring the stories' decorator
-const renderComponent = async (props: RenderChipProps) => {
-  const { Icon, SelectedIcon, ...chipProps } = props;
+const renderComponent = async (props: MaterialChipProps) => {
+  const { icon: Icon, selectedIcon: SelectedIcon, ...chipProps } = props;
 
   const { baseElement } = render(
     () => (
       <MaterialChipSet>
-        <MaterialChip
-          {...chipProps}
-          icon={Icon !== undefined ? <Icon /> : undefined}
-          selectedIcon={SelectedIcon !== undefined ? <SelectedIcon /> : undefined}
-        >
+        <MaterialChip {...chipProps} icon={Icon} selectedIcon={SelectedIcon}>
           Chip
         </MaterialChip>
       </MaterialChipSet>
@@ -94,7 +83,7 @@ describe('MaterialChip', () => {
       });
 
       it('renders an assist chip with an icon', async () => {
-        const screen = await renderComponent({ variant: 'assist', Icon: MenuIcon });
+        const screen = await renderComponent({ variant: 'assist', icon: MenuIcon });
 
         await expectChipSetScreenshot(screen, 'md-assist-chip');
       });
@@ -143,7 +132,7 @@ describe('MaterialChip', () => {
       });
 
       it('renders a suggestion chip with an icon', async () => {
-        const screen = await renderComponent({ variant: 'suggestion', Icon: MenuIcon });
+        const screen = await renderComponent({ variant: 'suggestion', icon: MenuIcon });
 
         await expectChipSetScreenshot(screen, 'md-suggestion-chip');
       });
@@ -180,20 +169,20 @@ describe('MaterialChip', () => {
         });
 
         it('renders a filter chip with an icon', async () => {
-          const screen = await renderComponent({ variant: 'filter', selected, Icon: BatteryAndroidBoltIcon });
+          const screen = await renderComponent({ variant: 'filter', selected, icon: BatteryAndroidBoltIcon });
 
           await expectChipSetScreenshot(screen, 'md-filter-chip');
         });
       });
 
       it('renders a removable filter chip', async () => {
-        const screen = await renderComponent({ variant: 'filter', Icon: BatteryAndroidBoltIcon, onRemove: emptyFn });
+        const screen = await renderComponent({ variant: 'filter', icon: BatteryAndroidBoltIcon, onRemove: emptyFn });
 
         await expectChipSetScreenshot(screen, 'md-filter-chip');
       });
 
       it('renders a filter chip with a custom selected icon', async () => {
-        const screen = await renderComponent({ variant: 'filter', selected: true, SelectedIcon: CheckCircleIcon });
+        const screen = await renderComponent({ variant: 'filter', selected: true, selectedIcon: CheckCircleIcon });
 
         const chip = screen.getByElement('md-filter-chip');
         await expect.element(chip).toBeVisible();
@@ -261,7 +250,7 @@ describe('MaterialChip', () => {
       });
 
       it('renders an input chip with an avatar', async () => {
-        const screen = await renderComponent({ variant: 'input', Icon: MenuIcon, avatar: true });
+        const screen = await renderComponent({ variant: 'input', icon: MenuIcon, avatar: true });
 
         const chip = screen.getByElement('md-input-chip');
         await expect.element(chip).toBeVisible();

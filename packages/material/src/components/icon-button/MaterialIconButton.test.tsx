@@ -12,7 +12,7 @@ describe('MaterialIconButton', () => {
   describe('Accessibility', () => {
     it('falls back to the title for the accessible name and renders a closed tooltip', async () => {
       const { baseElement, container } = render(() => (
-        <MaterialIconButton variant="tonal" icon={<VideocamIcon />} title="Toggle camera" />
+        <MaterialIconButton variant="tonal" icon={VideocamIcon} title="Toggle camera" />
       ));
       const screen = page.elementLocator(baseElement);
 
@@ -36,7 +36,7 @@ describe('MaterialIconButton', () => {
 
     it('maps ariaLabel to the accessible name without rendering a tooltip', async () => {
       const { baseElement, container } = render(() => (
-        <MaterialIconButton variant="tonal" icon={<VideocamIcon />} ariaLabel="Mute camera" />
+        <MaterialIconButton variant="tonal" icon={VideocamIcon} ariaLabel="Mute camera" />
       ));
       const screen = page.elementLocator(baseElement);
 
@@ -53,7 +53,7 @@ describe('MaterialIconButton', () => {
 
     it('has no axe violations when disabled', async () => {
       const { baseElement, container } = render(() => (
-        <MaterialIconButton variant="tonal" icon={<VideocamIcon />} ariaLabel="Mute camera" disabled={true} />
+        <MaterialIconButton variant="tonal" icon={VideocamIcon} ariaLabel="Mute camera" disabled={true} />
       ));
       const screen = page.elementLocator(baseElement);
 

@@ -138,9 +138,13 @@
         opacity: var(--md-comp-button-label-opacity);
       }
 
-      & > md-icon {
+      & > svg {
         color: var(--md-comp-button-icon-color);
         opacity: var(--md-comp-button-icon-opacity);
+
+        width: var(--md-icon-size);
+        height: var(--md-icon-size);
+        fill: currentColor;
       }
 
       &:focus-visible {

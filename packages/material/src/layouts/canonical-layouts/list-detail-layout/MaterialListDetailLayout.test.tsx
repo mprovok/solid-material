@@ -5,7 +5,6 @@ import { For } from 'solid-js';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
-import { MaterialIcon } from '../../../components/icon/MaterialIcon';
 import { MaterialList } from '../../../components/list/MaterialList';
 import { MaterialListItem } from '../../../components/list/MaterialListItem';
 import { MaterialTheme } from '../../../styling/material-theme/MaterialTheme';
@@ -35,11 +34,7 @@ const ListPane: VoidComponent = () => (
       <For each={Array.from({ length: 7 })}>
         {(_, index) => (
           <MaterialListItem
-            start={
-              <MaterialIcon>
-                <AccountCircleFill />
-              </MaterialIcon>
-            }
+            start={<AccountCircleFill />}
             overlineText="Overline text"
             supportingText="Supporting text"
             align="top"

@@ -2,14 +2,15 @@ import '@material/web/field/filled-field.js';
 import '@material/web/field/outlined-field.js';
 import '@material/web/textfield/filled-text-field.js';
 import '@material/web/textfield/outlined-text-field.js';
-import type { JSX } from '@solidjs/web';
 import type { ParentComponent } from 'solid-js';
 
 import { TextField } from '@material/web/textfield/internal/text-field';
 import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 
-import { MaterialIcon } from '../icon/MaterialIcon';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
+
+import styles from './MaterialTextField.module.css';
 
 export type MaterialTextFieldVariant = 'filled' | 'outlined';
 
@@ -21,7 +22,7 @@ export interface MaterialTextFieldProps {
   variant: MaterialTextFieldVariant;
   type?: MaterialTextFieldType;
 
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   iconPosition?: MaterialTextFieldIconPosition;
 
   // Used if type = 'textarea'
@@ -86,8 +87,11 @@ export const MaterialTextField: ParentComponent<MaterialTextFieldProps> = props 
 
   const Field = dynamic(() => textFields[props.variant]);
 
+  const Icon = dynamic(() => props.icon);
+
   return (
     <Field
+      class={styles['text-field']}
       type={props.type}
       label={props.label}
       placeholder={props.placeholder}
@@ -123,7 +127,7 @@ export const MaterialTextField: ParentComponent<MaterialTextFieldProps> = props 
     >
       {props.children}
       <Show when={props.icon}>
-        <MaterialIcon slot={props.iconPosition === 'end' ? 'trailing-icon' : 'leading-icon'}>{props.icon}</MaterialIcon>
+        <Icon slot={props.iconPosition === 'end' ? 'trailing-icon' : 'leading-icon'} />
       </Show>
     </Field>
   );

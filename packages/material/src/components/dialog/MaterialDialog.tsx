@@ -3,10 +3,12 @@ import type { JSX } from '@solidjs/web';
 import type { FlowComponent } from 'solid-js';
 
 import { createMediaQuery } from '@solid-primitives/media';
+import { dynamic } from '@solidjs/web';
 import { Show } from 'solid-js';
 
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
+
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 
 import styles from './MaterialDialog.module.css';
 
@@ -14,7 +16,7 @@ import CloseIcon from '@solidmaterial/icons/400/outlined/close.svg';
 
 export interface MaterialDialogProps {
   open: boolean;
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   title?: string;
   ariaLabel?: string;
   actions?: JSX.Element[];
@@ -32,6 +34,8 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
 
   const prefersReducedMotion = createMediaQuery('(prefers-reduced-motion: reduce)');
 
+  const Icon = dynamic(() => props.icon);
+
   return (
     <Show when={props.open}>
       <md-dialog
@@ -45,7 +49,7 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
         onClosed={(event: Event) => props.onClose?.(event)}
       >
         <Show when={props.icon}>
-          <MaterialIcon slot="icon">{props.icon}</MaterialIcon>
+          <Icon slot="icon" />
         </Show>
         <Show when={props.title}>
           <div slot="headline">
@@ -53,7 +57,7 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
             <Show when={props.closeButton}>
               <MaterialIconButton
                 variant="text"
-                icon={<CloseIcon />}
+                icon={CloseIcon}
                 ariaLabel={props.closebuttonAriaLabel}
                 onClick={onClickCloseButton}
               />

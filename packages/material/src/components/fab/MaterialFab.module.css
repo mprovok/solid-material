@@ -143,7 +143,7 @@
       }
     }
 
-    &:has(md-icon) .label > span {
+    &:has(svg) .label > span {
       padding-inline-start: var(--md-comp-fab-gap);
     }
 

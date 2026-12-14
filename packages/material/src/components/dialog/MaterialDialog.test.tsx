@@ -24,7 +24,7 @@ const RenderComponent: VoidComponent<RenderComponentProps> = props => {
   return (
     <MaterialDialog
       title="Title"
-      icon={<BookmarkIcon />}
+      icon={BookmarkIcon}
       ariaLabel='Dialog shown after clicking on button "Open"'
       closeButton
       closebuttonAriaLabel="Close"

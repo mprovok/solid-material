@@ -1,9 +1,9 @@
-import type { JSX } from '@solidjs/web';
 import type { ParentComponent } from 'solid-js';
 
 import { Show, children } from 'solid-js';
 
 import type { MaterialButtonShape } from '../button/MaterialButton';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 import type { TypographyRole, TypographySize } from '../typography/Typography';
 
 import { Transition } from '../../utils/transitions';
@@ -28,7 +28,7 @@ export interface MaterialFabProps {
   color?: MaterialFabColor;
   size?: MaterialFabSize;
 
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
 
   title?: string;
   ariaLabel?: string;

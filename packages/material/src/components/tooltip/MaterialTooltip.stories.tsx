@@ -33,7 +33,7 @@ const RichTooltip: Component = () => (
 export const Plain = meta.story({
   args: {
     variant: 'plain',
-    children: <MaterialIconButton variant="tonal" icon={<FormatColorFillIcon />} />,
+    children: <MaterialIconButton variant="tonal" icon={FormatColorFillIcon} />,
     tooltip: <MaterialPlainTooltip>Plain tooltip</MaterialPlainTooltip>
   }
 });
@@ -41,7 +41,7 @@ export const Plain = meta.story({
 export const Rich = meta.story({
   args: {
     variant: 'rich',
-    children: <MaterialIconButton variant="tonal" icon={<FormatColorFillIcon />} />,
+    children: <MaterialIconButton variant="tonal" icon={FormatColorFillIcon} />,
     tooltip: <RichTooltip />
   }
 });
@@ -50,7 +50,7 @@ export const PersistentOnClick = meta.story({
   args: {
     variant: 'rich',
     persistent: 'click',
-    children: <MaterialIconButton variant="tonal" icon={<FormatColorFillIcon />} />,
+    children: <MaterialIconButton variant="tonal" icon={FormatColorFillIcon} />,
     tooltip: <RichTooltip />
   }
 });
@@ -59,7 +59,7 @@ export const PersistentOnMount = meta.story({
   args: {
     variant: 'rich',
     persistent: 'mount',
-    children: <MaterialIconButton variant="tonal" icon={<FormatColorFillIcon />} />,
+    children: <MaterialIconButton variant="tonal" icon={FormatColorFillIcon} />,
     tooltip: <RichTooltip />
   }
 });

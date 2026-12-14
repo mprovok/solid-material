@@ -92,7 +92,7 @@ export const MaterialCarousel: FlowComponent<MaterialCarouselProps> = props => {
             <div class={styles['arrow-icon']}>
               <MaterialIconButton
                 variant="text"
-                icon={<ArrowForwardIcon />}
+                icon={ArrowForwardIcon}
                 ariaLabel={props.showAllButtonAriaLabel}
                 title={props.showAllHeaderTitle}
                 onClick={(event: PointerEvent) => props.onShowAll?.(event)}

@@ -2,8 +2,6 @@ import '@material/web/menu/sub-menu.js';
 import type { JSX } from '@solidjs/web';
 import type { FlowComponent } from 'solid-js';
 
-import { MaterialIcon } from '../icon/MaterialIcon';
-
 import type { MenuPlacementAlignment, MenuPlacementSide } from './MaterialMenu.types';
 
 import { getAnchorCorner, getMenuCorner } from './menu-utils';
@@ -24,9 +22,7 @@ export const MaterialSubMenu: FlowComponent<MaterialSubMenuProps> = props => {
     >
       <md-menu-item slot="item" disabled={props.disabled}>
         {props.label}
-        <MaterialIcon slot="end">
-          <ArrowRightIcon />
-        </MaterialIcon>
+        <ArrowRightIcon slot="end" fill="currentColor" aria-hidden="true" />
       </md-menu-item>
       <md-menu slot="menu" positioning="popover">
         {props.children}

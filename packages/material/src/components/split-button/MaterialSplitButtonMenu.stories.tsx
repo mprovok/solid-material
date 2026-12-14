@@ -18,7 +18,7 @@ export const Example = meta.story({
   args: {
     variant: 'filled',
     size: 'medium',
-    icon: <EditIcon />,
+    icon: EditIcon,
     menuItems: [
       {
         label: 'First',
@@ -43,7 +43,7 @@ export const Placement = meta.story({
   args: {
     variant: 'filled',
     size: 'medium',
-    icon: <EditIcon />,
+    icon: EditIcon,
     menuItems: [
       {
         label: 'First',

@@ -17,7 +17,7 @@ describe('MaterialSplitButtonMenu', () => {
           open={false}
           variant="filled"
           size="medium"
-          icon={<EditIcon />}
+          icon={EditIcon}
           menuButtonAriaLabel="items"
           onClick={vi.fn()}
           onToggle={vi.fn()}
@@ -33,7 +33,7 @@ describe('MaterialSplitButtonMenu', () => {
       await expect.element(labelButton).toBeVisible();
       await expect.element(iconButton).toBeVisible();
 
-      const icon = labelButton.getByElement('md-icon');
+      const icon = labelButton.getByElement('svg');
       await expect.element(icon).toBeVisible();
     });
   });
@@ -86,7 +86,7 @@ describe('MaterialSplitButtonMenu', () => {
         <MaterialSplitButtonMenu
           variant="filled"
           size="medium"
-          icon={<EditIcon />}
+          icon={EditIcon}
           menuButtonAriaLabel="items"
           menuAriaLabel="Item actions"
           onClick={vi.fn()}
@@ -156,7 +156,7 @@ describe('MaterialSplitButtonMenu', () => {
         <MaterialSplitButtonMenu
           variant="filled"
           size="medium"
-          icon={<EditIcon />}
+          icon={EditIcon}
           menuButtonAriaLabel="items"
           menuAriaLabel="Split button menu"
           onClick={vi.fn()}

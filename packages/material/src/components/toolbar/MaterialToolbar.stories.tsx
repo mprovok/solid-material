@@ -30,7 +30,7 @@ const PlaceholderButtons: Component = () => {
     <>
       <MaterialIconButton
         variant="filled"
-        icon={isBold() ? <FormatBoldFillIcon /> : <FormatBoldIcon />}
+        icon={isBold() ? FormatBoldFillIcon : FormatBoldIcon}
         toggle={isBold()}
         title="Bold"
         ariaLabel="Bold"
@@ -38,7 +38,7 @@ const PlaceholderButtons: Component = () => {
       />
       <MaterialIconButton
         variant="tonal"
-        icon={isItalic() ? <FormatItalicFillIcon /> : <FormatItalicIcon />}
+        icon={isItalic() ? FormatItalicFillIcon : FormatItalicIcon}
         toggle={isItalic()}
         title="Italic"
         ariaLabel="Italic"
@@ -46,7 +46,7 @@ const PlaceholderButtons: Component = () => {
       />
       <MaterialIconButton
         variant="text"
-        icon={isUnderlined() ? <FormatUnderlinedFillIcon /> : <FormatUnderlinedIcon />}
+        icon={isUnderlined() ? FormatUnderlinedFillIcon : FormatUnderlinedIcon}
         toggle={isUnderlined()}
         title="Underline"
         ariaLabel="Underline"
@@ -54,7 +54,7 @@ const PlaceholderButtons: Component = () => {
       />
       <MaterialIconButton
         variant="tonal"
-        icon={isColorText() ? <FormatColorTextFillIcon /> : <FormatColorTextIcon />}
+        icon={isColorText() ? FormatColorTextFillIcon : FormatColorTextIcon}
         toggle={isColorText()}
         title="Color text"
         ariaLabel={'Color text'}
@@ -62,7 +62,7 @@ const PlaceholderButtons: Component = () => {
       />
       <MaterialIconButton
         variant="filled"
-        icon={isColorFill() ? <FormatColorFillFillIcon /> : <FormatColorFillIcon />}
+        icon={isColorFill() ? FormatColorFillFillIcon : FormatColorFillIcon}
         toggle={isColorFill()}
         title="Color fill"
         ariaLabel="Color fill"
@@ -128,7 +128,7 @@ export const WithFAB = meta.story({
     fab: {
       label: 'Edit',
       variant: 'tertiary',
-      icon: <EditIcon />,
+      icon: EditIcon,
       ariaLabel: 'FAB in toolbar'
     },
     children: <PlaceholderButtons />

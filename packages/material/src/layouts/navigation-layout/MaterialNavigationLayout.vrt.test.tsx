@@ -1,10 +1,9 @@
 import { createRouter, memoryHistory } from '@solidjs/router';
 import { render } from '@solidjs/testing-library';
-import { dynamic } from '@solidjs/web';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
-import type { MaterialIconSvg } from '../../components/icon/MaterialIcon';
+import type { MaterialIconSvg } from '../../components/icon/MaterialIcon.types';
 import type { MaterialNavigationItemType } from '../../components/navigation-item/MaterialNavigationItem';
 import type { MaterialNavigationRailFab } from '../../components/navigation-rail/MaterialNavigationRailFabButton';
 
@@ -152,17 +151,14 @@ const renderComponent = async ({
 
   const { baseElement } = render(
     () => {
-      // dynamic() is hoisted out of the JSX and created once per render
-      const FabIcon = barFab !== undefined ? dynamic(() => barFab.icon) : undefined;
-
       const fab =
         railFab === undefined && barFab === undefined
           ? undefined
           : {
               ...(railFab !== undefined ? { rail: railFab } : {}),
               bar:
-                barFab !== undefined && FabIcon !== undefined ? (
-                  <MaterialFab icon={<FabIcon />} onClick={barFab.onClick}>
+                barFab !== undefined ? (
+                  <MaterialFab icon={barFab.icon} onClick={barFab.onClick}>
                     {barFab.label}
                   </MaterialFab>
                 ) : undefined

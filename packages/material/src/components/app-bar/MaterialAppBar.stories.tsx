@@ -68,7 +68,7 @@ export const Example = meta.story({
     title: 'Title',
     subtitle: 'Subtitle',
     leadingButton: <MaterialAppBarBackButton ariaLabel="Go back" />,
-    trailingButtons: <MaterialIconButton variant="text" ariaLabel="Search" icon={<MapFillIcon />} />
+    trailingButtons: <MaterialIconButton variant="text" ariaLabel="Search" icon={MapFillIcon} />
   }
 });
 
@@ -131,8 +131,8 @@ export const trailingButtons = meta.story({
     title: 'Title',
     trailingButtons: (
       <>
-        <MaterialIconButton variant="text" ariaLabel="Search" icon={<SearchIcon />} />
-        <MaterialIconButton variant="text" ariaLabel="Open calendar" icon={<CalendarTodayFillIcon />} />
+        <MaterialIconButton variant="text" ariaLabel="Search" icon={SearchIcon} />
+        <MaterialIconButton variant="text" ariaLabel="Open calendar" icon={CalendarTodayFillIcon} />
       </>
     )
   }

@@ -45,7 +45,6 @@ declare module '@solidjs/web' {
       'md-filled-text-field': MdFilledTextField;
       'md-filter-chip': MdFilterChip;
       'md-focus-ring': MdFocusRing;
-      'md-icon': MdIcon;
       'md-input-chip': MdInputChip;
       'md-linear-progress': MdLinearProgress;
       'md-menu': MdMenu;

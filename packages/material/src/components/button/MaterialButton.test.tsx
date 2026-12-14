@@ -14,7 +14,7 @@ describe('MaterialButton', () => {
       const onClick = vi.fn();
 
       const { baseElement } = render(() => (
-        <MaterialButton variant="tonal" size="medium" icon={<PlayArrowIcon />} onClick={onClick}>
+        <MaterialButton variant="tonal" size="medium" icon={PlayArrowIcon} onClick={onClick}>
           Label
         </MaterialButton>
       ));

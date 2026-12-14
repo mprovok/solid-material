@@ -154,7 +154,7 @@
         --md-focus-ring-shape-start-end: calc(var(--md-comp-button-container-height) * 0.5);
         --md-focus-ring-shape-end-end: calc(var(--md-comp-button-container-height) * 0.5);
 
-        md-icon {
+        svg {
           transition-property: translate, rotate;
           transition-duration: var(--md-sys-motion-duration-standard-spatial-fast);
           transition-timing-function: var(--md-sys-motion-spring-standard-spatial-fast);
@@ -168,28 +168,28 @@
           }
 
           /* Optically center asymmetrical icon button */
-          &[data-size='extra-small'] md-icon {
+          &[data-size='extra-small'] svg {
             translate: calc(var(--direction) * var(--md-comp-split-button-extra-small-trailing-icon-offset));
           }
-          &[data-size='small'] md-icon {
+          &[data-size='small'] svg {
             translate: calc(var(--direction) * var(--md-comp-split-button-small-trailing-icon-offset));
           }
-          &[data-size='medium'] md-icon {
+          &[data-size='medium'] svg {
             translate: calc(var(--direction) * var(--md-comp-split-button-medium-trailing-icon-offset));
           }
-          &[data-size='large'] md-icon {
+          &[data-size='large'] svg {
             translate: calc(var(--direction) * var(--md-comp-split-button-large-trailing-icon-offset));
           }
-          &[data-size='extra-large'] md-icon {
+          &[data-size='extra-large'] svg {
             translate: calc(var(--direction) * var(--md-comp-split-button-extra-large-trailing-icon-offset));
           }
 
-          md-icon {
+          svg {
             rotate: 90deg;
           }
         }
 
-        &[data-toggle='true'] md-icon {
+        &[data-toggle='true'] svg {
           rotate: 270deg;
         }
       }

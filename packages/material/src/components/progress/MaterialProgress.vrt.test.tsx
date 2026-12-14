@@ -32,7 +32,7 @@ const renderComponent = async (props: MaterialProgressProps) => {
 const CircularButton: VoidComponent = () => (
   <main style={{ padding: '2rem', width: 'fit-content' }}>
     <MaterialProgress variant="circular" value={0.75}>
-      <MaterialIconButton variant="text" ariaLabel="Play" icon={<PlayArrowIcon />} />
+      <MaterialIconButton variant="text" ariaLabel="Play" icon={PlayArrowIcon} />
     </MaterialProgress>
   </main>
 );

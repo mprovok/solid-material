@@ -19,14 +19,13 @@ const FIELD_TAGS: Record<MaterialTextFieldVariant, string> = {
   outlined: 'md-outlined-text-field'
 };
 
-// The icon is passed separately so that its JSX is constructed inside the render
-// accessor (SolidJS requires JSX to be built inside `render()`), mirroring the
-// VRT helper's approach.
+// The icon is passed separately so that both tests and the VRT helper share
+// the same render shape.
 const renderField = (props: Omit<MaterialTextFieldProps, 'icon'>, iconPosition?: MaterialTextFieldIconPosition) =>
   render(() => (
     <MaterialTextField
       {...props}
-      icon={iconPosition !== undefined ? <SearchIcon /> : undefined}
+      icon={iconPosition !== undefined ? SearchIcon : undefined}
       iconPosition={iconPosition}
     />
   ));
@@ -120,8 +119,8 @@ describe('MaterialTextField', () => {
             .element(field)
             .toHaveAttribute(iconPosition === 'end' ? 'has-trailing-icon' : 'has-leading-icon');
 
-          // Then the icon is slotted into the matching field slot and visible
-          const icon = screen.getByElement('md-icon');
+          // Then the icon svg is slotted into the matching field slot and visible
+          const icon = screen.getByElement('svg');
           await expect.element(icon).toBeVisible();
           await expect.element(icon).toHaveAttribute('slot', iconPosition === 'end' ? 'trailing-icon' : 'leading-icon');
 

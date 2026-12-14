@@ -61,31 +61,13 @@ const FilterChipRow: VoidComponent = () => (
     <MaterialChip variant="filter" selected={false} onClick={emptyFn}>
       Not selected
     </MaterialChip>
-    <MaterialChip
-      variant="filter"
-      icon={<BatteryAndroidBoltIcon />}
-      onRemove={emptyFn}
-      selected={true}
-      onClick={emptyFn}
-    >
+    <MaterialChip variant="filter" icon={BatteryAndroidBoltIcon} onRemove={emptyFn} selected={true} onClick={emptyFn}>
       Selected with icon
     </MaterialChip>
-    <MaterialChip
-      variant="filter"
-      icon={<BatteryAndroidBoltIcon />}
-      onRemove={emptyFn}
-      selected={false}
-      onClick={emptyFn}
-    >
+    <MaterialChip variant="filter" icon={BatteryAndroidBoltIcon} onRemove={emptyFn} selected={false} onClick={emptyFn}>
       Not selected with icon
     </MaterialChip>
-    <MaterialChip
-      variant="filter"
-      icon={<MenuIcon />}
-      selectedIcon={<CheckCircleIcon />}
-      selected={true}
-      onClick={emptyFn}
-    >
+    <MaterialChip variant="filter" icon={MenuIcon} selectedIcon={CheckCircleIcon} selected={true} onClick={emptyFn}>
       Custom selected icon
     </MaterialChip>
     <MaterialChip variant="filter" disabled selected={true} onClick={emptyFn}>

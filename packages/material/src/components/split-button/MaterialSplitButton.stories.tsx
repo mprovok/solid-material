@@ -80,7 +80,7 @@ export const Icon = meta.story({
   args: {
     variant: 'tonal',
     size: 'medium',
-    icon: <EditIcon />
+    icon: EditIcon
   }
 });
 

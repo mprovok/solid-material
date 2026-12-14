@@ -23,7 +23,7 @@ const Wrapper: FlowComponent = props => (
 );
 
 const renderComponent = async (props: Omit<MaterialIconButtonProps, 'icon'>) => {
-  const { baseElement } = render(() => <MaterialIconButton {...props} icon={<VideocamIcon />} />, { wrapper: Wrapper });
+  const { baseElement } = render(() => <MaterialIconButton {...props} icon={VideocamIcon} />, { wrapper: Wrapper });
   await document.fonts.ready;
   return page.elementLocator(baseElement);
 };

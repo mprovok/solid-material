@@ -47,7 +47,7 @@ export const SelectedIcon = meta.story({
     variant: 'filter',
     children: 'Selected',
     selected: true,
-    selectedIcon: <CheckCircleIcon />
+    selectedIcon: CheckCircleIcon
   }
 });
 
@@ -55,7 +55,7 @@ export const Icon = meta.story({
   args: {
     variant: 'filter',
     children: 'Not selected',
-    icon: <BatteryAndroidBoltIcon />
+    icon: BatteryAndroidBoltIcon
   }
 });
 
@@ -63,7 +63,7 @@ export const Removable = meta.story({
   args: {
     variant: 'filter',
     children: 'Removable',
-    icon: <BatteryAndroidBoltIcon />,
+    icon: BatteryAndroidBoltIcon,
     onRemove
   }
 });

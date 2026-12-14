@@ -24,8 +24,8 @@ describe('MaterialAppBar', () => {
             leadingButton={<MaterialAppBarBackButton ariaLabel="Back" />}
             trailingButtons={
               <>
-                <MaterialIconButton variant="text" ariaLabel="Trailing button 1" icon={<SearchIcon />} />
-                <MaterialIconButton variant="text" ariaLabel="Trailing button 2" icon={<CalendarTodayFillIcon />} />
+                <MaterialIconButton variant="text" ariaLabel="Trailing button 1" icon={SearchIcon} />
+                <MaterialIconButton variant="text" ariaLabel="Trailing button 2" icon={CalendarTodayFillIcon} />
               </>
             }
           />

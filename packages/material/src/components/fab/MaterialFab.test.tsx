@@ -11,7 +11,7 @@ import EditFillIcon from '@solidmaterial/icons/400/outlined/edit-fill.svg';
 describe('MaterialFab', () => {
   describe('Accessibility', () => {
     it('falls back to the title for the accessible name of an icon-only fab', async () => {
-      const { baseElement, container } = render(() => <MaterialFab icon={<EditFillIcon />} title="Edit" />);
+      const { baseElement, container } = render(() => <MaterialFab icon={EditFillIcon} title="Edit" />);
       const screen = page.elementLocator(baseElement);
 
       // Given the icon-only fab is visible and its accessible name comes from the title
@@ -33,9 +33,7 @@ describe('MaterialFab', () => {
     });
 
     it('maps ariaLabel to the accessible name of an icon-only fab without rendering a tooltip', async () => {
-      const { baseElement, container } = render(() => (
-        <MaterialFab icon={<EditFillIcon />} ariaLabel="Create contact" />
-      ));
+      const { baseElement, container } = render(() => <MaterialFab icon={EditFillIcon} ariaLabel="Create contact" />);
       const screen = page.elementLocator(baseElement);
 
       // Given the icon-only fab is visible and its accessible name comes from ariaLabel
@@ -50,7 +48,7 @@ describe('MaterialFab', () => {
     });
 
     it('names an extended fab from its visible label', async () => {
-      const { baseElement, container } = render(() => <MaterialFab icon={<EditFillIcon />}>Create</MaterialFab>);
+      const { baseElement, container } = render(() => <MaterialFab icon={EditFillIcon}>Create</MaterialFab>);
       const screen = page.elementLocator(baseElement);
 
       // Given the extended fab is visible with its label text as the accessible name

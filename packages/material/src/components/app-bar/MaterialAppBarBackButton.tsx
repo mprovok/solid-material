@@ -1,7 +1,5 @@
 import type { VoidComponent } from 'solid-js';
 
-import { Show } from 'solid-js';
-
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
 
 import ArrowBackIcon from '@solidmaterial/icons/400/outlined/arrow_back.svg';
@@ -24,11 +22,7 @@ export const MaterialAppBarBackButton: VoidComponent<MaterialAppBarBackButtonPro
   return (
     <MaterialIconButton
       variant="text"
-      icon={
-        <Show when={isIOS()} fallback={<ArrowBackIcon />}>
-          <ArrowBackIosNewIcon />
-        </Show>
-      }
+      icon={isIOS() ? ArrowBackIosNewIcon : ArrowBackIcon}
       ariaLabel={props.ariaLabel}
       title={props.title}
       onClick={(event: PointerEvent) => props.onClick?.(event)}

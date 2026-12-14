@@ -1,10 +1,9 @@
 import type { VoidComponent } from 'solid-js';
 
-import { dynamic } from '@solidjs/web';
 import { omit } from 'solid-js';
 
 import type { MaterialFabProps } from '../fab/MaterialFab';
-import type { MaterialIconSvg } from '../icon/MaterialIcon';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 import { MaterialFab } from '../fab/MaterialFab';
 
@@ -20,13 +19,11 @@ export interface MaterialNavigationRailFabButtonProps extends MaterialNavigation
 export const MaterialNavigationRailFabButton: VoidComponent<MaterialNavigationRailFabButtonProps> = props => {
   const otherProps = omit(props, 'expanded', 'icon', 'label', 'title', 'ariaLabel');
 
-  const Icon = dynamic(() => props.icon);
-
   return (
     <MaterialFab
       {...otherProps}
       size="small"
-      icon={<Icon />}
+      icon={props.icon}
       ariaLabel={props.expanded ? undefined : (props.ariaLabel ?? props.label)}
       title={props.expanded ? undefined : (props.title ?? props.label)}
     >

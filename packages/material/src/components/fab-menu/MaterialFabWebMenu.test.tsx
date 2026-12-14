@@ -32,7 +32,7 @@ describe('MaterialFabWebMenu', () => {
 
       const { baseElement } = render(
         () => (
-          <MaterialFabWebMenu color="primary" size="small" icon={<EditIcon />} items={items} menuAriaLabel="FAB menu">
+          <MaterialFabWebMenu color="primary" size="small" icon={EditIcon} items={items} menuAriaLabel="FAB menu">
             Label
           </MaterialFabWebMenu>
         ),

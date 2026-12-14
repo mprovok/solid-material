@@ -10,17 +10,17 @@ import VideocamIcon from '@solidmaterial/icons/400/rounded/videocam.svg';
 const getTabs = () => [
   {
     label: 'Photos',
-    icon: <PhotoIcon />,
+    icon: PhotoIcon,
     panel: () => <div>Photos panel</div>
   },
   {
     label: 'Videos',
-    icon: <VideocamIcon />,
+    icon: VideocamIcon,
     panel: () => <div>Videos panel</div>
   },
   {
     label: 'Music',
-    icon: <MusicIcon />,
+    icon: MusicIcon,
     panel: () => <div>Music panel</div>
   }
 ];

@@ -6,7 +6,6 @@ import { fn } from 'storybook/test';
 
 import preview from '../../../.storybook/preview';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
-import { MaterialIcon } from '../icon/MaterialIcon';
 import { MaterialList } from '../list/MaterialList';
 import { MaterialListItem } from '../list/MaterialListItem';
 
@@ -64,55 +63,27 @@ const MaterialSearchRenderer: Component<Omit<MaterialSearchProps, 'open'>> = arg
         trailingButtons={focus => (
           <Switch>
             <Match when={focus}>
-              <MaterialIconButton variant="text" icon={<FavoriteIcon />} onClick={fn()} />
+              <MaterialIconButton variant="text" icon={FavoriteIcon} onClick={fn()} />
             </Match>
             <Match when={!focus}>
-              <MaterialIconButton variant="text" icon={<StarIcon />} onClick={fn()} />
-              <MaterialIconButton variant="text" icon={<OpenInNewIcon />} onClick={fn()} />
+              <MaterialIconButton variant="text" icon={StarIcon} onClick={fn()} />
+              <MaterialIconButton variant="text" icon={OpenInNewIcon} onClick={fn()} />
             </Match>
           </Switch>
         )}
       />
       <MaterialSearchResults>
         <MaterialList segmented={true}>
-          <MaterialListItem
-            start={
-              <MaterialIcon>
-                <StarIcon />
-              </MaterialIcon>
-            }
-            onClick={onClickSearchResultItem('Item 1')}
-          >
+          <MaterialListItem start={<StarIcon />} onClick={onClickSearchResultItem('Item 1')}>
             Item 1
           </MaterialListItem>
-          <MaterialListItem
-            start={
-              <MaterialIcon>
-                <StarIcon />
-              </MaterialIcon>
-            }
-            onClick={onClickSearchResultItem('Item 2')}
-          >
+          <MaterialListItem start={<StarIcon />} onClick={onClickSearchResultItem('Item 2')}>
             Item 2
           </MaterialListItem>
-          <MaterialListItem
-            start={
-              <MaterialIcon>
-                <StarIcon />
-              </MaterialIcon>
-            }
-            onClick={onClickSearchResultItem('Item 3')}
-          >
+          <MaterialListItem start={<StarIcon />} onClick={onClickSearchResultItem('Item 3')}>
             Item 3
           </MaterialListItem>
-          <MaterialListItem
-            start={
-              <MaterialIcon>
-                <StarIcon />
-              </MaterialIcon>
-            }
-            onClick={onClickSearchResultItem('Item 4')}
-          >
+          <MaterialListItem start={<StarIcon />} onClick={onClickSearchResultItem('Item 4')}>
             Item 4
           </MaterialListItem>
         </MaterialList>

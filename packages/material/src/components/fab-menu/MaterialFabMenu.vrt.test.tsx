@@ -30,13 +30,13 @@ const emptyFn = () => {
 };
 
 const getItems = (): MaterialFabMenuItem[] => [
-  { label: 'First', icon: <PhotoFillIcon />, onClick: emptyFn },
-  { label: 'Second', icon: <VideocamFillIcon />, onClick: emptyFn },
-  { label: 'Third', icon: <SpeakerFillIcon />, onClick: emptyFn }
+  { label: 'First', icon: PhotoFillIcon, onClick: emptyFn },
+  { label: 'Second', icon: VideocamFillIcon, onClick: emptyFn },
+  { label: 'Third', icon: SpeakerFillIcon, onClick: emptyFn }
 ];
 
 const renderComponent = async (props: Omit<MaterialFabMenuProps, 'icon' | 'items'>) => {
-  const { baseElement } = render(() => <MaterialFabMenu {...props} icon={<EditIcon />} items={getItems()} />, {
+  const { baseElement } = render(() => <MaterialFabMenu {...props} icon={EditIcon} items={getItems()} />, {
     wrapper: Wrapper
   });
   await document.fonts.ready;

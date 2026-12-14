@@ -1,4 +1,3 @@
-import type { JSX } from '@solidjs/web';
 import type { Ref, VoidComponent } from 'solid-js';
 
 import { omit } from 'solid-js';
@@ -9,6 +8,7 @@ import type {
   MaterialButtonType,
   MaterialButtonVariant
 } from '../button/MaterialButton';
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
 import { MaterialButton } from '../button/MaterialButton';
 import { MaterialPlainTooltip } from '../tooltip/MaterialPlainTooltip';
@@ -27,7 +27,7 @@ export interface MaterialIconButtonProps {
   toggle?: boolean;
   disabled?: boolean;
 
-  icon: JSX.Element;
+  icon: MaterialIconSvg;
 
   type?: MaterialButtonType;
   title?: string;

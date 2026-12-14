@@ -1,13 +1,12 @@
-import type { JSX } from '@solidjs/web';
 import type { ParentComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
 import { Show, children } from 'solid-js';
 
+import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 import type { TypographyRole, TypographySize } from '../typography/Typography';
 
 import { MaterialFocusRing } from '../focus-ring/MaterialFocusRing';
-import { MaterialIcon } from '../icon/MaterialIcon';
 import { MaterialRipple } from '../ripple/MaterialRipple';
 import { Span } from '../typography/Typography';
 
@@ -31,7 +30,7 @@ export interface MaterialButtonProps {
   toggle?: boolean;
   disabled?: boolean;
 
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   iconPosition?: MaterialButtonIconPosition;
 
   type?: MaterialButtonType;
@@ -75,6 +74,8 @@ export const MaterialButton: ParentComponent<MaterialButtonProps> = props => {
   const size = () => props.size ?? 'small';
   const label = children(() => props.children);
 
+  const Icon = dynamic(() => props.icon);
+
   const onContextMenu = (event: Event) => {
     if (props.href === undefined) {
       event.preventDefault();
@@ -112,7 +113,7 @@ export const MaterialButton: ParentComponent<MaterialButtonProps> = props => {
         <MaterialRipple attachTo={ref} disabled={props.disabled} />
         <md-elevation></md-elevation>
         <Show when={props.icon}>
-          <MaterialIcon>{props.icon}</MaterialIcon>
+          <Icon />
         </Show>
         <Show when={label()}>
           <div class={styles['label']}>

@@ -85,8 +85,8 @@ describe('MaterialAppBar', () => {
               title="Title"
               trailingButtons={
                 <>
-                  <MaterialIconButton variant="text" ariaLabel="Trailing button 1" icon={<SearchIcon />} />
-                  <MaterialIconButton variant="text" ariaLabel="Trailing button 2" icon={<CalendarTodayFillIcon />} />
+                  <MaterialIconButton variant="text" ariaLabel="Trailing button 1" icon={SearchIcon} />
+                  <MaterialIconButton variant="text" ariaLabel="Trailing button 2" icon={CalendarTodayFillIcon} />
                 </>
               }
             />
@@ -111,7 +111,7 @@ describe('MaterialAppBar', () => {
               title="Title"
               subtitle="Subtitle"
               leadingButton={<MaterialAppBarBackButton ariaLabel="Leading button" />}
-              trailingButtons={<MaterialIconButton variant="text" ariaLabel="Trailing button" icon={<MapFillIcon />} />}
+              trailingButtons={<MaterialIconButton variant="text" ariaLabel="Trailing button" icon={MapFillIcon} />}
             />
           ),
           { wrapper: MaterialTheme }
