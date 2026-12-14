@@ -1,7 +1,7 @@
 import type { JSX } from '@solidjs/web';
 import type { FlowComponent } from 'solid-js';
 
-import { Show, createEffect, createSignal } from 'solid-js';
+import { Show, createEffect, createMemo, createSignal } from 'solid-js';
 
 import { MaterialDivider } from '../divider/MaterialDivider';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
@@ -40,6 +40,9 @@ export const MaterialSideSheet: FlowComponent<MaterialSideSheetProps> = props =>
   let ref!: HTMLDialogElement;
 
   const [isOpen, setIsOpen] = createSignal(() => props.open);
+
+  // Memoize to keep a single instance at the same owner position in SSR and hydration
+  const actions = createMemo(() => props.actions);
 
   createEffect(
     () => [props.variant, isOpen()] as const,
@@ -122,12 +125,12 @@ export const MaterialSideSheet: FlowComponent<MaterialSideSheetProps> = props =>
             </div>
             <div class={styles['content']}>{props.children}</div>
           </div>
-          <Show when={props.actions}>
+          <Show when={actions()}>
             <div class={styles['footer']}>
               <Show when={props.divider}>
                 <MaterialDivider />
               </Show>
-              <div class={styles['actions']}>{props.actions}</div>
+              <div class={styles['actions']}>{actions()}</div>
             </div>
           </Show>
         </div>

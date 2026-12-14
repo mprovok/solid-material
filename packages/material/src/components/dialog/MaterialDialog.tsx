@@ -36,6 +36,9 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
 
   const OptionalIcon = dynamic(() => props.icon);
 
+  // Memoize to keep a single instance at the same owner position in SSR and hydration
+  const actions = createMemo(() => props.actions);
+
   return (
     <Show when={props.open}>
       <md-dialog
@@ -63,8 +66,8 @@ export const MaterialDialog: FlowComponent<MaterialDialogProps> = props => {
           </div>
         </Show>
         <div slot="content">{props.children}</div>
-        <Show when={(props.actions ?? []).length > 0}>
-          <div slot="actions">{props.actions}</div>
+        <Show when={(actions() ?? []).length > 0}>
+          <div slot="actions">{actions()}</div>
         </Show>
       </md-dialog>
     </Show>
