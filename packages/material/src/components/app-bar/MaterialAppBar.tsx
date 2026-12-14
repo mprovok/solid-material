@@ -2,7 +2,7 @@ import type { JSX } from '@solidjs/web';
 import type { VoidComponent } from 'solid-js';
 
 import { createViewportObserver } from '@solid-primitives/intersection-observer';
-import { Match, Show, Switch, createSignal, onSettled } from 'solid-js';
+import { Match, Show, Switch, createMemo, createSignal, onSettled } from 'solid-js';
 
 import { H1, H2 } from '../typography/Typography';
 
@@ -26,6 +26,10 @@ export interface MaterialAppBarProps {
 
 export const MaterialAppBar: VoidComponent<MaterialAppBarProps> = props => {
   const [intersectionRatio, setIntersectionRatio] = createSignal(1);
+
+  // Memoize to keep a single instance at the same owner position in SSR and hydration
+  const leadingButton = createMemo(() => props.leadingButton);
+  const trailingButtons = createMemo(() => props.trailingButtons);
 
   const onIntersectAppendix = (e: IntersectionObserverEntry) => {
     setIntersectionRatio(e.intersectionRatio);
@@ -56,8 +60,8 @@ export const MaterialAppBar: VoidComponent<MaterialAppBarProps> = props => {
     <>
       <sm-app-bar class={styles['app-bar']} data-scrolling={isScrolling()} data-elevated={isElevated()}>
         <md-elevation></md-elevation>
-        <Show when={props.leadingButton !== undefined}>
-          <div class={styles['leading-button']}>{props.leadingButton}</div>
+        <Show when={leadingButton() !== undefined}>
+          <div class={styles['leading-button']}>{leadingButton()}</div>
         </Show>
         <div
           class={[styles['text'], { [styles['center']!]: props.center !== undefined }]}
@@ -70,8 +74,8 @@ export const MaterialAppBar: VoidComponent<MaterialAppBarProps> = props => {
             {props.subtitle}
           </H2>
         </div>
-        <Show when={props.trailingButtons !== undefined}>
-          <div class={styles['trailing-buttons']}>{props.trailingButtons}</div>
+        <Show when={trailingButtons() !== undefined}>
+          <div class={styles['trailing-buttons']}>{trailingButtons()}</div>
         </Show>
       </sm-app-bar>
       <div class={styles['app-bar-background']}>

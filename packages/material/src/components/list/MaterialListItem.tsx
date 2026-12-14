@@ -2,7 +2,7 @@ import type { JSX } from '@solidjs/web';
 import type { FlowComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
-import { Show, createUniqueId, useContext } from 'solid-js';
+import { Show, createMemo, createUniqueId, useContext } from 'solid-js';
 
 import { MaterialFocusRing } from '../focus-ring/MaterialFocusRing';
 import { MaterialRipple } from '../ripple/MaterialRipple';
@@ -66,6 +66,13 @@ export const MaterialListItem: FlowComponent<MaterialListItemProps> = props => {
 
   const Content = dynamic(() => ELEMENTS[getType()]);
 
+  // Memoize to keep a single instance at the same owner position in SSR and hydration
+  const overlineText = createMemo(() => props.overlineText);
+  const supportingText = createMemo(() => props.supportingText);
+  const trailingText = createMemo(() => props.trailingText);
+  const start = createMemo(() => props.start);
+  const end = createMemo(() => props.end);
+
   return (
     <sm-list-element
       data-selected={isSelectable && props.selected}
@@ -95,35 +102,33 @@ export const MaterialListItem: FlowComponent<MaterialListItemProps> = props => {
         <Show when={isInteractive()}>
           <MaterialRipple attachTo={ref} disabled={props.disabled} />
         </Show>
-        <Show when={props.start}>
-          <div slot="start">{props.start}</div>
+        <Show when={start()}>
+          <div slot="start">{start()}</div>
         </Show>
-        <Show
-          when={props.children !== undefined || props.overlineText !== undefined || props.supportingText !== undefined}
-        >
+        <Show when={props.children !== undefined || overlineText() !== undefined || supportingText() !== undefined}>
           <div class={styles['text']}>
-            <Show when={props.overlineText}>
+            <Show when={overlineText()}>
               <Span role="label" size="small" class={styles['overline']}>
-                {props.overlineText}
+                {overlineText()}
               </Span>
             </Show>
             <Span role="body" size="large" id={id} class={styles['label']}>
               {props.children}
             </Span>
-            <Show when={props.supportingText}>
+            <Show when={supportingText()}>
               <Span role="body" size="medium" class={styles['supporting-text']}>
-                {props.supportingText}
+                {supportingText()}
               </Span>
             </Show>
           </div>
         </Show>
-        <Show when={props.trailingText}>
+        <Show when={trailingText()}>
           <Span role="label" size="small" class={styles['trailing-supporting-text']}>
-            {props.trailingText}
+            {trailingText()}
           </Span>
         </Show>
-        <Show when={props.end}>
-          <div slot="end">{props.end}</div>
+        <Show when={end()}>
+          <div slot="end">{end()}</div>
         </Show>
       </Content>
     </sm-list-element>

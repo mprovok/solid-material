@@ -2,7 +2,7 @@ import type { JSX } from '@solidjs/web';
 import type { VoidComponent } from 'solid-js';
 
 import { interactOutside } from '@solid-primitives/interaction';
-import { Match, Show, Switch, createEffect, createSignal, onSettled, untrack, useContext } from 'solid-js';
+import { Match, Show, Switch, createEffect, createMemo, createSignal, onSettled, untrack, useContext } from 'solid-js';
 
 import { Transition } from '../../utils/transitions';
 import { MaterialIconButton } from '../icon-button/MaterialIconButton';
@@ -38,6 +38,9 @@ export const MaterialSearchBar: VoidComponent<MaterialSearchBarProps> = props =>
   const [isExpanded, setIsExpanded] = createSignal(props.initialFocus ?? false);
 
   const [input, setInput] = createSignal(() => props.input);
+
+  // Memoize to keep a single instance at the same owner position in SSR and hydration
+  const leadingButton = createMemo(() => props.leadingButton);
 
   onSettled(() => {
     if (isExpanded()) {
@@ -152,10 +155,10 @@ export const MaterialSearchBar: VoidComponent<MaterialSearchBarProps> = props =>
               />
             </div>
           </Match>
-          <Match when={props.leadingButton !== undefined}>
-            <div class={styles['leading-button']}>{props.leadingButton}</div>
+          <Match when={leadingButton() !== undefined}>
+            <div class={styles['leading-button']}>{leadingButton()}</div>
           </Match>
-          <Match when={props.leadingButton === undefined}>
+          <Match when={leadingButton() === undefined}>
             <div class={styles['leading-button']}>
               <div class={styles['search-icon']}>
                 <SearchIcon fill="currentColor" aria-hidden="true" />
