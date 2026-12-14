@@ -46,16 +46,16 @@ catalogs:
     '@solidjs/meta': ^2.0.0
     '@solidjs/compiler': ^2.0.4
   primitives:
-    '@solid-primitives/focus': ^1.1.0
-    '@solid-primitives/interaction': ^1.1.0
-    '@solid-primitives/intersection-observer': ^3.0.0
-    '@solid-primitives/media': ^4.0.0
-    '@solid-primitives/mutation-observer': ^3.0.1
-    '@solid-primitives/refs': ^3.0.0
-    '@solid-primitives/resize-observer': ^4.1.0
+    '@solid-primitives/focus': ^1.1.6
+    '@solid-primitives/interaction': ^1.2.3
+    '@solid-primitives/intersection-observer': ^3.0.1
+    '@solid-primitives/media': ^4.0.1
+    '@solid-primitives/mutation-observer': ^3.0.2
+    '@solid-primitives/refs': ^3.0.1
+    '@solid-primitives/resize-observer': ^4.1.2
     '@solid-primitives/scheduled': ^2.1.0
-    '@solid-primitives/storage': ^5.0.1
-    '@solid-primitives/transition-group': ^2.0.0
+    '@solid-primitives/storage': ^5.0.2
+    '@solid-primitives/transition-group': ^2.0.1
   testing:
     '@solidjs/testing-library': 1.0.0-rc.2
 
