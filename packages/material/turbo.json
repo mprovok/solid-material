@@ -1,0 +1,21 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**",
+        "!src/**/*.test.*",
+        "!src/**/*.stories.*",
+        "!src/**/__screenshots__/**",
+        "tsdown.config.ts",
+        "tsconfig.build.json",
+        "../../tsconfig.base.json",
+        "!.storybook/**",
+        "!tsconfig.storybook.json",
+        "!tsconfig.test.json",
+        "!vitest.*"
+      ]
+    }
+  }
+}
