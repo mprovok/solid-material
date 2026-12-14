@@ -25,7 +25,7 @@ export const CopyToClipBoardButton: VoidComponent<CopyToClipBoardButtonProps> = 
 
   return (
     <div class={styles['button']}>
-      <MaterialIconButton variant="text" icon={<ContentCopyIcon />} title="Copy" onClick={onClick} />
+      <MaterialIconButton variant="text" icon={ContentCopyIcon} title="Copy" onClick={onClick} />
     </div>
   );
 };

@@ -1,7 +1,6 @@
 import type { FlowComponent } from 'solid-js';
 
 import { MaterialCard } from '@solidmaterial/material/components/card';
-import { MaterialIcon } from '@solidmaterial/material/components/icon';
 import { Span } from '@solidmaterial/material/components/typography';
 
 import styles from './Info.module.css';
@@ -13,9 +12,7 @@ export const Info: FlowComponent = props => {
     <div class={styles['info']}>
       <MaterialCard variant="filled" size="small">
         <div class={styles['body']}>
-          <MaterialIcon size="small">
-            <InfoIcon />
-          </MaterialIcon>
+          <InfoIcon width="20" height="20" fill="currentColor" aria-hidden="true" />
           <Span role="label" size="large">
             {props.children}
           </Span>

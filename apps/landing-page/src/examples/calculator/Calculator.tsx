@@ -36,7 +36,7 @@ export const Calculator: VoidComponent<ExampleProps> = props => {
           <MaterialIconButton
             variant="text"
             title="Open webapp"
-            icon={<OpenInNewIcon />}
+            icon={OpenInNewIcon}
             href="/calculator"
             target="_blank"
           />

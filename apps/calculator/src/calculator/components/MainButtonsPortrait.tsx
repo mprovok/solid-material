@@ -2,9 +2,8 @@ import type { VoidComponent } from 'solid-js';
 
 import { MaterialButton } from '@solidmaterial/material/components/button';
 import { MaterialButtonGroup } from '@solidmaterial/material/components/button-group';
-import { MaterialIcon } from '@solidmaterial/material/components/icon';
 
-import { CalculatorAction, ICON_SIZE, SIZE } from '../Calculator.types';
+import { CalculatorAction, SIZE } from '../Calculator.types';
 
 import { CalculatorButton } from './CalculatorButton';
 import { FixedWidthDigit } from './FixedWidthDigit';
@@ -54,9 +53,7 @@ export const MainButtonsPortrait: VoidComponent<MainButtonsPortraitProps> = prop
           .
         </CalculatorButton>
         <MaterialButton variant="tonal" size={SIZE} ariaLabel="Backspace" onClick={props.pressBackspace}>
-          <MaterialIcon size={ICON_SIZE}>
-            <BackspaceIcon />
-          </MaterialIcon>
+          <BackspaceIcon fill="currentColor" aria-hidden="true" />
         </MaterialButton>
         <MaterialButton variant="tonal" size={SIZE} ariaLabel="Evaluate" onClick={props.pressEquals}>
           <FixedWidthDigit>=</FixedWidthDigit>

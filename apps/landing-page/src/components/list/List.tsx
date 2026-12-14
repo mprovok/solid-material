@@ -2,7 +2,6 @@ import type { MaterialIconSvg } from '@solidmaterial/material/components/icon';
 import type { VoidComponent } from 'solid-js';
 
 import { dynamic } from '@solidjs/web';
-import { MaterialIcon } from '@solidmaterial/material/components/icon';
 import { MaterialList, MaterialListItem } from '@solidmaterial/material/components/list';
 import { For } from 'solid-js';
 
@@ -32,11 +31,7 @@ export const List: VoidComponent<ListProps> = props => {
           return (
             <MaterialListItem
               selected={props.name === item.name}
-              start={
-                <MaterialIcon>
-                  <Icon />
-                </MaterialIcon>
-              }
+              start={<Icon />}
               overlineText={item.overlineText}
               supportingText={item.supportingText}
               href={props.getItemHref(item.name)}

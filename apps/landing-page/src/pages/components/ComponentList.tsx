@@ -96,12 +96,6 @@ export const COMPONENTS: (ListItemType & { storyBookId: string })[] = [
     storyBookId: 'components-materialdivider--docs'
   },
   {
-    name: 'icon',
-    icon: ImageIcon,
-    label: 'MaterialIcon',
-    storyBookId: 'components-materialicon--docs'
-  },
-  {
     name: 'list',
     icon: TableRowsIcon,
     label: 'MaterialList',

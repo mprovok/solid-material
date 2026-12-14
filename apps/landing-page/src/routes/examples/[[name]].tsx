@@ -50,21 +50,13 @@ const PageExamples: RouteComponent<typeof Router.paths.examples> = props => {
           <Show
             when={props.params.name}
             fallback={
-              <EmptyState
-                icon={<AppsIcon />}
-                label="No example selected"
-                supportingText="Select an example in the list"
-              />
+              <EmptyState icon={AppsIcon} label="No example selected" supportingText="Select an example in the list" />
             }
           >
             <Show
               when={selectedItem()}
               fallback={
-                <EmptyState
-                  icon={<ErrorIcon />}
-                  label="Example not found"
-                  supportingText="Select an example in the list"
-                />
+                <EmptyState icon={ErrorIcon} label="Example not found" supportingText="Select an example in the list" />
               }
             >
               {example => {

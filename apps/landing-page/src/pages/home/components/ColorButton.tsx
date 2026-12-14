@@ -54,7 +54,7 @@ export const ColorButton: VoidComponent<ColorButtonProps> = props => {
       />
       <MaterialIconButton
         variant="filled"
-        icon={<svg />}
+        icon={() => <svg />}
         shape={props.shape}
         ariaLabel={props.ariaLabel}
         onClick={onClick}

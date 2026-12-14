@@ -73,7 +73,7 @@ export const TodoList: VoidComponent<ExampleProps> = props => {
       <main class={styles['main']}>
         <form action="" method="dialog" onSubmit={onSubmit} class={styles['form']}>
           <MaterialTextField variant="filled" required name="text" placeholder="Todo" />
-          <MaterialButton variant="tonal" size="medium" type="submit" icon={<AddIcon />}>
+          <MaterialButton variant="tonal" size="medium" type="submit" icon={AddIcon}>
             Add Todo
           </MaterialButton>
         </form>
@@ -94,7 +94,7 @@ export const TodoList: VoidComponent<ExampleProps> = props => {
                       end={
                         <MaterialIconButton
                           variant="text"
-                          icon={<DeleteIcon />}
+                          icon={DeleteIcon}
                           title="Remove"
                           onClick={(event: PointerEvent) => removeTodo(event, todo.id)}
                         />

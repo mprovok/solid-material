@@ -32,7 +32,7 @@ export const ComponentsGrid: VoidComponent = () => {
         <ExampleConnectedButtonGroup />
       </div>
       <div class={styles['fab']}>
-        <MaterialFab color="tertiary" size="medium" icon={<EditIcon />} />
+        <MaterialFab color="tertiary" size="medium" icon={EditIcon} />
       </div>
       <div class={styles['list']}>
         <ExampleList />

@@ -52,7 +52,7 @@ export const SettingsToolbar: VoidComponent<SettingsToolbarProps> = props => {
               <MaterialIconButton
                 variant="filled"
                 shape="round"
-                icon={<ModeIcon />}
+                icon={ModeIcon}
                 toggle={themeColorMode() === mode()}
                 title={LIGHT_DARK_MODE_TITLES[mode()]}
                 onClick={() => setThemeColorMode(mode)}
