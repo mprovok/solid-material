@@ -26,7 +26,7 @@ export const ExpandButton: VoidComponent = () => {
       <MaterialIconButton
         variant="text"
         size="small"
-        icon={isExpanded() ? <CollapseAllIcon /> : <ExpandAllIcon />}
+        icon={isExpanded() ? CollapseAllIcon : ExpandAllIcon}
         title={isExpanded() ? 'Hide scientific buttons' : 'Show scientific buttons'}
         onClick={() => {
           setExpanded(v => !v);

@@ -52,16 +52,11 @@ const PageHome: Component = () => {
                 <MaterialIconButton
                   variant="text"
                   title="GitHub"
-                  icon={<GitHubBlackIcon style={{ scale: 0.9 }} />}
+                  icon={iconProps => <GitHubBlackIcon {...iconProps} style={{ scale: 0.9 }} />}
                   href="https://github.com/mprovok/solid-material"
                   target="_blank"
                 />
-                <MaterialIconButton
-                  variant="text"
-                  title="Settings"
-                  icon={<SettingsFillIcon />}
-                  onClick={onClickSettings}
-                />
+                <MaterialIconButton variant="text" title="Settings" icon={SettingsFillIcon} onClick={onClickSettings} />
               </>
             }
           />

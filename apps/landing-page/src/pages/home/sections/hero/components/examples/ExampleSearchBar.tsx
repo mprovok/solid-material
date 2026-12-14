@@ -20,11 +20,11 @@ export const ExampleSearchBar: VoidComponent = () => {
         trailingButtons={focus => (
           <Switch>
             <Match when={focus}>
-              <MaterialIconButton variant="text" icon={<FavoriteIcon />} />
+              <MaterialIconButton variant="text" icon={FavoriteIcon} />
             </Match>
             <Match when={!focus}>
-              <MaterialIconButton variant="text" icon={<StarIcon />} />
-              <MaterialIconButton variant="text" icon={<MapIcon />} />
+              <MaterialIconButton variant="text" icon={StarIcon} />
+              <MaterialIconButton variant="text" icon={MapIcon} />
             </Match>
           </Switch>
         )}

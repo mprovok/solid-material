@@ -85,7 +85,7 @@ const PageComponents: RouteComponent<typeof Router.paths.components> = props => 
             when={props.params.name}
             fallback={
               <EmptyState
-                icon={<CodeBlocksIcon />}
+                icon={CodeBlocksIcon}
                 label="No component selected"
                 supportingText="Select a component in the list"
               />
@@ -95,7 +95,7 @@ const PageComponents: RouteComponent<typeof Router.paths.components> = props => 
               when={selectedItem()}
               fallback={
                 <EmptyState
-                  icon={<ErrorIcon />}
+                  icon={ErrorIcon}
                   label="Component not found"
                   supportingText="Select a component in the list"
                 />

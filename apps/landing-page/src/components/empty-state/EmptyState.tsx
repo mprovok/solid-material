@@ -1,9 +1,9 @@
-import type { JSX } from '@solidjs/web';
 import type { MaterialButtonProps } from '@solidmaterial/material/components/button';
+import type { MaterialIconSvg } from '@solidmaterial/material/components/icon';
 import type { FlowProps, VoidComponent } from 'solid-js';
 
+import { dynamic } from '@solidjs/web';
 import { MaterialButton } from '@solidmaterial/material/components/button';
-import { MaterialIcon } from '@solidmaterial/material/components/icon';
 import { H1, Span } from '@solidmaterial/material/components/typography';
 import { Show } from 'solid-js';
 
@@ -12,15 +12,17 @@ import styles from './EmptyState.module.css';
 export interface EmptyStateProps {
   label: string;
   supportingText?: string;
-  icon?: JSX.Element;
+  icon?: MaterialIconSvg;
   action?: FlowProps<MaterialButtonProps>;
 }
 
 export const EmptyState: VoidComponent<EmptyStateProps> = props => {
+  const Icon = dynamic(() => props.icon);
+
   return (
     <main class={styles['container']}>
       <Show when={props.icon}>
-        <MaterialIcon size="large">{props.icon}</MaterialIcon>
+        <Icon width="40" height="40" fill="currentColor" aria-hidden="true" />
       </Show>
       <H1 role="headline" size="medium">
         {props.label}

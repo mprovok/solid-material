@@ -5,7 +5,7 @@
   justify-items: center;
   text-align: center;
 
-  & > md-icon {
+  & > svg {
     padding-bottom: var(--md-user-spacing-xs);
   }
 

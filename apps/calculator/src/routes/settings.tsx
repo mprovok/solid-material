@@ -8,7 +8,6 @@ import { dynamic } from '@solidjs/web';
 import { MaterialAppBar, MaterialAppBarBackButton } from '@solidmaterial/material/components/app-bar';
 import { MaterialButton } from '@solidmaterial/material/components/button';
 import { MaterialDialog } from '@solidmaterial/material/components/dialog';
-import { MaterialIcon } from '@solidmaterial/material/components/icon';
 import { MaterialList, MaterialListItem } from '@solidmaterial/material/components/list';
 import { MaterialRadio } from '@solidmaterial/material/components/radio';
 import { MaterialSwitch } from '@solidmaterial/material/components/switch';
@@ -113,11 +112,7 @@ const RouteSettings: RouteComponent<typeof Router.paths.settings> = () => {
             </H2>
             <MaterialList segmented={true} ariaLabel="Theme">
               <MaterialListItem
-                start={
-                  <MaterialIcon>
-                    <ThemeIcon />
-                  </MaterialIcon>
-                }
+                start={<ThemeIcon />}
                 supportingText={THEME_LABEL[themeColorMode()]}
                 onClick={onClickTheme}
               >

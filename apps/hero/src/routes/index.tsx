@@ -47,7 +47,7 @@ const PageHome: Component = () => {
           title="App bar"
           leadingButton={<MaterialNavigationRailLayoutMenuButton title="Open menu" titleSelected="Close menu" />}
           trailingButtons={
-            <MaterialIconButton variant="text" title="More" icon={<MoreVertFillIcon />} href="/" transition="forward" />
+            <MaterialIconButton variant="text" title="More" icon={MoreVertFillIcon} href="/" transition="forward" />
           }
         />
         <main class={styles['main']}>

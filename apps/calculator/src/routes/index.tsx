@@ -26,7 +26,7 @@ const RouteHome: RouteComponent<typeof Router.paths> = () => {
               <MaterialIconButton
                 variant="text"
                 title="Settings"
-                icon={<SettingsFillIcon />}
+                icon={SettingsFillIcon}
                 href="/calculator/settings"
                 transition="forward"
               />

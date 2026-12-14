@@ -43,7 +43,7 @@ export const PromptBlock: VoidComponent<PromptBlockProps> = props => {
           tabs={[
             {
               label: 'pnpm',
-              icon: <PNPMIcon />,
+              icon: PNPMIcon,
               panel: () => (
                 <div class={styles['panel']}>
                   <Span role="body" size="medium" class={styles['prompt']}>
@@ -55,7 +55,7 @@ export const PromptBlock: VoidComponent<PromptBlockProps> = props => {
             },
             {
               label: 'yarn',
-              icon: <YarnIcon />,
+              icon: YarnIcon,
               panel: () => (
                 <div class={styles['panel']}>
                   <Span role="body" size="medium" class={styles['prompt']}>
@@ -67,7 +67,7 @@ export const PromptBlock: VoidComponent<PromptBlockProps> = props => {
             },
             {
               label: 'npm',
-              icon: <NPMIcon />,
+              icon: NPMIcon,
               panel: () => (
                 <div class={styles['panel']}>
                   <Span role="body" size="medium" class={styles['prompt']}>

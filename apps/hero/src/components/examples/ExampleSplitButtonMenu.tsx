@@ -21,7 +21,7 @@ export const ExampleSplitButtonMenu: VoidComponent = () => {
   return (
     <MaterialSplitButtonMenu
       variant="filled"
-      icon={<EditIcon />}
+      icon={EditIcon}
       menuItems={LABELS.map(text => ({ label: text, onClick: () => setLabel(text) }))}
       onClick={onClick}
     >

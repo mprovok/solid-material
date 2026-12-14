@@ -4,8 +4,6 @@ import { createContext } from 'solid-js';
 
 export const SIZE = 'medium';
 
-export const ICON_SIZE = 'medium';
-
 // Duration in milliseconds to vibrate when pressing a button
 export const BUTTON_PRESS_VIBRATE_MS = 25;
 
