@@ -16,6 +16,10 @@ export interface MaterialTabProps {
   ariaControls?: string;
   id?: string;
 
+  /** Whether this tab is the active tab of its set; rendered as a data
+      attribute so the pre-upgrade active underline can be styled. */
+  active?: boolean;
+
   // Only applies to tabs of variant `primary`
   inlineIcon?: boolean;
 }
@@ -33,6 +37,7 @@ const MaterialPrimaryTab: ParentComponent<MaterialTabProps> = props => {
       aria-label={props.ariaLabel}
       aria-controls={props.ariaControls}
       inline-icon={props.inlineIcon}
+      data-active={props.active}
     >
       <OptionalIcon slot="icon" />
       {tabChildren()}
@@ -52,6 +57,7 @@ const MaterialSecondaryTab: ParentComponent<MaterialTabProps> = props => {
       id={props.id}
       aria-label={props.ariaLabel}
       aria-controls={props.ariaControls}
+      data-active={props.active}
     >
       <OptionalIcon slot="icon" />
       {tabChildren()}

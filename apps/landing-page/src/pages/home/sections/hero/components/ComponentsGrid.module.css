@@ -21,6 +21,10 @@
 
   .snackbar {
     min-width: 25ch;
+    /* The demo snackbar is shown shortly after hydration; reserving its
+       shown height keeps the grid rows (and the tooltip below them)
+       stable between first paint and the settled state. */
+    min-height: calc(20px + 2 * var(--md-user-spacing-sm) + 2 * var(--md-user-spacing-xs) + 2px);
     grid-area: snackbar;
   }
 

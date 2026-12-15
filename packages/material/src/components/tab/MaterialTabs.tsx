@@ -71,6 +71,7 @@ export const MaterialTabs: VoidComponent<MaterialTabsProps> = props => {
             <MaterialTab
               variant={props.variant}
               icon={tab().icon}
+              active={index === activeTabIndex()}
               inlineIcon={props.inlineIcons}
               ariaLabel={tab().ariaLabel}
               ariaControls={getPanelId(index)}

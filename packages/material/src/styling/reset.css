@@ -1,4 +1,5 @@
 @import './material-layers.css';
+@import './material-web-pre-upgrade.css';
 
 @layer material.reset {
   *,

@@ -1,0 +1,118 @@
+@layer material.reset {
+  /* Reserve the layout of an @material/web tab bar before its custom-element
+     upgrade: an un-upgraded md-tabs is an inline element measuring its text,
+     while the upgraded bar is a 48px tab container plus a 1px divider (only
+     painted by the upgraded shadow layout). */
+  md-tabs:not(:defined) {
+    display: block;
+    min-height: 49px;
+  }
+
+  /* Reserve the upgraded overlay geometry of the @material/web helper
+     elements inside buttons and cards: un-upgraded they are block-level and
+     steal a flex slot (with gap) or a grid cell (md-elevation in the app
+     bar); the upgraded hosts are absolute overlays. */
+  md-focus-ring:not(:defined),
+  md-ripple:not(:defined),
+  md-elevation:not(:defined) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Paint the elevation shadow layers the upgraded host renders in its
+     shadow DOM (see @material/web elevation-styles.css) so the shadow is
+     present before the upgrade. */
+  md-elevation:not(:defined) {
+    display: flex;
+    flex-shrink: 0;
+    --_elevation-level: var(--md-elevation-level, 0);
+    --_elevation-shadow-color: var(--md-elevation-shadow-color, var(--md-sys-color-shadow, #000));
+  }
+
+  md-elevation:not(:defined)::before,
+  md-elevation:not(:defined)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transition-property: box-shadow, opacity;
+  }
+
+  md-elevation:not(:defined)::before {
+    box-shadow: 0px
+      calc(
+        1px *
+          (
+            clamp(0, var(--_elevation-level, 0), 1) + clamp(0, var(--_elevation-level, 0) - 3, 1) + 2 *
+              clamp(0, var(--_elevation-level, 0) - 4, 1)
+          )
+      )
+      calc(
+        1px *
+          (
+            2 * clamp(0, var(--_elevation-level, 0), 1) + clamp(0, var(--_elevation-level, 0) - 2, 1) +
+              clamp(0, var(--_elevation-level, 0) - 4, 1)
+          )
+      )
+      0px var(--_elevation-shadow-color);
+    opacity: 0.3;
+  }
+
+  md-elevation:not(:defined)::after {
+    box-shadow: 0px
+      calc(
+        1px *
+          (
+            clamp(0, var(--_elevation-level, 0), 1) + clamp(0, var(--_elevation-level, 0) - 1, 1) + 2 *
+              clamp(0, var(--_elevation-level, 0) - 2, 3)
+          )
+      )
+      calc(1px * (3 * clamp(0, var(--_elevation-level, 0), 2) + 2 * clamp(0, var(--_elevation-level, 0) - 2, 3)))
+      calc(1px * (clamp(0, var(--_elevation-level, 0), 4) + 2 * clamp(0, var(--_elevation-level, 0) - 4, 1)))
+      var(--_elevation-shadow-color);
+    opacity: 0.15;
+  }
+
+  /* An un-upgraded md-menu paints its menu items inline; the upgraded host
+     is a closed popover until opened. */
+  md-menu:not(:defined) {
+    display: none;
+  }
+
+  /* Reserve the geometry of an un-upgraded md-divider: the upgraded host is
+     a 1px flex row painting a ::before rule in the outline-variant color. */
+  md-divider:not(:defined) {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--md-divider-thickness, 1px);
+    color: var(--md-divider-color, var(--md-sys-color-outline-variant, #cac4d0));
+  }
+
+  md-divider:not(:defined)::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+  }
+
+  /* Reserve the layout of an un-upgraded tab: the upgraded host is an
+     inline-flex row with 48px content height, gap for the icon, and the
+     indicator underline painted by the shadow DOM once active. */
+  md-primary-tab:not(:defined),
+  md-secondary-tab:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 16px;
+    font: 500 0.875rem/20px var(--md-ref-typeface-plain, 'Roboto');
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  md-primary-tab[data-active]:not(:defined),
+  md-secondary-tab[data-active]:not(:defined) {
+    border-bottom: 2px solid var(--md-sys-color-secondary);
+  }
+}

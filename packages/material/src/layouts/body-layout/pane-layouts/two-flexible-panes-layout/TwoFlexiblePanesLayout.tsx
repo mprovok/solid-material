@@ -6,7 +6,6 @@ import styles from './TwoFlexiblePanesLayout.module.css';
 
 export interface TwoFlexiblePanesLayoutProps {
   rounded?: boolean;
-  margin: [number, number];
   class?: string | undefined;
 }
 
@@ -15,14 +14,7 @@ export const TwoFlexiblePanesLayout: FlowComponent<TwoFlexiblePanesLayoutProps> 
   const visiblePanesCount = createMemo(() => panes.toArray().filter(item => item !== undefined).length);
 
   return (
-    <sm-body-layout
-      data-rounded={props.rounded}
-      class={[styles['layout'], props.class]}
-      style={{
-        'padding-inline-start': `${props.margin[0]}px`,
-        'padding-inline-end': `${props.margin[1]}px`
-      }}
-    >
+    <sm-body-layout data-rounded={props.rounded} class={[styles['layout'], props.class]}>
       <div class={styles['pane']}>{panes.toArray()[0]}</div>
       <Show when={visiblePanesCount() > 1}>
         <div class={styles['pane']}>{panes.toArray()[1]}</div>

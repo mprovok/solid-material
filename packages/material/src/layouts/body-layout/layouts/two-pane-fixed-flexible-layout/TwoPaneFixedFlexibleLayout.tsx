@@ -36,7 +36,6 @@ export const TwoPaneFixedFlexibleLayout: FlowComponent<TwoPaneLayoutProps> = pro
 
   return (
     <FixedFlexibleLayout
-      margin={props.margin}
       maximumWidth={props.maximumWidth}
       width={fixedPaneWidth()}
       snapWidths={snapWidths()}

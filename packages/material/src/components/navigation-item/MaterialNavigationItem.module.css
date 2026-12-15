@@ -191,6 +191,9 @@
   /**********************************************************************/
 
   .indicator md-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     width: 0%;
     --active-indicator-factor: 0;
 
@@ -216,12 +219,16 @@
     --active-indicator-factor: 1;
   }
 
-  /* Make sure indicator is expanded and has different background color when item is active (represents current page) */
+  /* Background color on the indicator (not the ripple) so it is painted
+     before the web component upgrades and keeps geometry stable */
+  .button:is([aria-current='page'], :not([data-end])[data-active]) .indicator {
+    background-color: var(--md-comp-nav-item-active-indicator-color);
+  }
+
+  /* Make sure indicator is expanded when item is active (represents current page) */
   .button:is([aria-current='page'], :not([data-end])[data-active]) .indicator md-ripple {
     width: 100%;
     --active-indicator-factor: 1;
-
-    background-color: var(--md-comp-nav-item-active-indicator-color);
   }
 
   /**********************************************************************/
