@@ -31,7 +31,7 @@ It provides components closely following the guidelines of Material 3 Expressive
 <img width="40%" alt="Screenshot phone (dark mode)" src="docs/images/screenshot-phone-dark.png" />
 </div>
 
-## ✨ Features
+## Features
 
 - **Material 3 Expressive:** Components implementing the M3 Expressive spec
 
@@ -46,7 +46,7 @@ It provides components closely following the guidelines of Material 3 Expressive
 - **Few dependencies**: Avoids external dependencies as much as possible by making use of modern CSS features like
   scroll-driven animations and anchor positioning
 
-## 🚀 Quick Start
+## Quick Start
 
 Add the components and icons to your Solid 2.0 project:
 
@@ -122,14 +122,14 @@ const App: Component = () => {
 export default App;
 ```
 
-## 📖 Documentation
+## Documentation
 
 You can read more detailed instructions on how to display navigation components (like the navigation rail and bar)
 or how to put your content in flexible or fixed panes on the [Get Started][url-get-started] page.
 
 To view all the components you can use, visit the [Storybook][url-storybook] site.
 
-## 📦 Packages
+## Packages
 
 | Package                                             | Description                                                                       |
 | --------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -137,7 +137,7 @@ To view all the components you can use, visit the [Storybook][url-storybook] sit
 | [@solidmaterial/icons][url-sm-icons]                | Icons from Material Symbols as SVG files                                          |
 | [@solidmaterial/vite-plugin-solid-svg][url-sm-vite] | Vite plugin to import SVG files as Solid components                               |
 
-## 🛠️ Development
+## Development
 
 ```bash
 pnpm install # Install dependencies
@@ -154,7 +154,7 @@ pnpm install:chromium # Install the Chromium browser needed to run the tests
 pnpm test # Run the tests of all packages
 ```
 
-## ❤️ Credits
+## Credits
 
 This project uses the web components of [@material/web][url-material-web] for
 the ripple, focus ring, and elevation effects, and for some of the components
@@ -167,13 +167,13 @@ The [Material Symbols][url-google-mdi] in [@solidmaterial/icons][url-sm-icons] w
 Many of the Solid components make use of the primitives from [Solid Primitives][url-solid-primitives].
 Much thanks to their contributors.
 
-## 🤖 AI?
+## AI?
 
 The components (TypeScript and CSS) in [@solidmaterial/material][url-sm-material] were handcrafted
-(minus a bugfix or two), but files which don't end up in its production build (like the calculator
+(minus a few bugfixes and refactorings), but files which don't end up in its production build (like the calculator
 demo app and the components tests) have been assisted by small LLMs.
 
-## 📜 License
+## License
 
 This project is licensed under the Apache 2.0 license.
 
