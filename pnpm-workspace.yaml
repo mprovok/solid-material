@@ -22,10 +22,10 @@ allowBuilds:
 
 catalogs:
   storybook:
-    storybook: 10.6.7
-    '@storybook/addon-a11y': 10.6.7
-    '@storybook/addon-docs': 10.6.7
-    storybook-solidjs-vite: 10.7.4
+    storybook: 11.0.5
+    '@storybook/addon-a11y': 11.0.5
+    '@storybook/addon-docs': 11.0.5
+    storybook-solidjs-vite: 11.0.1
   tsdown:
     '@tsdown/css': 0.23.5
     tsdown: 0.23.5
