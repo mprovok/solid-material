@@ -1,16 +1,9 @@
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--md-user-spacing-2xl);
-}
-
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min-content, 275px));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 1rem;
-  justify-content: center;
   align-self: center;
-  width: min(1200px, 100%);
+  width: 100%;
 
   @media (width < 600px) {
     grid-template-columns: 1fr;
@@ -20,7 +13,7 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--md-user-spacing-3xl);
+  gap: var(--md-user-spacing-xl);
 
   /* Expanded or wider */
   @media (width >= 840px) {

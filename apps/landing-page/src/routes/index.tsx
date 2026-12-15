@@ -60,9 +60,9 @@ const PageHome: Component = () => {
               </>
             }
           />
-          <main class={styles['main']}>
-            <SectionHero />
+          <main>
             <div class={styles['content']}>
+              <SectionHero />
               <div class={styles['features']}>
                 <FeatureCard title="Material 3 Expressive" icon={CodeBlocksIcon}>
                   Over 30+ components implemented, including components which are new in Expressive like button groups,

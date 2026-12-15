@@ -18,7 +18,8 @@
     transition-timing-function: var(--md-sys-motion-spring-standard-spatial-fast);
   }
 
-  padding: var(--md-user-spacing-4xl);
+  padding-block: var(--md-user-spacing-4xl);
+  padding-inline: var(--md-user-spacing-3xl);
   gap: var(--md-user-spacing-2xl);
 
   @container (width < 840px) {
@@ -43,6 +44,7 @@
 
       color: var(--md-sys-color-on-primary-container);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     @media (width >= 1200px) {
