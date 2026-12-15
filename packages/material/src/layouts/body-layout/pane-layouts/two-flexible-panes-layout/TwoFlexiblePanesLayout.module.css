@@ -1,6 +1,23 @@
 @import '../../../../styling/material-layers.css';
 @layer material.components {
   .layout {
+    --pane-layout-margin: 24px;
+
+    @media (width < 600px) {
+      --pane-layout-margin: 16px;
+    }
+
+    /* Only two visible panes get an outer margin; a single pane and an
+       explicit rounded=false opt out. Media queries paint the correct margin
+       at first paint, where the SSR'd Breakpoints have not yet measured the
+       viewport. */
+    padding-inline: var(--pane-layout-margin);
+
+    &:not(:has(> .pane:nth-of-type(2))),
+    &[data-rounded='false'] {
+      --pane-layout-margin: 0px;
+    }
+
     display: flex;
     contain: layout size;
     height: 100%;

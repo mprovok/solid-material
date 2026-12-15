@@ -1,12 +1,16 @@
 import type { MaterialBodyLayoutWithDragHandleProps } from '../MaterialBodyLayout.types';
 
-export interface TwoPaneLayoutProps extends MaterialBodyLayoutWithDragHandleProps {
+export interface PaneLayoutProps extends MaterialBodyLayoutWithDragHandleProps {
   maximumWidth: number;
-  margin: [number, number];
   class?: string | undefined;
 }
 
-export interface FixedAndFlexiblePaneLayoutProps extends TwoPaneLayoutProps {
+// Variant layouts that do spacer-centering math with the margin
+export interface TwoPaneLayoutProps extends PaneLayoutProps {
+  margin: [number, number];
+}
+
+export interface FixedAndFlexiblePaneLayoutProps extends PaneLayoutProps {
   width: number;
   snapWidths: number[];
   preferredWidth?: number;
