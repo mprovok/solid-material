@@ -2,7 +2,11 @@
 @import './material-motion-easings.css';
 @import './material-motion-springs.css';
 @import './material-colors-static-palette.css';
+
+/* See https://m3.material.io/styles/motion/transitions/transition-patterns */
 @import './material-transitions.css';
+@import './material-transitions-android.css' supports(not (-webkit-touch-callout: none));
+@import './material-transitions-ios.css' supports(-webkit-touch-callout: none);
 
 @layer material.theme {
   :root {

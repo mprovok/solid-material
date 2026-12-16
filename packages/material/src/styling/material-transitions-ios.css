@@ -1,0 +1,150 @@
+@layer material.transitions {
+  @keyframes slide-out-to-left {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-25%);
+    }
+  }
+
+  @keyframes slide-out-to-right {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(25%);
+    }
+  }
+
+  @keyframes slide-in-from-left {
+    from {
+      transform: translateX(-25%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes slide-in-from-right {
+    from {
+      transform: translateX(25%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes full-slide-out-to-left {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes full-slide-out-to-right {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes full-slide-in-from-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes full-slide-in-from-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes darken {
+    from {
+      filter: brightness(1);
+    }
+    to {
+      filter: brightness(0.7);
+    }
+  }
+
+  @keyframes lighten {
+    from {
+      filter: brightness(0.7);
+    }
+    to {
+      filter: brightness(1);
+    }
+  }
+
+  :root:active-view-transition-type(forward) {
+    &::view-transition-old(sm-body-layout),
+    &::view-transition-old(sm-detail-pane) {
+      animation-name: slide-out-to-left, darken;
+      animation-timing-function: ease-in-out;
+      animation-duration: var(--md-sys-motion-duration-medium2);
+    }
+
+    &::view-transition-new(sm-body-layout),
+    &::view-transition-new(sm-detail-pane) {
+      animation-name: full-slide-in-from-right;
+      animation-timing-function: ease-in-out;
+      animation-duration: var(--md-sys-motion-duration-medium2);
+    }
+
+    /* Reverse the direction for RTL languages */
+    &:dir(rtl) {
+      &::view-transition-old(sm-body-layout),
+      &::view-transition-old(sm-detail-pane) {
+        animation-name: slide-out-to-right, darken;
+      }
+
+      &::view-transition-new(sm-body-layout),
+      &::view-transition-new(sm-detail-pane) {
+        animation-name: full-slide-in-from-left;
+      }
+    }
+  }
+
+  :root:active-view-transition-type(backward) {
+    &::view-transition-old(sm-body-layout),
+    &::view-transition-old(sm-detail-pane) {
+      animation-name: full-slide-out-to-right;
+      animation-timing-function: ease-in-out;
+      animation-duration: var(--md-sys-motion-duration-medium2);
+      z-index: 1;
+    }
+
+    &::view-transition-new(sm-body-layout),
+    &::view-transition-new(sm-detail-pane) {
+      animation-name: slide-in-from-left, lighten;
+      animation-timing-function: ease-in-out;
+      animation-duration: var(--md-sys-motion-duration-medium2);
+    }
+
+    /* Reverse the direction for RTL languages */
+    &:dir(rtl) {
+      &::view-transition-old(sm-body-layout),
+      &::view-transition-old(sm-detail-pane) {
+        animation-name: full-slide-out-to-left;
+      }
+
+      &::view-transition-new(sm-body-layout),
+      &::view-transition-new(sm-detail-pane) {
+        animation-name: slide-in-from-right, lighten;
+      }
+    }
+  }
+}
