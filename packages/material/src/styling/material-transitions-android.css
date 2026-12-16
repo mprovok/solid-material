@@ -1,0 +1,104 @@
+@layer material.transitions {
+  @keyframes slide-out-to-left {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-5%);
+    }
+  }
+
+  @keyframes slide-out-to-right {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(5%);
+    }
+  }
+
+  @keyframes slide-in-from-left {
+    from {
+      transform: translateX(-5%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes slide-in-from-right {
+    from {
+      transform: translateX(5%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes mix-blend-mode-plus-lighter {
+    from,
+    to {
+      mix-blend-mode: plus-lighter;
+    }
+  }
+
+  :root:active-view-transition-type(forward) {
+    &::view-transition-old(sm-body-layout),
+    &::view-transition-old(sm-detail-pane) {
+      animation-name: slide-out-to-left, fade-out, mix-blend-mode-plus-lighter;
+      animation-timing-function: var(--md-sys-motion-easing-emphasized-accelerate);
+      animation-duration: var(--md-sys-motion-duration-short3);
+    }
+
+    &::view-transition-new(sm-body-layout),
+    &::view-transition-new(sm-detail-pane) {
+      animation-name: slide-in-from-right, fade-in, mix-blend-mode-plus-lighter;
+      animation-timing-function: var(--md-sys-motion-easing-emphasized-decelerate);
+      animation-duration: var(--md-sys-motion-duration-short3);
+      animation-delay: var(--md-sys-motion-duration-short3);
+    }
+
+    /* Reverse the direction for RTL languages */
+    &:dir(rtl) {
+      &::view-transition-old(sm-body-layout),
+      &::view-transition-old(sm-detail-pane) {
+        animation-name: slide-out-to-right, fade-out, mix-blend-mode-plus-lighter;
+      }
+
+      &::view-transition-new(sm-body-layout),
+      &::view-transition-new(sm-detail-pane) {
+        animation-name: slide-in-from-left, fade-in, mix-blend-mode-plus-lighter;
+      }
+    }
+  }
+
+  :root:active-view-transition-type(backward) {
+    &::view-transition-old(sm-body-layout),
+    &::view-transition-old(sm-detail-pane) {
+      animation-name: slide-out-to-right, fade-out, mix-blend-mode-plus-lighter;
+      animation-timing-function: var(--md-sys-motion-easing-emphasized-accelerate);
+      animation-duration: var(--md-sys-motion-duration-short3);
+    }
+
+    &::view-transition-new(sm-body-layout),
+    &::view-transition-new(sm-detail-pane) {
+      animation-name: slide-in-from-left, fade-in, mix-blend-mode-plus-lighter;
+      animation-timing-function: var(--md-sys-motion-easing-emphasized-decelerate);
+      animation-duration: var(--md-sys-motion-duration-short3);
+      animation-delay: var(--md-sys-motion-duration-short3);
+    }
+
+    /* Reverse the direction for RTL languages */
+    &:dir(rtl) {
+      &::view-transition-old(sm-body-layout),
+      &::view-transition-old(sm-detail-pane) {
+        animation-name: slide-out-to-left, fade-out, mix-blend-mode-plus-lighter;
+      }
+
+      &::view-transition-new(sm-body-layout),
+      &::view-transition-new(sm-detail-pane) {
+        animation-name: slide-in-from-right, fade-in, mix-blend-mode-plus-lighter;
+      }
+    }
+  }
+}
