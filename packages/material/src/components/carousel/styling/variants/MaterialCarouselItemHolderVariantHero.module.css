@@ -1,4 +1,10 @@
 @layer material.components {
+  @property --translate {
+    syntax: '<length-percentage>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
   @keyframes hero-expand-item {
     from {
       --max-width: var(--md-comp-carousel-size-small);
@@ -9,6 +15,28 @@
     }
   }
 
+  @keyframes hero-expand-item-translate {
+    from {
+      --translate: calc(-1 * (var(--md-comp-carousel-size-large) - var(--md-comp-carousel-size-small)));
+    }
+
+    to {
+      --translate: 0;
+    }
+  }
+
+  @keyframes hero-collapse-item {
+    from {
+      --max-width: var(--md-comp-carousel-size-large);
+      --translate: 0;
+    }
+
+    to {
+      --max-width: calc(var(--md-comp-carousel-size-small));
+      --translate: calc(var(--md-comp-carousel-size-large) - var(--md-comp-carousel-size-small));
+    }
+  }
+
   sm-carousel[data-variant='hero'] .container {
     --container-width: calc(100cqi - var(--md-comp-carousel-size-small) - var(--md-comp-carousel-container-gap));
 
@@ -16,43 +44,56 @@
       --md-comp-carousel-count-large: 1;
     }
 
-    margin-inline-end: calc(-1 * (var(--min-width) - max(var(--md-comp-carousel-size-small), var(--max-width))));
-
     @supports (animation-timeline: view()) {
       animation:
         hero-expand-item linear both,
-        collapse-item linear forwards;
+        hero-expand-item-translate linear both,
+        hero-collapse-item linear forwards;
       animation-timeline: view(x);
       animation-range-start:
-        var(--md-comp-carousel-size-small),
+        entry var(--md-comp-carousel-size-small),
+        cover
+          calc(
+            -1 *
+              (
+                var(--md-comp-carousel-size-large) - var(--md-comp-carousel-size-small) +
+                  var(--md-comp-carousel-container-gap)
+              )
+          ),
         exit 0%;
       animation-range-end:
-        calc(
-          var(--md-comp-carousel-size-large) + var(--md-comp-carousel-container-gap) +
-            var(--md-comp-carousel-size-small)
-        ),
-        exit 100%;
-
-      /**
-       * Make sure the second last item ends at the leading edge of the scroll container
-       * so that it doesn't continue outside the container. This causes the last two items
-       * to have shapes that are the reverse (small + large) of the first two (large + small)
-       */
-      &:nth-last-child(2) {
-        animation-range-end:
+        cover
           calc(
             var(--md-comp-carousel-size-large) + var(--md-comp-carousel-container-gap) +
               var(--md-comp-carousel-size-small)
           ),
-          exit calc(100% - var(--md-comp-carousel-size-small));
-      }
+        entry var(--md-comp-carousel-size-small),
+        exit calc(var(--md-comp-carousel-size-large) - var(--md-comp-carousel-size-small));
 
       &:last-child {
-        animation: hero-expand-item linear both;
+        --container-width: calc(100cqi - var(--md-comp-carousel-size-small) - var(--md-comp-carousel-container-gap));
+
+        animation:
+          hero-expand-item linear both,
+          hero-expand-item-translate linear both;
         animation-timeline: view(x);
-        animation-range-start: var(--md-comp-carousel-size-small);
-        animation-range-end: var(--md-comp-carousel-size-large);
-        margin-inline-end: 0;
+        animation-range-start:
+          entry var(--md-comp-carousel-size-small),
+          cover
+            calc(
+              -1 *
+                (
+                  var(--md-comp-carousel-size-large) - var(--md-comp-carousel-size-small) +
+                    var(--md-comp-carousel-container-gap)
+                )
+            );
+        animation-range-end:
+          var(--md-comp-carousel-size-large),
+          entry var(--md-comp-carousel-size-small);
+      }
+
+      sm-carousel-item {
+        translate: var(--translate);
       }
     }
   }
