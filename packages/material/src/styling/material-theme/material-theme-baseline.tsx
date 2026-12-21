@@ -22,7 +22,7 @@ const getPaletteColors = (palettes: Record<string, TonalPalette>, tones: number[
     .join('\n');
 };
 
-export const getStyleSheetBaselineColors = (themeColor: string): CSSStyleSheet => {
+export const getStyleSheetBaselineColors = (themeColor: string): string => {
   const sourceColor = argbFromHex(themeColor);
   const theme = themeFromSourceColor(sourceColor);
 
@@ -30,11 +30,7 @@ export const getStyleSheetBaselineColors = (themeColor: string): CSSStyleSheet =
   const sourceColorHct = Hct.fromInt(sourceColor);
   theme.palettes.neutral = TonalPalette.fromHueAndChroma(sourceColorHct.hue, 6);
 
-  const css = `@layer material.theme { :root {${getPaletteColors(theme.palettes, TONES)}}}`;
-
-  const styleSheet = new CSSStyleSheet();
-  styleSheet.replaceSync(css);
-  return styleSheet;
+  return `@layer material.theme { :root {${getPaletteColors(theme.palettes, TONES)}}}`;
 
   // Alternatively, a theme can be exported from https://material-foundation.github.io/material-theme-builder/
 };

@@ -9,6 +9,13 @@
     grid-template-columns: min-content auto;
     height: 100%;
     width: 100%;
+
+    /* The navigation rail provides its own gutter, so the body layout
+       gives up its start margin inside the rail grid (mirrors
+       MaterialNavigationRailLayout railWidth !== 0 in the margin math). */
+    & sm-body-layout {
+      padding-inline-start: 0;
+    }
   }
 
   .rail {

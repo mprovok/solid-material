@@ -1,7 +1,7 @@
 import type { PathEnd, RouteComponent, RouterInstance } from '@solidjs/router';
 import type { Component } from 'solid-js';
 
-import { createRouter, intentPreload } from '@solidjs/router';
+import { createRouter, defineRoutes, intentPreload } from '@solidjs/router';
 import { lazy } from 'solid-js';
 
 import RouteGetStarted from './routes/get-started';
@@ -13,6 +13,14 @@ type LazyComponent = RouteComponent<PathEnd> & {
 
 const LazyPageComponents: LazyComponent = lazy(async () => import('./routes/components/[[name]]'));
 const LazyPageExamples: LazyComponent = lazy(async () => import('./routes/examples/[[name]]'));
+
+export const routes = defineRoutes([
+  { path: '/', component: RouteHome },
+  { path: '/get-started', component: RouteGetStarted },
+  { path: '/components/:name?', component: LazyPageComponents },
+  { path: '/examples/:name?', component: LazyPageExamples },
+  { path: '*404', component: RouteHome }
+]);
 
 export const Router: RouterInstance<
   readonly [
@@ -41,11 +49,5 @@ export const Router: RouterInstance<
   // Warm lazy route chunks on hover/focus/touchstart so a click lands on a
   // loaded module and the location write is not held on first navigation
   preloadLinks: intentPreload(),
-  routes: [
-    { path: '/', component: RouteHome },
-    { path: '/get-started', component: RouteGetStarted },
-    { path: '/components/:name?', component: LazyPageComponents },
-    { path: '/examples/:name?', component: LazyPageExamples },
-    { path: '*404', component: RouteHome }
-  ]
+  routes
 });

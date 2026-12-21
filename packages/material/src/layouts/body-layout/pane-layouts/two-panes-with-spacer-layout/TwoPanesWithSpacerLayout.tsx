@@ -77,10 +77,6 @@ export const TwoPanesWithSpacerLayout: FlowComponent<TwoPanesWithSpacerLayoutPro
       data-dragging={isDraggingHandle()}
       data-rounded={props.rounded}
       class={[styles['layout'], props.class]}
-      style={{
-        'padding-inline-start': `${props.margin[0]}px`,
-        'padding-inline-end': `${props.margin[1]}px`
-      }}
     >
       <div
         class={styles['pane']}

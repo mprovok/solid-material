@@ -1,7 +1,7 @@
 import '@fontsource-variable/roboto-flex/wght.css';
 import '@fontsource/google-sans-flex/latin-400.css';
 import '@fontsource/google-sans-flex/latin-500.css';
-import type { JSX } from '@solidjs/web';
+import type { RouterInstance } from '@solidjs/router';
 import type { ThemeVariant } from '@solidmaterial/material/styling';
 import type { ParentComponent } from 'solid-js';
 
@@ -18,6 +18,10 @@ import './index.css';
 import { Router } from './router';
 
 import totalDissolvedSolidsIcon from '@solidmaterial/icons/400/outlined/total_dissolved_solids.svg?raw';
+
+type AppProps = {
+  router?: RouterInstance;
+};
 
 const RootLayout: ParentComponent = props => {
   enableViewTransitions();
@@ -42,7 +46,11 @@ const RootLayout: ParentComponent = props => {
   );
 };
 
+const App: ParentComponent<AppProps> = props => {
+  const ChosenRouter = props.router ?? Router;
+
+  return <ChosenRouter>{routeProps => <RootLayout {...routeProps} />}</ChosenRouter>;
+};
+
 // oxlint-disable-next-line import/no-default-export
-export default function App(): JSX.Element {
-  return <Router>{props => <RootLayout {...props} />}</Router>;
-}
+export default App;

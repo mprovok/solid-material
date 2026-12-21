@@ -4,7 +4,7 @@ import '@material/web/tabs/tabs.js';
 import type { JSX } from '@solidjs/web';
 import type { Accessor, VoidComponent } from 'solid-js';
 
-import { For, Show, createSignal, createUniqueId } from 'solid-js';
+import { For, Show, createMemo, createSignal, createUniqueId } from 'solid-js';
 
 import type { MaterialIconSvg } from '../icon/MaterialIcon.types';
 
@@ -43,6 +43,11 @@ export const MaterialTabs: VoidComponent<MaterialTabsProps> = props => {
 
   const id = createUniqueId();
 
+  // props.tabs is an array literal whose entries instantiate JSX content on
+  // each prop read; reading it through a memo keeps single instances at the
+  // same owner position in SSR and hydration.
+  const tabs = createMemo(() => props.tabs);
+
   const onChange = (event: Event) => {
     if (event.target !== null && isMdTabsTarget(event.target)) {
       setActiveTabIndex(event.target.activeTabIndex);
@@ -61,11 +66,12 @@ export const MaterialTabs: VoidComponent<MaterialTabsProps> = props => {
         aria-label={props.ariaLabel}
         onChange={onChange}
       >
-        <For each={props.tabs} keyed={false}>
+        <For each={tabs()} keyed={false}>
           {(tab, index) => (
             <MaterialTab
               variant={props.variant}
               icon={tab().icon}
+              active={index === activeTabIndex()}
               inlineIcon={props.inlineIcons}
               ariaLabel={tab().ariaLabel}
               ariaControls={getPanelId(index)}
@@ -79,7 +85,7 @@ export const MaterialTabs: VoidComponent<MaterialTabsProps> = props => {
           <div style={{ flex: '100%' }}></div>
         </Show>
       </md-tabs>
-      <For each={props.tabs} keyed={false}>
+      <For each={tabs()} keyed={false}>
         {(tab, index) => (
           <div
             role="tabpanel"
