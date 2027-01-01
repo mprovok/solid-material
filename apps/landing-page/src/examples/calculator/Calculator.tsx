@@ -37,7 +37,7 @@ export const Calculator: VoidComponent<ExampleProps> = props => {
             variant="text"
             title="Open webapp"
             icon={OpenInNewIcon}
-            href="/calculator"
+            href="/calculator/"
             target="_blank"
           />
         }
